@@ -1,0 +1,158 @@
+/* Piezas nuevas de la reconstrucción (no existían en el ML CORE original).
+   Mismo lenguaje visual: navy/pearl, líneas finas, radio 4-5 px, Jost/Cormorant. */
+
+.row.between { justify-content: space-between; }
+
+/* Acceso de demostración en el login */
+.demo-access { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.demo-access-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.demo-access-grid .btn { flex-direction: column; align-items: flex-start; gap: 2px; min-height: 52px; text-align: left; white-space: normal; }
+.demo-access-grid .btn small { color: var(--muted); font-size: 10px; font-weight: 400; }
+
+/* Asistente */
+.ai-draft { white-space: pre-wrap; font-family: Jost, sans-serif; font-size: 13px; line-height: 1.6; margin: 12px 0; }
+.ai-quick-actions button.active { border-color: var(--navy); background: #13273f0d; }
+
+/* Operaciones: tarjetas del embudo */
+.kanban { grid-template-columns: repeat(6, minmax(170px, 1fr)); }
+.kanban-column { min-width: 0; }
+.deal-card-open { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 4px; width: 100%; font-size: 12px; }
+.deal-card-open strong { font-family: "Cormorant Garamond", serif; font-size: 19px; font-weight: 500; line-height: 1.15; }
+.deal-card-open .muted { font-size: 11px; }
+.deal-card .row { justify-content: flex-end; margin-top: 8px; }
+
+/* Agenda */
+.task-open { all: unset; cursor: pointer; flex: 1; min-width: 0; }
+.task-open p { margin: 0; }
+.task-open .muted { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 11px; }
+
+/* Formularios */
+.checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 16px; }
+fieldset { border: 0; padding: 0; margin: 0 0 17px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+fieldset legend { font-size: 12px; font-weight: 500; margin-bottom: 8px; width: 100%; }
+.field-status select { min-height: 30px; padding: 4px 8px; font-size: 11px; color: var(--muted); }
+.property-form-content .property-section > .tiny-label { margin: 18px 0 10px; color: var(--muted); }
+.property-wide-control, .crm-field-span { grid-column: 1 / -1; }
+.dropzone { cursor: pointer; }
+.media-item { position: relative; margin: 0; }
+.media-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block; }
+.media-item .row { position: absolute; right: 6px; bottom: 6px; gap: 4px; }
+.media-item .row .icon-button { background: #f6efe6e6; }
+.cover-marker { position: absolute; left: 6px; top: 6px; background: var(--navy); color: var(--pearl); font-size: 9px; letter-spacing: 1px; padding: 3px 6px; border-radius: 3px; }
+.crm-activity-section .row input { flex: 1; }
+
+/* Métricas clicables de coincidencias */
+button.status-metric { flex: 1; cursor: pointer; text-align: left; background: none; border: 0; border-left: 1px solid var(--line); padding: 0 0 0 24px; color: inherit; font: inherit; }
+button.status-metric:first-child { border-left: 0; padding-left: 0; }
+button.status-metric.active strong { text-decoration: underline; text-underline-offset: 6px; }
+
+/* Páginas genéricas */
+.crm-page .panel { margin-bottom: 16px; }
+.crm-page h2 { display: flex; align-items: center; gap: 8px; }
+
+@media (max-width: 760px) {
+  .demo-access-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+/* Ficha: separación entre secciones de la ficha completa */
+.property-dialog .panel > div > .tiny-label { margin: 18px 0 8px; color: var(--muted); }
+.property-dialog .panel > div:first-of-type > .tiny-label { margin-top: 4px; }
+
+/* ===== Fase completa: utilidades ===== */
+.d-block { display: block; }
+.small { font-size: 11px; }
+.field-error { color: #9a2a1f; }
+td.cold { color: #9a2a1f; }
+.sidebar nav .nav-item small.urgent { background: #9a2a1f; color: #fff; }
+.inline-select { min-height: 32px; padding: 4px 8px; font-size: 12px; max-width: 170px; }
+.badge.rating-alta { border-color: var(--navy); background: var(--navy); color: var(--pearl); }
+.badge.rating-media { border-color: #13273f66; }
+.toolbar.panel { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 16px; margin-bottom: 16px; }
+.toolbar.panel .tabs { margin-bottom: 0; border-bottom: 0; }
+.toolbar.panel .field { margin-bottom: 0; }
+.crm-page > .tabs { margin-bottom: 16px; }
+.tab span { opacity: .55; margin-left: 4px; }
+
+/* Pipeline */
+.kanban { grid-template-columns: repeat(5, minmax(190px, 1fr)); }
+.kanban-sum { font-size: 11px; margin: -6px 0 10px; }
+.deal-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; }
+
+/* Agenda semanal */
+.week-grid { display: grid; grid-template-columns: repeat(7, minmax(120px, 1fr)); gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+.week-day { border: 1px solid var(--line); background: var(--surface); border-radius: 5px; padding: 10px; min-height: 260px; display: flex; flex-direction: column; gap: 6px; }
+.week-day.today { border-color: var(--navy); box-shadow: inset 0 2px 0 var(--navy); }
+.week-day header { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.week-day header strong { font-family: "Cormorant Garamond", serif; font-size: 24px; font-weight: 500; line-height: 1; }
+.week-day header .icon-button { margin-left: auto; min-width: 26px; min-height: 26px; }
+.week-item { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 7px 8px; border-radius: 4px; border: 1px solid var(--line); background: #ffffff8c; font-size: 12px; line-height: 1.3; }
+.week-item:hover { border-color: #13273f66; }
+.week-item:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+.week-item .tiny-label { font-size: 8px; color: var(--muted); }
+.week-item.visit { border-left: 3px solid var(--navy); }
+.week-item.late { border-left: 3px solid #9a2a1f; }
+.week-item.done { opacity: .5; text-decoration: line-through; }
+
+/* Leads e importación */
+.import-steps { margin: 0 0 16px; padding-left: 18px; font-size: 13px; line-height: 1.7; }
+.import-preview { max-height: 300px; overflow: auto; margin-bottom: 8px; }
+tr.row-error td { background: #9a2a1f0d; }
+
+/* Contratos */
+.contract-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 18px; }
+.contract-text { white-space: pre-wrap; font-family: "Cormorant Garamond", Georgia, serif; font-size: 15px; line-height: 1.55; background: #ffffff8c; border: 1px solid var(--line); border-radius: 5px; padding: 22px 26px; max-height: 62vh; overflow: auto; margin: 0; }
+.signature-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.doc-list ul { list-style: none; margin: 0 0 10px; padding: 0; }
+.doc-list li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.doc-list li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.doc-upload { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.doc-upload select, .doc-upload input[type="date"] { width: auto; min-height: 34px; padding: 5px 8px; font-size: 12px; }
+.doc-upload label.btn { cursor: pointer; }
+
+/* Reportes */
+.report-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.report-card h2 { font-size: 24px; margin: 0; }
+.bar-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.bar-list li { display: grid; grid-template-columns: minmax(90px, 160px) 1fr auto; align-items: center; gap: 12px; font-size: 12px; }
+.bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { display: block; height: 10px; background: #13273f0f; border-radius: 0 4px 4px 0; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--navy); border-radius: 0 4px 4px 0; min-width: 2px; transition: width .3s; }
+.bar-list li:hover .bar-fill { background: #13273fd0; }
+.bar-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Alertas */
+.alert-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.alert-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 1px solid var(--line); border-left: 3px solid #13273f40; background: var(--surface); border-radius: 5px; padding: 14px 16px; }
+.alert-card.sev-alta { border-left-color: #9a2a1f; }
+.alert-card.sev-media { border-left-color: var(--navy); }
+.alert-card h3 { font-size: 20px; margin: 4px 0; }
+.alert-card p { margin: 0; font-size: 12px; }
+.alert-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+
+/* Equipo */
+.agent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.agent-card { display: flex; flex-direction: column; gap: 10px; }
+.agent-card h2 { font-size: 24px; margin: 0; }
+.agent-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; }
+.agent-stats dt { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.agent-stats dd { margin: 2px 0 0; font-family: "Cormorant Garamond", serif; font-size: 26px; line-height: 1.1; }
+.goal { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.goal .tiny-label { display: inline-flex; align-items: center; gap: 5px; }
+.progress { font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+.progress .bar-track { border-radius: 4px; }
+
+/* Unidades / habitaciones */
+.units-table input, .units-table select { min-height: 34px; padding: 5px 8px; font-size: 12px; }
+.units-table td:nth-child(2) input, .units-table td:nth-child(3) input { max-width: 100px; }
+.qualification .form-grid { width: 100%; }
+
+@media (max-width: 1100px) {
+  .report-grid, .contract-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .alert-card { flex-direction: column; align-items: flex-start; }
+  .alert-actions { justify-content: flex-start; }
+  .bar-list li { grid-template-columns: 90px 1fr auto; }
+  .agent-stats { grid-template-columns: repeat(2, 1fr); }
+}

@@ -1,0 +1,102 @@
+# ML CORE · Real Estate Intelligence
+
+CRM privado de Mari Lozada Real Estate. Es una reconstrucción editable del original de Manus (`core.marilozada.com`), ampliada con los módulos que necesita una inmobiliaria: inventario (incluido el alquiler por habitaciones), leads desde WhatsApp, pipeline, agenda, agentes, contratos, finanzas, reportes y automatizaciones.
+
+- **Stack:** React 19, Vite, TypeScript, Tailwind v4, wouter, lucide y sonner (el mismo que la web pública).
+- **Datos:** hoy funciona con una base de datos simulada en el navegador. El esquema para el servidor real (Supabase) está en `supabase/migrations`.
+
+## Arrancar
+
+```bash
+npm install
+npm run dev      # http://localhost:5174
+npm run build    # genera dist/
+```
+
+En el modo demo, el login muestra un botón de acceso por rol (Administración, Dirección, Comercial y ATC). Cada rol ve y puede hacer cosas distintas. La contraseña común de demo está en `src/demo/seed.ts`. Para volver a los datos iniciales: **Administración → Restablecer datos de demostración**.
+
+> ⚠ **Datos simulados.** Las 6 propiedades son las del catálogo demo de la web pública. Los clientes, contratos, pagos y facturas son ficticios. No hay que introducir datos personales reales en el modo demo.
+
+## Módulos
+
+| # | Módulo | Ruta | Qué incluye |
+|---|---|---|---|
+| 1 | **Propiedades** | `/propiedades` | Ficha completa (48 campos por sección, garaje, referencia catastral), estados, venta o alquiler, **alquiler completo, por habitaciones o por plantas** (cada unidad con precio, estado e inquilino), fotos, **documentos** (escritura, nota simple, certificado energético…) con caducidad, propietario vinculado a un contacto, publicación en la web y dirección exacta solo con permiso. |
+| 2 | **Leads** | `/leads` | Bandeja de leads de WhatsApp y otros canales. **Importación y exportación en Excel** (solo el número es obligatorio) con vista previa, deduplicación por teléfono y asignación automática por zona. Cualificación: interés, ocupantes, ingresos, mascotas, aval y clasificación. |
+| 2 | **Clientes y demandas** | `/clientes`, `/clientes/360/:id` | Compradores, inquilinos y propietarios. Origen, presupuesto, preferencias, historial de interacciones y próxima acción. Cruce estricto con la cartera. |
+| 3 | **Oportunidades** | `/operaciones` | Pipeline contacto inicial → visita agendada → visita realizada → negociación → cierre. Une propiedad (o habitación), cliente y agente, con probabilidad, fecha estimada, importe, ganada o perdida y motivo. |
+| 4 | **Agenda** | `/agenda` | Calendario semanal por agente y vista de lista. Visitas con **recordatorio al cliente** por WhatsApp, email o SMS. Al programar o completar una visita, la oportunidad avanza sola. |
+| 5 | **Equipo** | `/equipo` | Zonas por agente (para asignar leads), % de comisión, metas mensuales (honorarios y cierres) y desempeño individual. |
+| 6 | **Contratos** | `/contratos` | Borradores de arrendamiento de vivienda, de temporada y de habitación, compraventa, arras y encargos. Firmas, vencimientos y renovaciones, documentos del contrato e impresión en PDF. |
+| 7 | **Finanzas** | `/finanzas` | Cuotas de alquiler generadas desde el contrato, cobros y **mora**, comisiones por cobrar y por pagar a agentes, y facturas de honorarios con IVA. |
+| 8 | **Reportes** | `/reportes` | Propiedades por estado y operación, leads por origen, conversión del pipeline, cierres, leads y honorarios por agente, motivos de pérdida y ocupación de habitaciones. Cada gráfico tiene su tabla; exportación a CSV. |
+| 9 | **Alertas** | `/alertas` | Vencimiento de contratos, firmas pendientes, leads fríos o sin asignar, recordatorios de visita, rentas impagadas, documentos que caducan, disponibilidad sin revalidar y oportunidades paradas. Envío por WhatsApp en un clic y reglas configurables. |
+| — | Panel, Coincidencias, Administración, ML CORE AI | `/`, `/clientes/coincidencias`, `/administracion` | Igual que en el original, con permisos por rol. |
+
+Pendientes del original: Property Scout, Captación, Vista privada, Sales Guardian y Campañas de reactivación. Aparecen como «En reconstrucción».
+
+## Leads de WhatsApp → CRM (plantilla Excel)
+
+- **Plantilla:** `public/plantillas/plantilla-leads-ml-core.xlsx`. Se descarga desde **Leads → Descargar plantilla** y se regenera con `python scripts/plantilla_leads.py`.
+- **Columnas:** las mismas 14 que ya usa el equipo (Número, Nombre, Interés, Propiedad de interés, Ocupantes, Documentación, Ingresos / actividad, Mascotas, Garantías / aval, Clasificación, Origen, Estado, Fecha de contacto, Notas), más 4 opcionales: Email, Zona de interés, Presupuesto máx. e Idioma. Tiene listas desplegables y una hoja de instrucciones.
+- **Formatos aceptados:** el formato antiguo (cabeceras sin tildes, «Arriendo»), la plantilla nueva y CSV.
+- **Reglas al importar:**
+  - El único campo obligatorio es el **Número**.
+  - El teléfono se normaliza con su prefijo; sin prefijo y con 9 cifras se asume España (+34).
+  - Si el número ya existe, el lead se **actualiza**. Las celdas vacías no borran nada.
+  - Si no existe, se **crea** con una tarea de «Primera respuesta» y se asigna al agente de su zona o al que menos carga tenga.
+- **Exportar:** **Leads → Exportar a Excel** genera el mismo formato, así que el archivo sirve para editarlo y volver a cargarlo.
+
+## Conexión con la web pública
+
+La tabla de propiedades es la misma para el CRM y la web:
+
+- **Contrato de datos:** la web ya lee el esquema `mlcore.real-catalogue.v1` (`MariLozadaWeb/src/lib/catalog.ts`). El CRM lo genera en `src/core/catalogue.ts`.
+- **Endpoint:** `GET /api/core/catalogue`. En la web basta con poner `VITE_CATALOG_URL` apuntando a esa ruta o a la vista `public_catalogue` de Supabase.
+- **Qué se publica:** solo los inmuebles con autorización de comercialización y la casilla «Mostrar en la web».
+- **Dirección:** la exacta y el mapa solo salen con «Publicar dirección», que requiere permiso del propietario.
+- **Alquiler por habitaciones:** sale una ficha por cada habitación disponible.
+- **Exportación manual:** desde **Propiedades → Catálogo web** se descarga ese mismo JSON.
+
+## Adaptación al mercado español
+
+El negocio está en Valencia y la Costa Blanca, así que los términos y los documentos siguen la normativa española:
+
+| Término de la lista de requisitos | En el CRM |
+|---|---|
+| Parqueaderos | Plazas de garaje |
+| Certificado de tradición | Nota simple registral |
+| Arriendo | Alquiler |
+| Estrato | No existe en España; no se incluye |
+
+Los contratos se basan en la LAU 29/1994 y el Código Civil, y son **borradores que debe revisar el asesor legal** antes de usarlos.
+
+## Estructura
+
+```
+src/
+  core/        types.ts (modelo), domain.ts (reglas, etapas, campos), leads.ts (Excel),
+               contracts.ts (plantillas y cuotas), automations.ts (alertas), catalogue.ts (web)
+  demo/        seed.ts (datos simulados), server.ts (API simulada /api/core/*)
+  lib/         api.ts (cliente demo/api), format.ts
+  components/  Shell, Assistant, Modal, PropertyImage, Documents
+  pages/       Dashboard, Properties(+Form), Leads, Clients, Client360, Matching,
+               Operations (pipeline + agenda), Contracts, Finance, Reports, Team,
+               Automations, Admin
+  styles/      core.css + modules.css (portados del original), additions.css
+scripts/plantilla_leads.py              genera la plantilla Excel
+supabase/migrations/0001…, 0002…        esquema, seguridad por filas y vistas de la web
+```
+
+## Siguiente fase: servidor
+
+1. Crear el proyecto en Supabase y aplicar las migraciones.
+2. Implementar `/api/core/*` con la misma forma que `src/demo/server.ts` y poner `VITE_DATA_MODE=api`.
+3. Usar Supabase Auth para el acceso individual y Storage privado para fotos y documentos.
+4. Automatizar los avisos con una tarea programada (cron) que calcule las alertas de `automations.ts` y las envíe por WhatsApp Business API o por un flujo de n8n.
+5. Añadir firma electrónica con validez legal (Signaturit o DocuSign) y emitir las facturas conforme a Verifactu.
+6. Migrar los datos de Manus (pedir la exportación al cliente) y, después, cambiar el DNS de `core.marilozada.com`. **El DNS no se toca antes de esa migración.**
+
+## Despliegue
+
+Es una aplicación estática (`dist/`). `public/.htaccess` sirve para Apache (IONOS): rutas de la SPA, HTTPS, cabeceras de seguridad y `noindex`.
