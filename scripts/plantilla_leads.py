@@ -103,7 +103,7 @@ ins["A1"] = "Cómo usar esta plantilla"
 ins["A1"].font = Font(size=15, bold=True, color=NAVY)
 steps = [
     ("1. Un lead por fila", "Cada contacto de WhatsApp (o de otro canal) va en una sola fila de la pestaña Leads."),
-    ("2. Único campo obligatorio", "Número, con prefijo internacional (+34, +44, +57…). Es el identificador del lead: si ya existe en el CRM se actualiza, si no se crea uno nuevo. Sin prefijo y con 9 cifras se asume España (+34)."),
+    ("2. Único campo obligatorio", "Número, con prefijo internacional (+34, +44, +33…). Es el identificador del lead: si ya existe en el CRM se actualiza, si no se crea uno nuevo. Sin prefijo y con 9 cifras se asume España (+34)."),
     ("3. Todo lo demás es opcional", "Llena solo lo que el contacto haya respondido. Una celda vacía no borra lo que ya haya en el CRM."),
     ("4. Listas desplegables", "Interés, Mascotas, Clasificación, Origen, Estado e Idioma tienen opciones para mantener los datos consistentes; también puedes escribir otro valor. «Arriendo» se entiende como Alquiler."),
     ("5. Fechas y presupuesto", "Fecha de contacto en formato AAAA-MM-DD o DD/MM/AAAA. Presupuesto solo con números (euros)."),

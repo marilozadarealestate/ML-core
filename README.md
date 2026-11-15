@@ -58,9 +58,9 @@ La tabla de propiedades es la misma para el CRM y la web:
 - **Alquiler por habitaciones:** sale una ficha por cada habitación disponible.
 - **Exportación manual:** desde **Propiedades → Catálogo web** se descarga ese mismo JSON.
 
-## Adaptación al mercado español
+## Mercado: solo España
 
-El negocio está en Valencia y la Costa Blanca, así que los términos y los documentos siguen la normativa española:
+Decisión confirmada (15/11/2026): el CRM es solo para España (Valencia y Costa Blanca), en euros y con la normativa española. Los términos de la lista de requisitos se adaptaron así:
 
 | Término de la lista de requisitos | En el CRM |
 |---|---|
