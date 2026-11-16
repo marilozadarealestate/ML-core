@@ -132,6 +132,8 @@ export const PROPERTY_FIELDS: FieldDef[] = [
   { key: "includedExpenses", label: "Gastos incluidos", section: "Comercialización", kind: "text" },
   { key: "deposit", label: "Fianza", section: "Comercialización", kind: "number" },
   { key: "conditions", label: "Condiciones comerciales", section: "Comercialización", kind: "text" },
+  { key: "requirements", label: "Requisitos para el inquilino", section: "Comercialización", kind: "text" },
+  { key: "petsAllowed", label: "Admite mascotas", section: "Comercialización", kind: "boolean" },
   { key: "rentalDuration", label: "Duración del alquiler", section: "Comercialización", kind: "text" },
   { key: "ownerNotes", label: "Propietario o agencia de origen", section: "Gestión interna", kind: "text", internal: true },
   { key: "fees", label: "Honorarios acordados", section: "Gestión interna", kind: "number", internal: true },

@@ -3,7 +3,8 @@
 // catálogo demo de la web pública). Personas, demandas, tareas y operaciones son ficticias.
 // Ninguna persona real aparece aquí: no introducir datos personales de clientes en el modo demo.
 import { ROLE_DEFAULT_PERMISSIONS } from "../core/domain";
-import type { AutomationSettings, Contact, Contract, Deal, Demand, Invoice, Payment, Property, Task, User } from "../core/types";
+import type { AutomationSettings, BotSettings, Contact, Contract, Conversation, Deal, Demand, Invoice, Payment, Property, Task, User } from "../core/types";
+import { DEFAULT_BOT_CONFIG } from "../../supabase/functions/_shared/bot";
 
 /** Contraseña común de los usuarios de demostración (solo modo demo, nunca en producción). */
 export const DEMO_PASSWORD = "mlcore-demo";
@@ -57,6 +58,8 @@ export const seedProperties: Property[] = bases.map((b, i) => {
   const details: Property["details"] = {
     province: b.province, postalCode: b.postalCode, floor: b.floor, lift: b.lift,
     energyCertificate: i % 2 ? "En trámite" : "E", rentalDuration: "Larga estancia", deposit: b.price * 2,
+    petsAllowed: i % 3 === 0 ? true : i % 3 === 1 ? false : null,
+    requirements: "Solvencia demostrable + seguro de impago",
   };
   for (const f of b.features) if (FEATURE_DETAIL[f]) details[FEATURE_DETAIL[f]] = true;
   return {
@@ -198,3 +201,33 @@ export const seedSettings: AutomationSettings = {
   documentExpiryDays: 60,
   dismissed: [],
 };
+
+export const seedBot: BotSettings = {
+  enabled: false,
+  autoCreateLeads: false,
+  saveLabels: ["Cliente", "Lead cualificado"],
+  welcomeText: DEFAULT_BOT_CONFIG.welcomeText,
+  handoffText: DEFAULT_BOT_CONFIG.handoffText,
+  outOfHoursText: DEFAULT_BOT_CONFIG.outOfHoursText,
+  hours: DEFAULT_BOT_CONFIG.hours,
+  visitMinutes: DEFAULT_BOT_CONFIG.visitMinutes,
+  maxRentShare: DEFAULT_BOT_CONFIG.maxRentShare,
+  aiEnabled: false,
+  channels: [
+    { kind: "whatsapp", name: "WhatsApp Mari Lozada Real Estate", display: "+34 641 21 21 54", active: false },
+    { kind: "instagram", name: "Instagram", display: "Sin conectar", active: false },
+    { kind: "web", name: "Formularios de marilozada.com", display: "marilozada.com", active: false },
+  ],
+};
+
+export const seedConversations: Conversation[] = [
+  {
+    id: "cv-1", channel: "web", externalUserId: "tom@example.test", displayName: "Tom Sample", contactId: "c-2", status: "Pendiente", mode: "humano",
+    assignedTo: "u-luis", labels: ["Relocation"], unread: 1, lastMessageAt: iso(-1, 11),
+    messages: [{ id: "m-1", direction: "in", author: "contacto", at: iso(-1, 11), body: "[Formulario «relocation»]\nNos mudamos a València en enero, somos 4. Buscamos 3 habitaciones cerca de un colegio internacional." }],
+  },
+  {
+    id: "cv-2", channel: "instagram", externalUserId: "ig-demo-1", displayName: "@sofia.demo", status: "Abierta", mode: "bot", labels: [], unread: 1, lastMessageAt: iso(0, 9),
+    messages: [{ id: "m-2", direction: "in", author: "contacto", at: iso(0, 9), body: "Hola! Vi vuestro reel del ático, ¿sigue disponible?" }],
+  },
+];

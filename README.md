@@ -31,6 +31,7 @@ En el modo demo, el login muestra un botón de acceso por rol (Administración, 
 | 7 | **Finanzas** | `/finanzas` | Cuotas de alquiler generadas desde el contrato, cobros y **mora**, comisiones por cobrar y por pagar a agentes, y facturas de honorarios con IVA. |
 | 8 | **Reportes** | `/reportes` | Propiedades por estado y operación, leads por origen, conversión del pipeline, cierres, leads y honorarios por agente, motivos de pérdida y ocupación de habitaciones. Cada gráfico tiene su tabla; exportación a CSV. |
 | 9 | **Alertas** | `/alertas` | Vencimiento de contratos, firmas pendientes, leads fríos o sin asignar, recordatorios de visita, rentas impagadas, documentos que caducan, disponibilidad sin revalidar y oportunidades paradas. Envío por WhatsApp en un clic y reglas configurables. |
+| 10 | **Conversaciones** | `/conversaciones` | Bandeja unificada de WhatsApp, Instagram y formularios web. Bot que envía la ficha, cualifica y agenda visitas; etiquetas que guardan el chat como cliente; traspaso a una persona y simulador para probar el bot. Ver [docs/MENSAJERIA.md](docs/MENSAJERIA.md). |
 | — | Panel, Coincidencias, Administración, ML CORE AI | `/`, `/clientes/coincidencias`, `/administracion` | Igual que en el original, con permisos por rol. |
 
 Pendientes del original: Property Scout, Captación, Vista privada, Sales Guardian y Campañas de reactivación. Aparecen como «En reconstrucción».
@@ -46,6 +47,13 @@ Pendientes del original: Property Scout, Captación, Vista privada, Sales Guardi
   - Si el número ya existe, el lead se **actualiza**. Las celdas vacías no borran nada.
   - Si no existe, se **crea** con una tarea de «Primera respuesta» y se asigna al agente de su zona o al que menos carga tenga.
 - **Exportar:** **Leads → Exportar a Excel** genera el mismo formato, así que el archivo sirve para editarlo y volver a cargarlo.
+
+## Mensajería y bot (implementado, sin activar)
+
+- **Base de datos real:** proyecto Supabase `ml-core` (región París), con las migraciones `0001`–`0004` aplicadas.
+- **Servidor:** cuatro funciones en `supabase/functions` (webhook de Meta, formulario web, respuesta del agente y recordatorios). Están escritas y sin desplegar: se despliegan cuando haya credenciales de Meta.
+- **Bot:** `supabase/functions/_shared/bot.ts`. El mismo archivo corre en el servidor y en el simulador del CRM. Pruebas: `node scripts/probar-bot.ts`.
+- **Todo nace apagado:** canales inactivos y bot desactivado. Requisitos y pasos de activación en [docs/MENSAJERIA.md](docs/MENSAJERIA.md).
 
 ## Conexión con la web pública
 
@@ -90,7 +98,7 @@ supabase/migrations/0001…, 0002…        esquema, seguridad por filas y vista
 
 ## Siguiente fase: servidor
 
-1. Crear el proyecto en Supabase y aplicar las migraciones.
+1. ~~Crear el proyecto en Supabase y aplicar las migraciones.~~ Hecho: proyecto `ml-core`.
 2. Implementar `/api/core/*` con la misma forma que `src/demo/server.ts` y poner `VITE_DATA_MODE=api`.
 3. Usar Supabase Auth para el acceso individual y Storage privado para fotos y documentos.
 4. Automatizar los avisos con una tarea programada (cron) que calcule las alertas de `automations.ts` y las envíe por WhatsApp Business API o por un flujo de n8n.

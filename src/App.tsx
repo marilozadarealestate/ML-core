@@ -7,6 +7,7 @@ import { Login } from "./pages/Login";
 import { Dashboard } from "./pages/Dashboard";
 import { Properties } from "./pages/Properties";
 import { Leads } from "./pages/Leads";
+import { Conversations } from "./pages/Conversations";
 import { Clients } from "./pages/Clients";
 import { Client360 } from "./pages/Client360";
 import { Matching } from "./pages/Matching";
@@ -42,8 +43,11 @@ function Workspace() {
           <Route path="/leads">
             <Leads />
           </Route>
+          <Route path="/conversaciones">
+            <Conversations />
+          </Route>
           <Route path="/clientes/atc">
-            <Redirect to="/leads" />
+            <Redirect to="/conversaciones" />
           </Route>
           <Route path="/clientes/coincidencias">
             <Matching />

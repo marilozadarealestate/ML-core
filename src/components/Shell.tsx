@@ -13,6 +13,7 @@ import {
   Inbox,
   LogOut,
   Menu,
+  MessagesSquare,
   Search,
   Settings,
   ShieldCheck,
@@ -34,6 +35,7 @@ import { Assistant, type AssistantTask } from "./Assistant";
 export const NAV: { title: string; path: string; icon: typeof House; perm?: Permission }[] = [
   { title: "Inicio", path: "/", icon: House },
   { title: "Propiedades", path: "/propiedades", icon: Building2 },
+  { title: "Conversaciones", path: "/conversaciones", icon: MessagesSquare },
   { title: "Leads", path: "/leads", icon: Inbox },
   { title: "Clientes y demandas", path: "/clientes", icon: Users },
   { title: "Oportunidades", path: "/operaciones", icon: Handshake },
@@ -119,6 +121,9 @@ export function Shell({ children }: { children: (openAI: (t?: AssistantTask) => 
               <n.icon size={18} strokeWidth={1.5} />
               <span>{n.title}</span>
               {n.path === "/clientes" && <small>{state?.demands.filter((d) => d.active).length || 0}</small>}
+              {n.path === "/conversaciones" && !!state?.conversations.some((c) => c.unread) && (
+                <small className="urgent">{state.conversations.reduce((a, c) => a + c.unread, 0)}</small>
+              )}
               {n.path === "/leads" && <small>{state?.contacts.filter((c) => c.status === "Nuevo").length || 0}</small>}
               {n.path === "/alertas" && !!alerts.length && <small className={urgent ? "urgent" : ""}>{alerts.length}</small>}
             </Link>

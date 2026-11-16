@@ -379,6 +379,8 @@ export interface CoreState {
   payments: Payment[];
   invoices: Invoice[];
   settings: AutomationSettings;
+  conversations: Conversation[];
+  bot: BotSettings;
   database: { connected: boolean; mode: "demo" | "api"; revision: number };
 }
 
@@ -394,4 +396,51 @@ export interface MatchResult {
   failures: string[];
   preferences: string[];
   score: number;
+}
+
+// ---------- Mensajería unificada (WhatsApp, Instagram, formularios web) ----------
+export type ChannelKind = "whatsapp" | "instagram" | "web";
+
+export interface ChatMessage {
+  id: string;
+  direction: "in" | "out";
+  author: "contacto" | "bot" | "agente" | "sistema";
+  body: string;
+  at: string;
+  userName?: string;
+  status?: string;
+}
+
+export interface Conversation {
+  id: string;
+  channel: ChannelKind;
+  externalUserId: string;
+  displayName: string;
+  contactId?: string;
+  propertyId?: string;
+  status: "Abierta" | "Pendiente" | "Cerrada";
+  /** bot = responde el bot; humano = lo lleva una persona y el bot calla. */
+  mode: "bot" | "humano";
+  assignedTo?: string;
+  labels: string[];
+  botState?: unknown;
+  unread: number;
+  lastMessageAt: string;
+  messages: ChatMessage[];
+}
+
+export interface BotSettings {
+  /** Interruptor general: apagado, los mensajes se guardan pero el bot no responde. */
+  enabled: boolean;
+  autoCreateLeads: boolean;
+  /** Etiquetas que, al ponerlas en un chat, guardan el contacto como cliente en el CRM. */
+  saveLabels: string[];
+  welcomeText: string;
+  handoffText: string;
+  outOfHoursText: string;
+  hours: { days: number[]; from: string; to: string };
+  visitMinutes: number;
+  maxRentShare: number;
+  aiEnabled: boolean;
+  channels: { kind: ChannelKind; name: string; display: string; active: boolean }[];
 }

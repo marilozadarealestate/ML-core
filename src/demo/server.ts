@@ -6,8 +6,11 @@ import { leadPatch, phoneKey, previewImport, type LeadRow } from "../core/leads"
 import { nextContractReference, nextInvoiceNumber, rentSchedule } from "../core/contracts";
 import { toCatalogue } from "../core/catalogue";
 import type { Contact, CoreState, Deal, Permission, Session, User } from "../core/types";
+import { messagingRoutes } from "./messaging";
 import {
   DEMO_PASSWORD,
+  seedBot,
+  seedConversations,
   seedContacts,
   seedContracts,
   seedDeals,
@@ -20,7 +23,7 @@ import {
   seedUsers,
 } from "./seed";
 
-const DB_KEY = "mlcore-demo-db-v2";
+const DB_KEY = "mlcore-demo-db-v3";
 const SESSION_KEY = "mlcore-demo-session";
 
 type Db = Omit<CoreState, "database"> & { revision: number };
@@ -46,6 +49,8 @@ function fresh(): Db {
     payments: seedPayments,
     invoices: seedInvoices,
     settings: seedSettings,
+    conversations: seedConversations,
+    bot: seedBot,
     revision: 1,
   });
 }
@@ -132,6 +137,8 @@ function stateFor(u: User): CoreState {
     payments: confidential ? db.payments : [],
     invoices: confidential ? db.invoices : [],
     settings: db.settings,
+    conversations: db.conversations,
+    bot: db.bot,
     database: { connected: true, mode: "demo", revision: db.revision },
   };
 }
@@ -198,6 +205,17 @@ export async function demoRequest<T>(path: string, method = "GET", body?: unknow
     db.settings.dismissed = [...new Set([...db.settings.dismissed, ...((b.ids as string[]) ?? [])])].slice(-500);
     save();
     return ok(db.settings);
+  }
+
+  // ---- Mensajería: conversaciones, bot y simulador ----
+  if (seg[0] === "conversations" || seg[0] === "bot-settings") {
+    if (seg[0] === "bot-settings") requirePerm(u, "manageUsers", "confidential");
+    else requirePerm(u, "manageContacts", "edit");
+    const result = messagingRoutes({ db, user: u, uid, pickAgent }, seg, M, b);
+    if (result !== undefined) {
+      save();
+      return ok(result);
+    }
   }
 
   // ---- Propiedades ----
