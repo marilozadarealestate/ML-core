@@ -16,6 +16,7 @@ import {
   Search,
   ShieldCheck,
   Globe,
+  Download,
 } from "lucide-react";
 import { useAction, useCore } from "../core/context";
 import { fieldsFor, fieldValue, goodMatches, propertyQuality, PROPERTY_STATUSES, OPERATIONS } from "../core/domain";
@@ -23,6 +24,7 @@ import type { Property } from "../core/types";
 import { Modal } from "../components/Modal";
 import { PropertyImage } from "../components/PropertyImage";
 import { PropertyGallery } from "../components/PropertyGallery";
+import { BulkBar, ExportModal, SavedFilters, type FilterSet } from "./PropertyTools";
 import { PropertyForm } from "./PropertyForm";
 import { api } from "../lib/api";
 import { DocumentList } from "../components/Documents";
@@ -59,10 +61,29 @@ function PropertyMeta({ p }: { p: Property }) {
 const verification = (p: Property) =>
   p.availabilityStatus === "Confirmada" ? "confirmada" : p.availabilityStatus === "No disponible" ? "no disponible" : "pendiente";
 
-function PropertyCard({ p, view, onOpen, confidential }: { p: Property; view: string; onOpen: () => void; confidential: boolean }) {
+function PropertyCard({
+  p,
+  view,
+  onOpen,
+  confidential,
+  selected,
+  onToggle,
+}: {
+  p: Property;
+  view: string;
+  onOpen: () => void;
+  confidential: boolean;
+  selected?: boolean;
+  onToggle?: () => void;
+}) {
   const q = propertyQuality(p, confidential);
   return (
-    <article className={`card property-card ${view === "list" ? "property-row" : ""}`}>
+    <article className={`card property-card ${view === "list" ? "property-row" : ""} ${selected ? "is-selected" : ""}`}>
+      {onToggle && (
+        <label className="card-select" title="Seleccionar">
+          <input type="checkbox" checked={!!selected} onChange={onToggle} aria-label={`Seleccionar ${p.reference}`} />
+        </label>
+      )}
       <button type="button" className="property-card-main" onClick={onOpen} aria-label={`Abrir ficha de ${p.title}`}>
         <PropertyImage property={p} className="property-image" />
         <div className="property-info">
@@ -109,6 +130,8 @@ export function Properties() {
   const handled = useRef("");
   const [q, setQ] = useState("");
   const [manager, setManager] = useState("all");
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [exporting, setExporting] = useState<Property[] | null>(null);
   const [status, setStatus] = useState("all");
   const [operation, setOperation] = useState("all");
   const [zone, setZone] = useState("all");
@@ -204,6 +227,26 @@ export function Properties() {
   const pages = Math.max(1, Math.ceil(list.length / PAGE));
   const current = Math.min(page, pages);
   const shown = list.slice((current - 1) * PAGE, current * PAGE);
+  const filters: FilterSet = { q, manager, status, operation, zone, confirm, quality, collection };
+  const applyFilters = (f: FilterSet) => {
+    setQ(f.q ?? "");
+    setManager(f.manager ?? "all");
+    setStatus(f.status ?? "all");
+    setOperation(f.operation ?? "all");
+    setZone(f.zone ?? "all");
+    setConfirm(f.confirm ?? "all");
+    setQuality(f.quality ?? "all");
+    setCollection(f.collection ?? "active");
+  };
+  const selectable = edit || can("export") || can("publish");
+  const toggle = (id: string) =>
+    setPicked((x) => {
+      const n = new Set(x);
+      if (n.has(id)) n.delete(id);
+      else n.add(id);
+      return n;
+    });
+  const selectedList = state.properties.filter((p) => picked.has(p.id));
   const clear = () => {
     setQ("");
     setStatus("all");
@@ -292,6 +335,7 @@ export function Properties() {
         />
         <Select label="Zona" value={zone} onChange={setZone} options={[["all", "Todas las zonas"], ["Valencia", "Valencia"], ["Costa Blanca", "Costa Blanca"], ["Por clasificar", "Por clasificar"]]} />
         <Select label="Operación" value={operation} onChange={setOperation} options={[["all", "Todas las operaciones"], ...OPERATIONS.map((o) => [o, o] as [string, string])]} />
+        <SavedFilters current={filters} onApply={applyFilters} />
         <div className="view-toggle" role="group" aria-label="Vista de resultados">
           <button className={`icon-button ${view === "grid" ? "active" : ""}`} type="button" aria-label="Vista de tarjetas" aria-pressed={view === "grid"} onClick={() => setView("grid")}>
             <LayoutGrid aria-hidden="true" />
@@ -307,12 +351,34 @@ export function Properties() {
           {list.length} {list.length === 1 ? "propiedad" : "propiedades"}
         </p>
         {!edit && <p className="muted">Consulta sin permiso de edición.</p>}
+        <div className="row results-actions">
+          {selectable && !!shown.length && (
+            <button type="button" className="text-link" onClick={() => setPicked((x) => new Set([...x, ...shown.map((p) => p.id)]))}>
+              Seleccionar esta página
+            </button>
+          )}
+          {can("export") && (
+            <button type="button" className="btn btn-secondary btn-small" onClick={() => setExporting(list)} disabled={!list.length}>
+              <Download size={14} /> Exportar a Excel
+            </button>
+          )}
+        </div>
       </div>
+      {selectedList.length > 0 && (
+        <BulkBar
+          selected={selectedList}
+          properties={state.properties}
+          filteredCount={list.length}
+          onSelectFiltered={() => setPicked(new Set(list.map((p) => p.id)))}
+          onClear={() => setPicked(new Set())}
+          onExport={() => setExporting(selectedList)}
+        />
+      )}
 
       {shown.length ? (
         <section className={`property-grid ${view === "list" ? "property-list" : ""}`} aria-label="Resultados de propiedades">
           {shown.map((p) => (
-            <PropertyCard key={p.id} p={p} view={view} onOpen={() => setSelected(p)} confidential={confidential} />
+            <PropertyCard key={p.id} p={p} view={view} onOpen={() => setSelected(p)} confidential={confidential} selected={picked.has(p.id)} onToggle={selectable ? () => toggle(p.id) : undefined} />
           ))}
         </section>
       ) : (
@@ -350,6 +416,7 @@ export function Properties() {
           }}
         />
       )}
+      {exporting && <ExportModal properties={exporting} onClose={() => setExporting(null)} />}
       {editing && <PropertyForm property={editing === "new" ? undefined : editing} onClose={() => setEditing(null)} />}
     </div>
   );

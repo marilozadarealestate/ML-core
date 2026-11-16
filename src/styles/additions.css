@@ -254,3 +254,19 @@ tr.row-error td { background: #9a2a1f0d; }
 /* Captación */
 .prospect-actions { flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
 .prospect-actions .btn { display: inline-flex; align-items: center; gap: 5px; }
+
+/* Listado de propiedades: selección, filtros guardados, exportación y acciones masivas */
+.property-card { position: relative; }
+.card-select { position: absolute; top: 8px; left: 8px; z-index: 2; display: flex; padding: 5px; background: #ffffffeb; border-radius: 3px; cursor: pointer; }
+.card-select input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
+.property-card.is-selected { outline: 2px solid var(--navy, #13273f); outline-offset: -2px; }
+.saved-filters { display: inline-flex; align-items: center; gap: 4px; }
+.results-actions { gap: 12px; align-items: center; margin-left: auto; }
+.results-actions .btn, .bulk-bar .btn { display: inline-flex; align-items: center; gap: 5px; }
+.bulk-bar { position: sticky; top: 8px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.bulk-bar .text-link { display: inline-flex; align-items: center; gap: 4px; }
+.bulk-sep { width: 1px; align-self: stretch; background: var(--line); }
+.bulk-manager { display: inline-flex; gap: 6px; align-items: center; }
+.bulk-manager input { width: 130px; }
+.export-columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 16px; border: 0; padding: 0; margin: 12px 0; max-height: 50vh; overflow: auto; }
+.export-quick { gap: 14px; }
