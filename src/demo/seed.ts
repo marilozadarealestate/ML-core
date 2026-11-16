@@ -1,10 +1,11 @@
 // Datos de demostración de ML CORE.
-// ⚠ SIMULADOS. Las 6 propiedades son los alquileres de inmuebles_seed.md (mismos datos que el
-// catálogo demo de la web pública). Personas, demandas, tareas y operaciones son ficticias.
+// Propiedades: la cartera real de Inmovilla (cartera-real.json, 46 fichas) más las de prueba que no
+// coinciden con ella. Personas, demandas, tareas y operaciones son ficticias.
 // Ninguna persona real aparece aquí: no introducir datos personales de clientes en el modo demo.
 import { ROLE_DEFAULT_PERMISSIONS } from "../core/domain";
 import type { AutomationSettings, BotSettings, Contact, Contract, Conversation, Deal, Demand, Invoice, Payment, Property, Task, User } from "../core/types";
 import { DEFAULT_BOT_CONFIG } from "../../supabase/functions/_shared/bot";
+import cartera from "./cartera-real.json";
 
 /** Contraseña común de los usuarios de demostración (solo modo demo, nunca en producción). */
 export const DEMO_PASSWORD = "mlcore-demo";
@@ -54,7 +55,7 @@ const FEATURE_DETAIL: Record<string, string> = {
   Trastero: "storage", "Aire acondicionado": "airConditioning",
 };
 
-export const seedProperties: Property[] = bases.map((b, i) => {
+const simulatedProperties: Property[] = bases.map((b, i) => {
   const details: Property["details"] = {
     province: b.province, postalCode: b.postalCode, floor: b.floor, lift: b.lift,
     energyCertificate: i % 2 ? "En trámite" : "E", rentalDuration: "Larga estancia", deposit: b.price * 2,
@@ -115,6 +116,23 @@ export const seedProperties: Property[] = bases.map((b, i) => {
     updatedAt: created,
   } satisfies Property;
 });
+
+/**
+ * Cartera real exportada de Inmovilla (scripts/importar_inmovilla.py), sin datos personales de
+ * propietarios y sin fotos. Si una referencia coincide con una propiedad simulada, manda el dato
+ * real y se conservan las habitaciones, documentos, agente y propietario simulados de los que
+ * cuelgan las tareas, oportunidades y contratos de la demo.
+ */
+const real = cartera as unknown as Property[];
+export const seedProperties: Property[] = [
+  ...real.map((r) => {
+    const sim = simulatedProperties.find((s) => s.id === r.id);
+    return sim
+      ? { ...r, rentalMode: sim.rentalMode, units: sim.units, documents: sim.documents, owners: sim.owners, agentId: sim.agentId }
+      : r;
+  }),
+  ...simulatedProperties.filter((s) => !real.some((r) => r.id === s.id)),
+];
 
 const contact = (c: Partial<Contact> & Pick<Contact, "id" | "name">): Contact => {
   const full: Contact = {

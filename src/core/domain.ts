@@ -138,6 +138,9 @@ export const PROPERTY_FIELDS: FieldDef[] = [
   { key: "ownerNotes", label: "Propietario o agencia de origen", section: "Gestión interna", kind: "text", internal: true },
   { key: "fees", label: "Honorarios acordados", section: "Gestión interna", kind: "number", internal: true },
   { key: "authorizationEvidence", label: "Evidencia de autorización", section: "Gestión interna", kind: "text", internal: true },
+  { key: "photosFolder", label: "Carpeta de fotos (Drive)", section: "Gestión interna", kind: "text", internal: true },
+  { key: "photosExpected", label: "Fotos en la ficha de origen", section: "Gestión interna", kind: "number", internal: true },
+  { key: "inmovillaCode", label: "Código Inmovilla", section: "Gestión interna", kind: "text", internal: true },
 ];
 
 /** Campos que se guardan en la raíz de la propiedad (no en details). */

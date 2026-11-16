@@ -441,7 +441,17 @@ function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => vo
                   .map((f) => (
                     <div key={f.key}>
                       <dt className="muted">{f.label}</dt>
-                      <dd>{f.key === "price" ? money(p.price) : show(fieldValue(p, f.key))}</dd>
+                      <dd>
+                        {f.key === "price" ? (
+                          money(p.price)
+                        ) : typeof fieldValue(p, f.key) === "string" && /^https?:\/\//.test(String(fieldValue(p, f.key))) ? (
+                          <a className="text-link" href={String(fieldValue(p, f.key))} target="_blank" rel="noreferrer">
+                            Abrir enlace
+                          </a>
+                        ) : (
+                          show(fieldValue(p, f.key))
+                        )}
+                      </dd>
                     </div>
                   ))}
               </dl>

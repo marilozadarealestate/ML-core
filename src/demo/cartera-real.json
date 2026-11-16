@@ -1,0 +1,3695 @@
+[
+ {
+  "id": "p-1020",
+  "reference": "ML-1020",
+  "title": "Piso de temporada en Ayora",
+  "description": "¡Descubre tu hogar en Valencia!\nEste luminoso piso de 100 metros cuadrados es el lugar perfecto para familias o parejas que buscan comodidad y amplitud durante su estancia temporal. Con tres habitaciones, una cocina equipada y un baño, tendrás todo lo que necesitas para sentirte como en casa.\nUbicado en una zona tranquila y bien comunicada, este piso te ofrece la tranquilidad que buscas sin sacrificar la conveniencia. Además, los gastos están incluidos, lo que hace que sea aún más atractivo.\ndisponible 30 octubre maximo 11 meses.\n¿Tienes mascotas? ¡No hay problema! Este piso acepta mascotas.\n¿Listo para mudarte? ¡Escríbenos vía WhatsApp y asegura tu nuevo hogar en Valencia!",
+  "address": "Calle de L'Alcalde Cano Coloma, 1",
+  "zone": "El Grau",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1300.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 70.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46022",
+   "floor": "1ª",
+   "lift": false,
+   "furnished": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1Zg2Sb631CtV5Wxgo0pJIKzm6zJjfAAs0",
+   "photosExpected": 11,
+   "inmovillaCode": "22096087",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "julio y agosto inclusive cuestan 1400, pero que si es de febrero a junio 1200 €/ mes.\nHasta junio 1.150.\nHasta agosto y 11 meses 1.150.\npero julio/agosto 1.200\n\nCaptado por Mari · Gestionado por Mari (Inmovilla 22096087).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-1020",
+    "at": "2026-10-01T04:23:53+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 22096087 · alta original 2025-01-15"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.466267,
+   "lng": -0.336239
+  },
+  "archivedAt": null,
+  "createdAt": "2025-01-15T08:42:22+01:00",
+  "updatedAt": "2026-10-01T04:23:53+01:00",
+  "owners": [
+   {
+    "id": "o-1020",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-1034",
+  "reference": "ML-1034",
+  "title": "Piso en Canet de Berenguer",
+  "description": "¡Vive la experiencia de un refugio costero en Playa Almarda! Este encantador piso de 80 m², situado en la pintoresca localidad de Playa Almarda, es el escenario perfecto para crear nuevos recuerdos durante los meses de octubre a mayo (desde octubre de 2026 hasta mayo de 2027). Diseñado para brindar comodidad y tranquilidad, este acogedor hogar cuenta con 3 habitaciones espaciosas y un baño completo, ideal para familias o parejas que buscan un rincón de paz cerca del mar.\nImagina despertar cada mañana con la brisa marina acariciando tu rostro y el sonido relajante de las olas rompiendo en la playa. La ubicación estratégica del piso te permite disfrutar de vistas encantadoras y acceder fácilmente a la playa, donde las aguas cristalinas y la arena fina te invitan a relajarte y disfrutar del sol en un entorno paradisíaco.\nCanet en Berenguer, a solo unos minutos, se presenta como un destino turístico excepcional con un clima mediterráneo envidiable, perfecto para aprovechar al máximo cada día de sol y playa. Con 1250 metros de costa, sus extensas playas de arena dorada y aguas transparentes hacen de este lugar un paraíso para los amantes del mar y las actividades al aire libre.\nEl alquiler por solo 750€ al mes incluye el consumo de agua, ofreciéndote una opción conveniente y económica. Cabe destacar que la electricidad e internet no están incluidos, permitiéndote gestionar estos servicios según tus necesidades.\nNo dejes pasar esta oportunidad única de vivir en un entorno privilegiado. Contáctanos ahora para obtener más información y dar el primer paso hacia una experiencia inolvidable en este maravilloso rincón de la Costa Mediterránea. ¡Tu nuevo hogar en Playa Almarda te espera para que disfrutes de la vida junto al mar!",
+  "address": "Calle Burjassot, 3",
+  "zone": "100m. Playa",
+  "municipality": "Canet d'en Berenguer",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Alquilada",
+  "price": 750.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 80.0,
+  "availability": "",
+  "availabilityStatus": "No disponible",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46017",
+   "floor": "2ª",
+   "lift": false,
+   "furnished": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "pool": true,
+   "condition": "Entrar a vivir",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1CQcNdOp1cwswE5cmz64Mb98PKZE9qfzB",
+   "photosExpected": 15,
+   "inmovillaCode": "22096101",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Terraza",
+   "Piscina comunitaria"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": false,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 22096101).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-cierre-1034",
+    "at": "2025-09-24T13:10:01+01:00",
+    "by": "Inmovilla",
+    "action": "Operación cerrada",
+    "detail": "Cierre registrado en Inmovilla el 2025-09-24"
+   },
+   {
+    "id": "h-imp-1034",
+    "at": "2026-10-01T04:11:39+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 22096101 · alta original 2025-05-06"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.67982,
+   "lng": -0.220923
+  },
+  "archivedAt": null,
+  "createdAt": "2025-05-06T08:27:52+01:00",
+  "updatedAt": "2026-10-01T04:11:39+01:00",
+  "owners": [
+   {
+    "id": "o-1034",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-1039",
+  "reference": "ML-1039",
+  "title": "Piso de temporada en la Malvarrosa",
+  "description": "Disponible a partir del 01 de Octubre por quincena o mes completo.\nDisfruta del verano en uno de los barrios más auténticos y vibrantes de Valencia: a pasos de la Playa Malvarrosa, ideal para quienes buscan sol, mar y comodidad.\n• Ubicación: Playa Malvarrosa.\n• Capacidad: Hasta 6 personas.\n• Superficie: 105 m².\nDistribución:\n• 4 habitaciones:\n• 2 dobles con cama de 150.\n• 2 individuales con cama de 105.\n• 1 baño completo.\n• Cocina totalmente equipada.\n• Suelos de parquet.\nTarifas actualizadas:\n• Mes completo: 1.800 €.Quincena: 1.500€.Semana 950€.\nIdeal para familias o grupos que quieran disfrutar del verano en una ubicación privilegiada, cerca de la playa, restaurantes, paseo marítimo y todos los servicios.\n¡Reserva ya y asegura tu verano en Valencia!",
+  "address": "Calle del Padre Antón Martín, 3",
+  "zone": "Playa de la Malvarrosa",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Alquilada",
+  "price": 1800.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 4,
+  "bathrooms": 1,
+  "area": 100.0,
+  "availability": "",
+  "availabilityStatus": "No disponible",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46011",
+   "floor": "3ª",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1Kj01L7tlrpayFSGxiyi5BvbEpkihLlO5",
+   "photosExpected": 20,
+   "inmovillaCode": "22096106",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Aire acondicionado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": false,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 22096106).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-cierre-1039",
+    "at": "2026-03-05T15:49:07+01:00",
+    "by": "Inmovilla",
+    "action": "Operación cerrada",
+    "detail": "Cierre registrado en Inmovilla el 2026-03-05"
+   },
+   {
+    "id": "h-imp-1039",
+    "at": "2026-10-01T03:55:52+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 22096106 · alta original 2025-04-11"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.475576133,
+   "lng": -0.328729495
+  },
+  "archivedAt": null,
+  "createdAt": "2025-04-11T09:39:25+01:00",
+  "updatedAt": "2026-10-01T03:55:52+01:00",
+  "owners": [
+   {
+    "id": "o-1039",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-1041",
+  "reference": "ML-1041",
+  "title": "Piso de temporada en Cabanyal",
+  "description": "¡Bienvenido a tu hogar en Valencia! Este acogedor piso de temporada en alquiler es justo lo que estabas buscando para ti y tu familia. Con 3 habitaciones amplias y luminosas, y 1 baño completo con bañera, este lugar tiene todo lo que necesitas para vivir cómodamente.\nUbicado en la zona de Carrer del Marí Blas de Lezo, este piso se encuentra en un edificio con ascensor y está completamente amueblado y equipado. Solo necesitas traer tus maletas y podrás empezar a disfrutar de este acogedor espacio. La cocina está equipada con todo lo necesario para preparar tus comidas favoritas y disfrutar de momentos especiales juntos.\nAdemás, su ubicación es inmejorable. En una zona tranquila pero cerca de todos los servicios que puedas necesitar, como supermercados, tiendas, restaurantes y transporte público. Estarás a pocos minutos de la playa y del centro de la ciudad, lo que te permitirá disfrutar de todo lo que Valencia tiene para ofrecer.\nNo esperes más para reservar este piso para tu familia. Estará disponible desde Enero 2027 por 1450€/mes.\n¡No dejes pasar esta oportunidad de vivir en un lugar acogedor y espacioso en Valencia! ¡Ven a visitarlo hoy mismo!",
+  "address": "Calle de Marino Blas de Lezo",
+  "zone": "El Cabanyal - El Canyamelar",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Alquilada",
+  "price": 1450.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 100.0,
+  "availability": "",
+  "availabilityStatus": "No disponible",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46022",
+   "floor": "1ª",
+   "lift": true,
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/15WK6P0ho_NZflpZaMhoEZI5o5dB8VSLt",
+   "photosExpected": 23,
+   "inmovillaCode": "22096108",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado",
+   "Aire acondicionado",
+   "Terraza"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": false,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 22096108).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-cierre-1041",
+    "at": "2026-04-15T13:55:37+01:00",
+    "by": "Inmovilla",
+    "action": "Operación cerrada",
+    "detail": "Cierre registrado en Inmovilla el 2026-04-15"
+   },
+   {
+    "id": "h-imp-1041",
+    "at": "2026-10-01T03:39:57+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 22096108 · alta original 2024-04-29"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.470347548,
+   "lng": -0.33561059
+  },
+  "archivedAt": null,
+  "createdAt": "2024-04-29T17:25:00+01:00",
+  "updatedAt": "2026-10-01T03:39:57+01:00",
+  "owners": [
+   {
+    "id": "o-1041",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-1047",
+  "reference": "ML-1047",
+  "title": "Piso de temporada disponible en la Patacona",
+  "description": "¡Descubre el encanto de La Patacona y haz de tu estancia en Valencia una experiencia inolvidable! Te ofrecemos la oportunidad de alquilar este maravilloso piso, disponible octubre y noviembre, disponible nuevamente Febreo 2027 a Junio 2027. Si estás buscando un refugio acogedor y espacioso para tu familia, ¡este es el lugar ideal!\nCon una superficie de 80 m², este piso te brindará el confort que necesitas. Consta de 2 luminosas habitaciones y 1 baño, todo completamente amueblado y equipado con wifi para que te sientas como en casa desde el primer momento. Disfruta de momentos inolvidables en la terraza, donde podrás relajarte mientras contemplas las vistas. Situado en la 5ª planta, el piso ofrece un ambiente exterior que te permitirá disfrutar de la brisa marina.\nEl edificio cuenta con ascensor, aire acondicionado para los días calurosos y una piscina comunitaria que será el lugar perfecto para refrescarte en verano. Además, incluirás una plaza de parking, lo que te facilitará la llegada y salida en cualquier momento.\nTendrás la oportunidad de vivir en un entorno privilegiado como La Patacona, donde la playa y la modernidad se encuentran. No dejes pasar esta oportunidad única de disfrutar de la vida en Valencia. ¡Reserva tu temporada antes de que se agote! La Patacona te espera con los brazos abiertos. ¡Te encantará!",
+  "address": "Avenida Vicent Blasco Ibañez Novelista, 9",
+  "zone": "La Patacona",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Alquilada",
+  "price": 1500.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "area": 80.0,
+  "availability": "",
+  "availabilityStatus": "No disponible",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46120",
+   "floor": "5ª",
+   "lift": true,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "garage": true,
+   "pool": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1QFV2Mro40g4ft8j-6DPagoSAL5NDyDbf",
+   "photosExpected": 15,
+   "inmovillaCode": "22096114",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado",
+   "Aire acondicionado",
+   "Terraza",
+   "Piscina comunitaria",
+   "Armarios empotrados",
+   "Garaje"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": false,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Mes de mayo 1650.\nMes de junio 2200 euros.\nAbril 1500.\nMayo 1575.\nJunio 2100.\na mayo 1450€ y mayo 1500€.\n\nCaptado por Mari · Gestionado por Mari (Inmovilla 22096114).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-cierre-1047",
+    "at": "2025-09-01T13:04:33+01:00",
+    "by": "Inmovilla",
+    "action": "Operación cerrada",
+    "detail": "Cierre registrado en Inmovilla el 2025-09-01"
+   },
+   {
+    "id": "h-imp-1047",
+    "at": "2026-10-01T03:20:52+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 22096114 · alta original 2025-02-17"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.488781595,
+   "lng": -0.327444904
+  },
+  "archivedAt": null,
+  "createdAt": "2025-02-17T17:02:53+01:00",
+  "updatedAt": "2026-10-01T03:20:52+01:00",
+  "owners": [
+   {
+    "id": "o-1047",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-1063",
+  "reference": "ML-1063",
+  "title": "Piso de temporada en Beteró",
+  "description": "¿Estás listo para dar el siguiente paso hacia tu nuevo hogar en una de las zonas más exclusivas de Valencia? ¡Tu búsqueda ha terminado! Te presentamos un maravilloso piso en Beteró que te dejará sin aliento desde el primer momento.\nEste acogedor piso de 50 metros cuadrados es un refugio de confort y estilo. Con una habitación diseñada para ofrecerte el descanso que mereces y un baño que combina funcionalidad y elegancia, cada rincón de este espacio ha sido pensado para brindarte la mejor calidad de vida. La cocina, completamente equipada, espera ansiosa tus dotes culinarias, lista para que prepares deliciosas comidas y compartas momentos inolvidables.\nImagina llegar a casa y disfrutar de la comodidad de un espacio completamente amueblado, donde cada detalle está cuidado con esmero. Y, para que no te preocupes por nada, el edificio cuenta con ascensor, facilitando así tus desplazamientos diarios.\nUbicado en una zona privilegiada, este piso te ofrece la oportunidad de disfrutar del dinamismo y encanto de Valencia, con una amplia oferta cultural, gastronómica y de ocio a tu alcance. Todo esto por solo 1500€ al mes. ¡Y atención! Estará disponible 15 de agosto, así que no lo dudes más.\nEsta es tu oportunidad única de comenzar un nuevo capítulo en una de las áreas más deseadas de la ciudad. Ven a conocer este maravilloso piso que está listo para recibirte y convertirte en su nuevo inquilino. ¡No dejes pasar la oportunidad de vivir rodeado de exclusividad y comodidad! ¡Te esperamos para que hagas de este lugar tu hogar!",
+  "address": "Calle de José María Haro",
+  "zone": "Beteró",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1500.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "area": 50.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46022",
+   "lift": true,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1j9uZIf0vg_IhZW1uxUelSjJex9OOWH54",
+   "photosExpected": 8,
+   "inmovillaCode": "22096130",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 22096130).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-1063",
+    "at": "2026-09-30T23:56:19+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 22096130 · alta original 2025-02-04"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.467158682,
+   "lng": -0.33942843
+  },
+  "archivedAt": null,
+  "createdAt": "2025-02-04T08:33:15+01:00",
+  "updatedAt": "2026-09-30T23:56:19+01:00",
+  "owners": [
+   {
+    "id": "o-1063",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-1070",
+  "reference": "ML-1070",
+  "title": "Piso de temporada en Patraix",
+  "description": "¡Bienvenido a Patraix! Un rincón de Valencia que respira autenticidad y modernidad al mismo tiempo. Este atractivo barrio se posiciona como una joya oculta, ideal para aquellos que anhelan vivir cerca del vibrante epicentro de la ciudad sin renunciar a la paz y la tranquilidad que ofrece un entorno residencial.\nUbicación privilegiada.\nSituado a tan solo 3 kilómetros del corazón de Valencia, puedes disfrutar de todas las posibilidades que te brinda la ciudad mientras regresas a la calidez de tu hogar en Patraix. En solo 10 minutos a pie, llegarás a la Plaza de España, un punto neurálgico de la ciudad lleno de vida y actividades.\nLas características de tu nuevo hogar.\nEste encantador piso, que estará disponible en noviembre, te ofrece un espacio ideal para crear recuerdos. Con una habitación doble y una individual, es perfecto tanto para parejas como para familias que buscan un espacio acogedor para vivir. La distribución del piso también cuenta con una cocina completamente equipada y un salón luminoso, donde cada rincón es propicio para compartir momentos inolvidables.\n¡Imagina disfrutar de una mañana soleada en tu amplio balcón! Un espacio ideal para disfrutar de tu café matutino o relajarte al final del día mientras contemplas las vistas de tu nuevo vecindario.\nComodidades a tu alcance.\nEl barrio de Patraix no solo destaca por su calma, sino también por su vitalidad comercial. Aquí encontrarás una variedad de comercios, tiendas y servicios que satisfacen todas tus necesidades diarias, creando una experiencia de vida práctica y cómoda.\nUn entorno en constante crecimiento.\nEste barrio no solo es un lugar para vivir, es un entorno en crecimiento, donde cada día hay algo nuevo que descubrir. Patraix ofrece un balance perfecto entre la vida urbana y la comodidad del hogar, convirtiéndolo en un destino atractivo para todos.\nSi estás en la búsqueda de tu nuevo hogar, este piso por solo 1300€/mes, disponible a partir de 1 de Octubre no dudes en contactarnos para obtener más detalles o agendar una visita. ¡Este puede ser el comienzo de una nueva etapa en tu vida! Patraix te espera con los brazos abiertos.",
+  "address": "Calle del Maestro Bellver, 19",
+  "zone": "Patraix",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Alquilada",
+  "price": 1300.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "area": 74.0,
+  "availability": "",
+  "availabilityStatus": "No disponible",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46018",
+   "floor": "2ª",
+   "door": "5",
+   "lift": true,
+   "furnished": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1BxpQ22AjiBvr6uhqRVWMm31l1ljGDQ0g",
+   "photosExpected": 11,
+   "inmovillaCode": "22096137",
+   "originalOperation": "Alquiler de Temporada"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado",
+   "Terraza"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": false,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Campo añadido en Inmovilla: Planta: 2\n\nCaptado por Mari · Gestionado por Mari (Inmovilla 22096137).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-cierre-1070",
+    "at": "2026-04-08T18:53:56+01:00",
+    "by": "Inmovilla",
+    "action": "Operación cerrada",
+    "detail": "Cierre registrado en Inmovilla el 2026-04-08"
+   },
+   {
+    "id": "h-imp-1070",
+    "at": "2026-09-30T22:51:50+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 22096137 · alta original 2024-09-27"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.465487602,
+   "lng": -0.391422919
+  },
+  "archivedAt": null,
+  "createdAt": "2024-09-27T09:28:55+01:00",
+  "updatedAt": "2026-09-30T22:51:50+01:00",
+  "owners": [
+   {
+    "id": "o-1070",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-1075",
+  "reference": "ML-1075",
+  "title": "Piso de temporada en Javea",
+  "description": "Imagina despertar cada mañana en una de las dos amplias habitaciones, donde la luz natural inunda cada rincón y la tranquilidad te envuelve. Con dos baños elegantemente diseñados, no tendrás que preocuparte por las prisas matutinas. Disfruta de tu café en la terraza privada, admirando las impresionantes vistas al Arenal, donde el mar y el cielo se funden en una sinfonía de colores.\nEste espacio ha sido cuidadosamente reformado y cuenta con muebles a estrenar que combinan estilo y funcionalidad. Mantente conectado con el mundo gracias al Wifi y relájate en el sofá mientras disfrutas de tus programas favoritos en la Smart TV. Y no te olvides de los días soleados: tu propio oasis te espera en la piscina rodeada de un exuberante jardín, el lugar ideal para refrescarte y disfrutar del sol.\n¿Tienes un coche? No te preocupes, el garaje está incluido para tu conveniencia. Además, con aire acondicionado, podrás escapar del calor y disfrutar de una estancia fresca y agradable en cualquier momento del día.\nDesde Octubre a marzo/abril 950€. Disfruta este rincón mágico de Jávea.\n¿Listo para sumergirte en esta experiencia única? ¡No esperes más! Reserva ahora y vive la belleza de Jávea como nunca antes. Tu aventura te está esperando.",
+  "address": "Avenida Libertad, 38",
+  "zone": "Adsubia",
+  "municipality": "Jávea - Xàbia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Alquilada",
+  "price": 950.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 80.0,
+  "availability": "",
+  "availabilityStatus": "No disponible",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Alicante",
+   "postalCode": "03738",
+   "floor": "2ª",
+   "lift": true,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "garage": true,
+   "pool": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1lOejcaAOKsZ0sX7uMD8AnLapMe9TfZwT",
+   "photosExpected": 9,
+   "inmovillaCode": "22096142",
+   "originalOperation": "Alquiler de Temporada"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado",
+   "Aire acondicionado",
+   "Terraza",
+   "Piscina comunitaria",
+   "Garaje"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": false,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Resto octubre a mayo: 900€. Wifi incluido Agua y luz aparte\n\nCaptado por Mari · Gestionado por Mari (Inmovilla 22096142).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-cierre-1075",
+    "at": "2026-03-18T14:27:00+01:00",
+    "by": "Inmovilla",
+    "action": "Operación cerrada",
+    "detail": "Cierre registrado en Inmovilla el 2026-03-18"
+   },
+   {
+    "id": "h-imp-1075",
+    "at": "2026-09-11T13:21:32+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 22096142 · alta original 2024-05-14"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 38.769263,
+   "lng": 0.188664
+  },
+  "archivedAt": null,
+  "createdAt": "2024-05-14T20:58:00+01:00",
+  "updatedAt": "2026-09-11T13:21:32+01:00",
+  "owners": [
+   {
+    "id": "o-1075",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01516",
+  "reference": "ML-01516",
+  "title": "Piso en el Cabanyal",
+  "description": "¡Financiamos hasta el 100% + gastos y reformas!\nTanto para extranjeros como locales, evaluamos documentación en diferentes monedas: euros, dólares americanos, libras esterlinas, dólares canadienses, dólares australianos, entre otras. Además, financiamos locales comerciales hasta el 100%, incluso sin cambio de uso. ¡Haz realidad tus proyectos con nosotros!\nCon 4 habitaciones y 2 baños, es ideal para familias o para quienes necesitan espacio adicional. La cocina equipada e independiente es un gran plus, y los 95 metros cuadrados te ofrecen mucho espacio para disfrutar..\nTener ascensor y estar cerca de la playa de la Malvarrosa es una combinación excelente..\n¡Sin duda, es un lugar muy conveniente y cómodo! Si necesitas más información o ayuda, no dudes en preguntar. ?\n¡Financiamos hasta el 100% + gastos y reformas!\nTanto para extranjeros como locales, evaluamos documentación en diferentes monedas: euros, dólares americanos, libras esterlinas, dólares canadienses, dólares australianos, entre otras. Además, financiamos locales comerciales hasta el 100%, incluso sin cambio de uso. ¡Haz realidad tus proyectos con nosotros!",
+  "address": "Carrer de Cavite, 21",
+  "zone": "El Cabanyal - El Canyamelar",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Venta",
+  "status": "Disponible",
+  "price": 243000.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 4,
+  "bathrooms": 2,
+  "area": 95.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46011",
+   "lift": true,
+   "usefulArea": 85.0,
+   "kitchen": "Equipada, Independiente",
+   "views": "Al Río",
+   "exterior": "Exterior",
+   "gallery": true,
+   "condition": "De origen",
+   "energyCertificate": "En trámite",
+   "photosExpected": 8,
+   "inmovillaCode": "22726168",
+   "originalOperation": "Vender",
+   "conditions": "VPO"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Balcón",
+   "Galería",
+   "Zona infantil",
+   "Metro cerca",
+   "Tranvía cerca",
+   "Tren cerca",
+   "Autobús cerca"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": false,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 22726168).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01516",
+    "at": "2026-09-30T22:25:38+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 22726168 · alta original 2024-10-05"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.47714254,
+   "lng": -0.32682507
+  },
+  "archivedAt": null,
+  "createdAt": "2024-10-05T13:21:19+01:00",
+  "updatedAt": "2026-09-30T22:25:38+01:00",
+  "owners": [
+   {
+    "id": "o-01516",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01573",
+  "reference": "ML-01573",
+  "title": "Encanto y Comodidad en Leliana: Chalet Ideal con Piscina y Cercanía al Centro Comercial El Osito",
+  "description": "¡Financiamos hasta el 100% + gastos y reformas!\nTanto para extranjeros como locales, evaluamos documentación en diferentes monedas: euros, dólares americanos, libras esterlinas, dólares canadienses, dólares australianos, entre otras. Además, financiamos locales comerciales hasta el 100%, incluso sin cambio de uso. ¡Haz realidad tus proyectos con nosotros!\nDescubre este maravilloso chalet de una planta, situado en la tranquila urbanización de Leliana. Con 180 metros cuadrados llenos de luz, esta propiedad te ofrece un estilo de vida cómodo y relajado. Cuenta con 3 amplias habitaciones equipadas con armarios empotrables, ideales para maximizar tu espacio de almacenamiento.\nDisfruta de la calidez del aire acondicionado y la serenidad del hilo musical en toda la casa. La cocina es espaciosa y perfecta para aquellos que aman cocinar y compartir momentos especiales. Además, cuenta con dos encantadoras terrazas donde podrás relajarte y disfrutar del clima.\nLa parcela de 600 metros cuadrados incluye una impresionante piscina, ideal para refrescarte en los días soleados, y un amplio paellero donde podrás deleitar a tus amigos y familiares con deliciosas paellas al aire libre. Todo el espacio está perfectamente iluminado, con un elegante acabado de hormigón impreso que añade un toque moderno.\nLa comunidad es tranquila y amigable, con vecinos que valoran la convivencia. Y para tu comodidad, estás a pocos minutos del centro comercial El Osito, donde encontrarás todo lo que necesitas.\n¡No pierdas la oportunidad de vivir en este idílico chalet que combina confort, estilo y cercanía a los mejores servicios!",
+  "address": "L'Eliana, la Cima",
+  "zone": "La pobla de Vallbona",
+  "municipality": "La Pobla de Vallbona",
+  "typology": "Casa",
+  "operation": "Venta",
+  "status": "Disponible",
+  "price": 355000.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 3,
+  "area": 192.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46183",
+   "lift": false,
+   "usefulArea": 180.0,
+   "plotArea": 720.0,
+   "kitchen": "Equipada, Con Isla",
+   "furnished": true,
+   "airConditioning": true,
+   "heating": "Acumuladores",
+   "orientation": "Este",
+   "views": "Jardín",
+   "exterior": "Exterior",
+   "terrace": true,
+   "gallery": true,
+   "garage": true,
+   "storage": true,
+   "pool": true,
+   "garden": true,
+   "condition": "Entrar a vivir",
+   "energyCertificate": "En trámite",
+   "fees": 5005.5,
+   "photosFolder": "https://drive.google.com/drive/folders/1HalM7v8PC748lSqCQtxkSnob0t_w6ojl",
+   "photosExpected": 15,
+   "inmovillaCode": "22954648",
+   "originalOperation": "Vender"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Aire acondicionado",
+   "Bomba de frío y calor",
+   "Calefacción",
+   "Calefacción central",
+   "Terraza",
+   "Balcón",
+   "Galería",
+   "Patio",
+   "Jardín",
+   "Piscina propia",
+   "Trastero",
+   "Baño en suite",
+   "Barbacoa",
+   "Solárium",
+   "Lavadero",
+   "Buhardilla",
+   "Caja fuerte",
+   "Urbanización",
+   "Vigilancia 24 h",
+   "Zona infantil",
+   "Cerca de la playa",
+   "Tren cerca",
+   "Autobús cerca",
+   "Cerca de la universidad",
+   "Golf cerca",
+   "Garaje"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 22954648).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01573",
+    "at": "2026-09-30T21:51:22+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 22954648 · alta original 2024-10-26"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.59042137,
+   "lng": -0.55289509
+  },
+  "archivedAt": null,
+  "createdAt": "2024-10-26T18:56:48+01:00",
+  "updatedAt": "2026-09-30T21:51:22+01:00",
+  "owners": [
+   {
+    "id": "o-01573",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01683",
+  "reference": "ML-01683",
+  "title": "Estudio en el Cabañal",
+  "description": "¡Descubre tu nuevo hogar en el corazón del Cabañal! ?\nTe presentamos un exclusivo y amplio loft que redefine la vida costera, ubicado a solo 75 metros de la emblemática playa de la Malvarrosa. Este singular espacio de más de 150 m² es el refugio perfecto para quienes valoran el diseño moderno y la comodidad en su día a día.\nAl cruzar la puerta, serás recibido por techos altos de más de 5 metros que crean una sensación de grandiosidad y luminosidad inigualable. La distribución diáfana del loft te brinda la libertad de personalizar el espacio a tu estilo, permitiéndote convertirlo en un hogar que refleje tu personalidad y necesidades.\nImagina disfrutar de la brisa marina y los sonidos del oleaje a solo unos pasos de tu puerta. La ubicación es simplemente inmejorable, en una de las zonas más codiciadas de la Malvarrosa, rodeado de servicios que facilitan tu día a día. Desde cafeterías acogedoras hasta tiendas locales, todo está al alcance de tu mano.\nEste loft no es solo un lugar para vivir, es un estilo de vida. Por tan solo 2.200 €/mes La oportunidad de alquilarlo por 11 meses te permite disfrutar de esta joya costera en un ambiente que combina lo mejor del diseño contemporáneo con la calidez de la vida mediterránea.\n¡No dejes pasar esta oportunidad única de vivir a un paso del mar! Contáctanos para más información y ven a explorar tu nuevo hogar. ??",
+  "address": "Calle de Eugenia Viñes, 211",
+  "zone": "El Cabanyal - El Canyamelar",
+  "municipality": "Valencia",
+  "typology": "Estudio",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 2200.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 0,
+  "bathrooms": 1,
+  "area": 150.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46011",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1Uk1sDBqHbhGORC3Mkv5DUCW-tWu4L-wU",
+   "photosExpected": 13,
+   "inmovillaCode": "23624727",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 23624727).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01683",
+    "at": "2026-09-30T13:51:59+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 23624727 · alta original 2025-01-24"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.471092523,
+   "lng": -0.325657257
+  },
+  "archivedAt": null,
+  "createdAt": "2025-01-24T15:38:19+01:00",
+  "updatedAt": "2026-09-30T13:51:59+01:00",
+  "owners": [
+   {
+    "id": "o-01683",
+    "name": "Propietario pendiente de identificar",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01709",
+  "reference": "ML-01709",
+  "title": "¡Oportunidad en Valencia – Barrio de La Luz!",
+  "description": "¡Financiamos hasta el 100% + gastos y reformas!\nTanto para extranjeros como locales, evaluamos documentación en diferentes monedas: euros, dólares americanos, libras esterlinas, dólares canadienses, dólares australianos, entre otras. Además, financiamos locales comerciales hasta el 100%, incluso sin cambio de uso. ¡Haz realidad tus proyectos con nosotros! Si buscas un piso con luz natural en cada rincón y con gran potencial para reformar a tu gusto, ¡este es el tuyo!\n• 4ª planta sin ascensor, ideal para quienes buscan una vivienda económica con posibilidades de reforma..\n• Ubicación: Barrio de La Luz, Valencia.\n• Superficie: 60 m² útiles.\n• Distribución:\n• Salón-comedor con balcón.\n• 2 habitaciones dobles + 1 individual.\n• Baño con luz natural.\n• Cocina con galería.\n• Todo exterior y muy luminoso, con vistas a los jardines de Misericordia.\n• Cerca de:\n• Hospital General y La Fe.\n• Centro Comercial Gran Turia.\n• Colegios y todos los servicios esenciales.\n• ¡Hazlo tuyo y conviértelo en el hogar que siempre has soñado! Contáctanos para más información o una visita.",
+  "address": "Calle de la Casa de la Misericordia, 18",
+  "zone": "La Llum",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Venta",
+  "status": "Disponible",
+  "price": 130000.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 65.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46014",
+   "floor": "4ª",
+   "lift": false,
+   "usefulArea": 60.0,
+   "exterior": "Exterior",
+   "condition": "Para reformar",
+   "energyCertificate": "En trámite",
+   "photosExpected": 13,
+   "inmovillaCode": "23700120",
+   "originalOperation": "Vender"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Balcón",
+   "Luminoso",
+   "Autobús cerca"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": false,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "⚠ no paga comisión. Intentar hacer visitas de a 2 clientes ya que tiene mucha demanda\n\nhttps://www.idealista.com/inmueble/107191716/.\nIBI: No llega a 100\n\nCaptado por Mari · Gestionado por Mari (Inmovilla 23700120).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01709",
+    "at": "2026-09-30T12:58:40+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 23700120 · alta original 2025-02-03"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": "https://www.idealista.com/inmueble/107191716/",
+  "mapPoint": {
+   "lat": 39.46623959,
+   "lng": -0.41011686
+  },
+  "archivedAt": null,
+  "createdAt": "2025-02-03T23:57:05+01:00",
+  "updatedAt": "2026-09-30T12:58:40+01:00",
+  "owners": [
+   {
+    "id": "o-01709",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01730",
+  "reference": "ML-01730",
+  "title": "Piso en el Cabañal",
+  "description": "¡Descubre tu refugio ideal en el corazón del Mediterráneo! Este encantador apartamento recién reformado es la combinación perfecta de comodidad y estilo, diseñado especialmente para aquellos que desean disfrutar de la vida vibrante de Valencia mientras teletrabajan, exploran la ciudad o se relajan bajo el sol junto a la playa.\nUbicado en el animado barrio del Cabanyal, uno de los sectores más emblemáticos y en auge de la ciudad, tendrás todo lo que necesitas al alcance de tu mano. Imagina salir de tu nuevo hogar y encontrar una variedad de supermercados, bares y restaurantes locales llenos de encanto, así como una rica oferta cultural que te invitará a descubrir todos los secretos de Valencia. A tan solo unos pasos de tu puerta, la playa y la Marina Real te esperan, ofreciendo un sinfín de actividades recreativas y momentos de desconexión en un entorno idílico.\nEste apartamento, que se encuentra en una primera planta sin ascensor, cuenta con un acogedor balcón amueblado donde podrás disfrutar de tus mañanas con un café mientras sientes la brisa marina. Con dos habitaciones, una de ellas con baño privado, y un baño completo adicional en el salón, cada rincón ha sido diseñado para maximizar tu confort y estilo de vida.\nAdemás, las excelentes conexiones de transporte público te brindan la libertad de desplazarte cómodamente al centro de la ciudad, al aeropuerto o a cualquier otro destino que desees explorar.\nPor solo 1.295 €/mes, Disponible desde Septiembre este apartamento es la opción perfecta para quienes buscan calidad, ubicación y una experiencia auténtica en Valencia. ¡No dejes pasar la oportunidad de hacer de este encantador espacio tu nuevo hogar!",
+  "address": "Calle del Mediterráneo, 23",
+  "zone": "El Cabanyal - El Canyamelar",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1295.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 66.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46011",
+   "floor": "1ª",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1-YJzpSIT3dJ7oCEgRPkfVfTS4kyszjDQ",
+   "photosExpected": 12,
+   "inmovillaCode": "23821232",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Aire acondicionado",
+   "Balcón"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 23821232).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01730",
+    "at": "2026-09-30T12:53:44+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 23821232 · alta original 2025-02-18"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.467729625,
+   "lng": -0.328540849
+  },
+  "archivedAt": null,
+  "createdAt": "2025-02-18T15:07:09+01:00",
+  "updatedAt": "2026-09-30T12:53:44+01:00",
+  "owners": [
+   {
+    "id": "o-01730",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01759",
+  "reference": "ML-01759",
+  "title": "Piso de temporada en Denia",
+  "description": "Te presentamos un exclusivo apartamento de alquiler de temporada en la maravillosa zona de Las Rotas, donde el sol y el mar se encuentran para brindarte una experiencia inolvidable.\n• Ubicación Perfecta: Situado en la Carretera de las Marinas, a solo 900 metros del vibrante centro de Dénia, podrás disfrutar de la mejor gastronomía, cultura y vida local, todo a un paso de tu hogar temporal. Además, ¡la playa está a solo 200 metros!\n• Oferta Imperdible: Disponible desde septiembre hasta mayo 2027 1.000 €/mes, con gastos incluidos. ¡No dejes pasar esta oportunidad de vivir junto al mar!\n• Características del Apartamento:.\n2 habitaciones amplias y luminosas, perfectas para descansar.\n2 baños modernos y funcionales, para mayor comodidad.\nAmplia terraza donde podrás disfrutar de tus desayunos al aire libre y del clima mediterráneo.\nGaraje privado con acceso mediante ascensor directo a la vivienda, para mayor comodidad.\nRelájate en la piscina comunitaria, accesible mediante rampas, ideal para todos.\nEste apartamento no es solo un lugar donde alojarte, ¡es un espacio para disfrutar del encanto de Dénia y la tranquilidad de Las Rotas! ??\n¡No esperes más! Consulta la disponibilidad y reserva tu estancia en este paraíso mediterráneo. ¡Te esperamos!",
+  "address": "Calle de las Marinas, 1",
+  "zone": "Las rotas",
+  "municipality": "Denia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1000.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 80.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Alicante",
+   "postalCode": "03700",
+   "lift": true,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "garage": true,
+   "pool": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1ZpTA_OIDoN-Hil9dg6Yv_OlaGFEDDDOy",
+   "photosExpected": 16,
+   "inmovillaCode": "24155441",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado",
+   "Terraza",
+   "Piscina comunitaria",
+   "Garaje"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Precio: 1.000 €/mes (gastos incluidos).\n• Disponibilidad adicional:\n• Junio: 595 €/semana (consultar precios).\n• Septiembre: Disponible (consultar).\n\nCaptado por Mari · Gestionado por Mari (Inmovilla 24155441).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01759",
+    "at": "2026-09-28T13:35:33+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 24155441 · alta original 2025-03-21"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 38.845251418,
+   "lng": 0.107294778
+  },
+  "archivedAt": null,
+  "createdAt": "2025-03-21T09:44:42+01:00",
+  "updatedAt": "2026-09-28T13:35:33+01:00",
+  "owners": [
+   {
+    "id": "o-01759",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01771",
+  "reference": "ML-01771",
+  "title": "Piso en barrio En Corts, amueblado",
+  "description": "Piso reforma a estrenar junto Ruzafa.\nPresentamos esta luminosa propiedad en una.primera planta con ascensor en un edificio del.año 1966, con reforma a estrenar. Al entrar a la.vivienda nos encontramos con una de las tres.habitaciones y un amplio salón con acceso a.un soleado balcón orientado al sur. Junto al.salón tenemos una gran cocina completamente.equipada con acceso a una terraza con zona.de lavadero. En la zona de noche tenemos una.habitación, un baño y la habitación principal.con baño en suite y vestidor. La vivienda ha sido.completamente reformada con materiales de.alta calidad.\nLa vivienda está ubicada a escasos metros del.emblemático barrio de Ruzafa.\nEs una zona.muy familiar y tranquila, teniendo como sus.principales vías la avenida Peris y Valero y.Doctor Waksman. Dispone de todos los servicios.(colegios, supermercados, farmacias, etc.)y.está bien comunicado con el centro de Valencia.mediante transporte público y está a 15 minutos.andando del mismo. No dude en ponerse en.contacto con nosotros, estaremos encantados.de atenderle.",
+  "address": "Calle de Ruben Vela, 6",
+  "zone": "En Corts",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Venta",
+  "status": "Disponible",
+  "price": 410000.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 103.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46007",
+   "door": "1",
+   "lift": true,
+   "constructionYear": 1966,
+   "usefulArea": 91.6,
+   "kitchen": "Equipada, Independiente",
+   "furnished": true,
+   "orientation": "Sur",
+   "exterior": "Exterior",
+   "condition": "Entrar a vivir",
+   "energyCertificate": "En trámite",
+   "photosExpected": 13,
+   "inmovillaCode": "24433627",
+   "originalOperation": "Vender"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado",
+   "Balcón",
+   "Patio",
+   "Luminoso",
+   "Céntrico",
+   "Metro cerca",
+   "Tren cerca",
+   "Autobús cerca"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 24433627).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01771",
+    "at": "2026-09-28T13:12:03+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 24433627 · alta original 2025-04-11"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.45730569,
+   "lng": -0.37383391
+  },
+  "archivedAt": null,
+  "createdAt": "2025-04-11T11:07:17+01:00",
+  "updatedAt": "2026-09-28T13:12:03+01:00",
+  "owners": [
+   {
+    "id": "o-01771",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01786",
+  "reference": "ML-01786",
+  "title": "Ático en Angel Guimera 1.900",
+  "description": "¡Disponible ya! Vivienda amplia y luminosa en pleno centro de Valencia – Ángel Guimerà.\nSe alquila elegante ático con contrato de media estancia (8 a 10 meses), ideal para quienes buscan amplitud, confort y una ubicación privilegiada.\n• Distribución cómoda y funcional:.\n2 habitaciones luminosas.\n2 baños completos.\nGran salón ideal para descansar o recibir visitas.\nCocina totalmente equipada.\nTerraza privada para disfrutar del aire libre.\nAire acondicionado en una de las habitaciones.\nEdificio con ascensor.\n?Situado en una de las zonas más céntricas y mejor conectadas de Valencia, con todo tipo de servicios, transporte público y comercios a pocos pasos.\n• No se admiten mascotas.\n• Disponible para entrar de inmediato.\n• Contrato entre 8 y 10 meses.\nUna opción perfecta para vivir con comodidad y estilo en el corazón de la ciudad.\n¡Contáctanos para más información o para agendar tu visita!",
+  "address": "Calle Angel Guimera, 71",
+  "zone": "Arrancapins",
+  "municipality": "Valencia",
+  "typology": "Ático",
+  "operation": "Alquiler temporal",
+  "status": "Alquilada",
+  "price": 1900.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 89.0,
+  "availability": "",
+  "availabilityStatus": "No disponible",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46008",
+   "floor": "7ª",
+   "lift": true,
+   "constructionYear": 2001,
+   "kitchen": "Equipada, Salon Cocina",
+   "exterior": "Exterior",
+   "condition": "Reformado",
+   "energyCertificate": "En trámite",
+   "cadastralReference": "4522412YJ2742D0169DB",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1pYSHzmYDIzwZGwPgOPnXZ8khIJKc2lvV",
+   "photosExpected": 10,
+   "inmovillaCode": "25065876",
+   "originalOperation": "Alquiler de Temporada"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Balcón",
+   "Baño en suite",
+   "Céntrico",
+   "Metro cerca",
+   "Autobús cerca"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": false,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "gestionado por gabriela\n\nCaptado por Mari · Gestionado por Mari (Inmovilla 25065876).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-cierre-01786",
+    "at": "2025-07-22T14:28:48+01:00",
+    "by": "Inmovilla",
+    "action": "Operación cerrada",
+    "detail": "Cierre registrado en Inmovilla el 2025-07-22"
+   },
+   {
+    "id": "h-imp-01786",
+    "at": "2026-09-28T13:07:02+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 25065876 · alta original 2025-05-19"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.4690823125312,
+   "lng": -0.39080268650584205
+  },
+  "archivedAt": null,
+  "createdAt": "2025-05-19T15:16:30+01:00",
+  "updatedAt": "2026-09-28T13:07:02+01:00",
+  "owners": [
+   {
+    "id": "o-01786",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01791",
+  "reference": "ML-01791",
+  "title": "Chalet en el Cabañal",
+  "description": "¡Descubre esta encantadora casa típica de tres alturas en el corazón vibrante del Cabanyal! Una joya que combina el encanto tradicional con comodidad moderna, perfecta para quienes desean vivir cerca del mar y la esencia auténtica del barrio.\nAccede fácilmente a pie de calle y entra en un espacio que te sorprenderá. En la planta baja, encontrarás una acogedora cocina, un luminoso comedor y un práctico baño, ideales para tus momentos diarios. Subiendo a la planta intermedia, te recibe un amplio salón con dos balcones que ofrecen vistas encantadoras de la calle Barraca, además de una oficina con una pequeña terraza interior, perfecta para trabajar o relajarte. En la última planta, descubre un dormitorio lleno de luz y una preciosa terraza donde podrás disfrutar del aire fresco y las vistas del barrio.\nVive la magia del Cabanyal, a solo unos pasos de las famosas playas de Las Arenas y La Patacona. La comodidad está garantizada con varias paradas de autobús (cuatro líneas) y la línea 4 de tranvía, que te conectan en solo 20 minutos con el centro de Valencia. Pensada para parejas o familias con un niño, esta casa ofrece espacios amplios, confortables y acogedores, diseñados para una estancia placentera en un ambiente íntimo y funcional.\n¡No dejes pasar esta oportunidad! La casa está disponible solo por 11 meses, ideal para quienes desean vivir una experiencia auténtica en uno de los barrios más vibrantes y con más carácter de la ciudad",
+  "address": "Calle de la Barraca, 266",
+  "zone": "El Cabanyal - El Canyamelar",
+  "municipality": "Valencia",
+  "typology": "Chalet",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1350.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "area": 95.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46011",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1Q8sxGa3lC1PdPaCLxs2FSio9Ar6fiPn3",
+   "photosExpected": 17,
+   "inmovillaCode": "25671706",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Aire acondicionado",
+   "Terraza",
+   "Balcón"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 25671706).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01791",
+    "at": "2026-09-26T14:06:58+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 25671706 · alta original 2025-06-06"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.473014106,
+   "lng": -0.328370169
+  },
+  "archivedAt": null,
+  "createdAt": "2025-06-06T15:16:03+01:00",
+  "updatedAt": "2026-09-26T14:06:58+01:00",
+  "owners": [
+   {
+    "id": "o-01791",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01793",
+  "reference": "ML-01793",
+  "title": "Piso de temporada en Jávea",
+  "description": "¡Descubre tu refugio ideal en Jávea!\n¿Buscas una vivienda cómoda, moderna y perfectamente equipada para disfrutar de unos meses inolvidables en la hermosa Costa Blanca? Te presentamos una fantástica oportunidad de alquiler de temporada en una de las localidades más codiciadas de la región.\nEste encantador apartamento cuenta con 2 amplias habitaciones y 2 baños completos, proporcionando espacio y comodidad para toda la familia o grupo de amigos. La cocina, completamente equipada, te invita a preparar deliciosas comidas con facilidad, mientras que el mobiliario moderno y acogedor crea un ambiente cálido y funcional..\nDisfruta del clima mediterráneo en la espectacular piscina comunitaria, perfecta para relajarte y refrescarte en los días soleados. Además, incluye una plaza de garaje para tu total comodidad y tranquilidad.\nDisponible de inmediato, este inmueble te ofrece la oportunidad de vivir en un entorno privilegiado desde esa fecha. Precio 1.000€ Alquiler temporal corto, idealmente 1–2 meses máximo.\nNo dejes pasar esta oportunidad de disfrutar de Jávea en un apartamento completamente equipado y listo para ti. ¡Contáctanos y haz de esta propiedad tu nuevo hogar temporal en la Costa Blanca!",
+  "address": "Avenida de la Llibertat, 38",
+  "zone": "Montañar-El Arenal",
+  "municipality": "Jávea - Xàbia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1000.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 100.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Alicante",
+   "postalCode": "03738",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "garage": true,
+   "pool": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1ZbSrqXBTiyXMsVlAf2m26IH31OasfQxA",
+   "photosExpected": 14,
+   "inmovillaCode": "25955756",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Aire acondicionado",
+   "Piscina comunitaria",
+   "Garaje"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Disponibilidad a partir de septiembre:\n• Entrada a partir del 15 de septiembre.\n• O bien entrada el 1 de octubre.(La vivienda no estará disponible antes).\nGastos de comunidad incluidos.\n• Agua y luz incluidos con límite de 200 € mensuales.\n• Junio (mes completo):.* 1.100 €.\n• Julio:.* 800 € por semana.* Julio completo (4 semanas): 3.200 €.\n• Precios:\n• Meses de invierno: 900 €/mes.\n• Septiembre y junio: entre 1.000 € y 1.100 €/mes (según duración y condiciones)\n\nCaptado por Mari · Gestionado por Mari (Inmovilla 25955756).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01793",
+    "at": "2026-09-26T13:43:06+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 25955756 · alta original 2025-06-30"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 38.770873013,
+   "lng": 0.193470163
+  },
+  "archivedAt": null,
+  "createdAt": "2025-06-30T13:42:21+01:00",
+  "updatedAt": "2026-09-26T13:43:06+01:00",
+  "owners": [
+   {
+    "id": "o-01793",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01800",
+  "reference": "ML-01800",
+  "title": "Piso en el Cabañal",
+  "description": "¡Vive la experiencia única en el corazón del emblemático barrio del Cabañal! Disponible a partir de febrero de 2027, este piso recién reformado te ofrece un refugio moderno, luminoso y cómodo, ideal para quienes desean sumergirse en la esencia vibrante de Valencia.\nEste acogedor apartamento cuenta con dos habitaciones cuidadosamente equipadas. Cada una dispone de una cómoda cama doble con sábanas y almohadas de calidad, un escritorio de 120 cm perfecto para estudiar o trabajar, una silla ergonómica, lámpara de lectura, un burro perchero y un sinfonier para organizar tus pertenencias. La abundante luz natural que inunda cada espacio crea un ambiente cálido y acogedor, además de cerraduras en todas las puertas para garantizar tu privacidad y seguridad.\nEl espacio de cocina y comedor es un verdadero oasis culinario: electrodomésticos nuevos y de alta gama como frigorífico, horno, microondas, vitrocerámica, lavadora y termo eléctrico hacen que cocinar sea una experiencia sencilla y placentera. Para tus momentos de ocio, disfruta de una Smart TV con acceso a Netflix y conexión Wi-Fi de alta velocidad, perfectos para relajarte después de un día explorando la ciudad.\nLa ubicación es inmejorable: a menos de 10 minutos caminando de la playa, ideal para disfrutar del sol y el mar cuando desees. Justo debajo del edificio, encontrarás el Mercado del Cabañal, donde podrás adquirir alimentos frescos y locales. Además, estás a solo 6 minutos en bicicleta de la Universidad de Valencia y la UPV, con una estación de bicicletas a 2 minutos a pie, facilitando tu movilidad y acceso a la vida académica.\nEste piso es mucho más que un simple lugar para vivir, es tu puerta de entrada a la cultura, la historia y la vitalidad del Cabañal. ¡No pierdas la oportunidad de hacer de este rincón tu nuevo hogar!",
+  "address": "Calle de Ernesto Anastasio, 96",
+  "zone": "El Cabanyal-El Canyamelar",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1300.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "area": 60.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46011",
+   "floor": "4ª",
+   "lift": false,
+   "usefulArea": 55.0,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1iTtmmfZPvEbyLdIJ5Sz9G-NvR9V0E-Qd",
+   "photosExpected": 15,
+   "inmovillaCode": "26197263",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 26197263).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01800",
+    "at": "2026-09-26T13:24:05+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 26197263 · alta original 2025-07-25"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.466970687,
+   "lng": -0.333724128
+  },
+  "archivedAt": null,
+  "createdAt": "2025-07-25T19:31:57+01:00",
+  "updatedAt": "2026-09-26T13:24:05+01:00",
+  "owners": [
+   {
+    "id": "o-01800",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01805",
+  "reference": "ML-01805",
+  "title": "Piso de temporada en Morvedre",
+  "description": "¡Descubre tu nuevo hogar en Morvedre!\nDisponible para alquiler a partir del 17 de agosto, este moderno y luminoso piso te ofrece una oportunidad única de vivir en un espacio cómodo y funcional, perfecto para estancias temporales o por meses..\nPor solo 1.800€/mes, más suministros aparte, podrás disfrutar de un hogar que combina confort y estilo en una ubicación privilegiada..\n• Características destacadas:.\nDos habitaciones ideales: .- Una espaciosa habitación principal, perfecta para descansar y desconectar. .- Una segunda habitación diseñada como despacho, equipada con una cama abatible que optimiza el espacio y la versatilidad..\nSalón luminoso y acogedor:.Un espacio lleno de luz natural donde relajarte y compartir momentos con familia o amigos..\nCocina moderna y totalmente equipada:.\nCon electrodomésticos de última generación, lista para preparar tus mejores recetas..\nTerraza con cuarto de lavadora y trastero:.\nUn rincón exterior que te permitirá disfrutar del aire libre, además de contar con espacio adicional para almacenamiento y tareas del hogar..\nNo pierdas la oportunidad de vivir en un entorno cómodo, moderno y bien equipado en Morvedre. ¡Contáctanos y haz de este piso tu nuevo hogar!",
+  "address": "Calle del Arzobispo Fabian y Fuero, 1",
+  "zone": "Morvedre",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1800.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "area": 100.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46009",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1ROVS4wYpXhoIzUMPypjqT6Ml8fiCaYaX",
+   "photosExpected": 12,
+   "inmovillaCode": "26229329",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Terraza"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 26229329).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01805",
+    "at": "2026-09-26T13:18:11+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 26229329 · alta original 2025-07-30"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.484103934,
+   "lng": -0.380095163
+  },
+  "archivedAt": null,
+  "createdAt": "2025-07-30T16:24:36+01:00",
+  "updatedAt": "2026-09-26T13:18:11+01:00",
+  "owners": [
+   {
+    "id": "o-01805",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01806",
+  "reference": "ML-01806",
+  "title": "Piso de temporada en el Cabañal",
+  "description": "¡Vive la experiencia auténtica de Valencia en este encantador dúplex en El Cabañal! Disponible para alquiler de temporada a partir de agosto, este luminoso y moderno apartamento de 65 m² te ofrece todo lo que necesitas para disfrutar de la ciudad y el mar en perfecta armonía.\nUbicado a solo 5 minutos caminando de la playa, este dúplex es un paraíso para quienes aman el sonido de las olas y la brisa marina. Su ubicación privilegiada te permite acceder fácilmente a través del metro tanto al centro histórico de Valencia como al aeropuerto, facilitando cada uno de tus desplazamientos.\nImagina despertar cada mañana en una acogedora habitación y comenzar el día en la terraza, disfrutando del aire fresco y vistas que invitan a la tranquilidad. El apartamento cuenta con un baño completo y aire acondicionado para garantizar tu confort en cualquier estación del año..\nSumérgete en un entorno lleno de historia, cultura y vida local, donde el encanto del barrio de El Cabañal se combina con la comodidad moderna. Por solo 1600€ al mes, este dúplex te invita a vivir una experiencia valenciana auténtica, vibrante y llena de vida.\n¡No pierdas la oportunidad de hacer de este rincón tu próximo hogar temporal y descubrir todo lo que Valencia tiene para ofrecer!",
+  "address": "Calle del Rosario, 112",
+  "zone": "El Cabanyal-El Canyamelar",
+  "municipality": "Valencia",
+  "typology": "Dúplex",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1600.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "area": 65.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46011",
+   "floor": "1ª",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1vqT7DCKBFuiEEZ9ByftN-2Dyfb3NC-bx",
+   "photosExpected": 9,
+   "inmovillaCode": "26230237",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Aire acondicionado",
+   "Terraza"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 26230237).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01806",
+    "at": "2026-09-26T13:02:38+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 26230237 · alta original 2025-07-30"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.466914985,
+   "lng": -0.331397491
+  },
+  "archivedAt": null,
+  "createdAt": "2025-07-30T18:48:35+01:00",
+  "updatedAt": "2026-09-26T13:02:38+01:00",
+  "owners": [
+   {
+    "id": "o-01806",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01813",
+  "reference": "ML-01813",
+  "title": "Piso de temporada en el Perellonet",
+  "description": "¡Oportunidad única en El Perellonet!\n¿Buscas un hogar cómodo, luminoso y con vistas impresionantes? Este piso de 85 m² te ofrece todo eso y más. Situado a solo 4 km de El Perelló y a 17 km de Valencia, es el lugar perfecto para disfrutar de la tranquilidad de la playa y la cercanía a la ciudad..\nImagina despertar cada mañana con vistas al hermoso jardín y la playa desde tu salón-comedor, que recibe luz natural en abundancia gracias a su orientación sur-oeste. La vivienda cuenta con tres habitaciones: una con cama doble de 150 cm, otra con dos camas y una tercera individual, ideal para familias o quienes buscan espacio y confort..\nEl baño completo, la cocina equipada y los armarios empotrados aportan funcionalidad y orden. Además, la propiedad incluye una plaza de garaje y calefacción para tu confort durante todo el año. La vivienda, en buen estado, se encuentra en la tercera planta exterior, brindándote privacidad y amplitud, aunque no cuenta con ascensor. .1700€ a partir del 09 de Octubre.\nTotalmente amueblada, lista para entrar a vivir y perfecta como residencia habitual. ¡No pierdas la oportunidad de hacer de este hermoso piso tu nuevo hogar en un entorno privilegiado!\nContáctanos hoy mismo y ven a visitarlo. ¡Tu nuevo hogar te espera!",
+  "address": "Calle Entrada Casa el Moreno, 13",
+  "zone": "Primera linea de playa el perellonet",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1700.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 85.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46012",
+   "floor": "3ª",
+   "lift": false,
+   "usefulArea": 80.0,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "garage": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1oOM6Oa5ZsI6wkjs8nFGNaFPZ6Y3UBc8w",
+   "photosExpected": 10,
+   "inmovillaCode": "26464128",
+   "originalOperation": "Alquiler de Temporada"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Balcón",
+   "Garaje"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "disponible del.15 de abril al 30 de junio. Y luego desde 1 septiembre. Julio y agosto cobro más.y ya alquilado 15 días ( segunda quincena agosto)\n\nCaptado por Mari · Gestionado por Mari (Inmovilla 26464128).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01813",
+    "at": "2026-09-25T03:06:54+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 26464128 · alta original 2025-09-04"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.30536417,
+   "lng": -0.292832816
+  },
+  "archivedAt": null,
+  "createdAt": "2025-09-04T18:42:50+01:00",
+  "updatedAt": "2026-09-25T03:06:54+01:00",
+  "owners": [
+   {
+    "id": "o-01813",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01821",
+  "reference": "ML-01821",
+  "title": "Ático en Algiros",
+  "description": "¡Tu nuevo hogar te espera en las alturas! Este impresionante ático de 100?m² con una terraza privada de 70?m² es mucho más que un lugar para vivir: es un estilo de vida. Disfruta de 2 habitaciones luminosas, 2 baños modernos, garaje incluido y una terraza que se convierte en tu oasis personal con vistas despejadas que te roban el aliento. Ideal para cenas bajo las estrellas, sesiones de yoga al amanecer o simplemente para relajarte con una copa de vino al atardecer. La vivienda ofrece acabados de calidad, espacios amplios y una distribución pensada para tu confort. Contrato flexible de hasta 11 meses, perfecto para quienes buscan exclusividad sin ataduras. Todo esto por 1800?€/mes, gastos aparte. Vive rodeado de luz, aire libre y elegancia.",
+  "address": "Avenida de los Tarongers, 1",
+  "zone": "Algiros",
+  "municipality": "Valencia",
+  "typology": "Ático",
+  "operation": "Alquiler",
+  "status": "Alquilada",
+  "price": 1800.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 99.98,
+  "availability": "",
+  "availabilityStatus": "No disponible",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46011",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "garage": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1pkSqFudUzj_rcDzdSEmyx5qFCJZXXsOG",
+   "photosExpected": 8,
+   "inmovillaCode": "26773413",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Terraza",
+   "Garaje"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": false,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 26773413).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-cierre-01821",
+    "at": "2026-09-04T13:37:53+01:00",
+    "by": "Inmovilla",
+    "action": "Operación cerrada",
+    "detail": "Cierre registrado en Inmovilla el 2026-09-04"
+   },
+   {
+    "id": "h-imp-01821",
+    "at": "2026-09-25T02:49:50+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 26773413 · alta original 2025-10-03"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.474817282,
+   "lng": -0.327382022
+  },
+  "archivedAt": null,
+  "createdAt": "2025-10-03T13:29:53+01:00",
+  "updatedAt": "2026-09-25T02:49:50+01:00",
+  "owners": [
+   {
+    "id": "o-01821",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01856",
+  "reference": "ML-01856",
+  "title": "Piso en Ciutat Vella",
+  "description": "¡Descubre esta joya en el corazón de Ciutat Vella! Este encantador apartamento de una habitación y un baño te ofrece un espacio amplio y luminoso, ideal para quienes buscan vivir en el centro de la ciudad con comodidad y estilo. En el salón, una práctica cama nido que se puede transformar en una cama doble o de 90 cm, brinda versatilidad y confort para huéspedes o para optimizar el espacio..\nDesde sus ventanas, podrás disfrutar de vistas excepcionales a la plaza y a la iglesia, creando un ambiente único y lleno de encanto. La ubicación es perfecta para explorar todo lo que Barcelona tiene para ofrecer, con cercanía a cafeterías, restaurantes, tiendas y sitios históricos.\nEste apartamento estará disponible A partir del 13/10, ideal para estancias temporales o proyectos cortos en la ciudad. El precio total es de 1300€ + 100€ gastos + 100€ parking (opcional).\nNo pierdas la oportunidad de vivir en un espacio tan amplio y con vistas privilegiadas en uno de los barrios más emblemáticos de Valencia. ¡Contáctanos y haz de este apartamento tu nuevo hogar en Ciutat Vella!",
+  "address": "Plaza del Carmen, 5",
+  "zone": "Ciutat Vella",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1300.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "area": 80.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46003",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1BFMv1fs7qfwR8hEZywKkmHihdSpw1w--",
+   "photosExpected": 14,
+   "inmovillaCode": "27184428",
+   "originalOperation": "Alquilar",
+   "conditions": "Garaje opcional"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Aire acondicionado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 27184428).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01856",
+    "at": "2026-09-25T02:37:05+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 27184428 · alta original 2025-11-13"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.479091803,
+   "lng": -0.378819555
+  },
+  "archivedAt": null,
+  "createdAt": "2025-11-13T13:21:36+01:00",
+  "updatedAt": "2026-09-25T02:37:05+01:00",
+  "owners": [
+   {
+    "id": "o-01856",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01866",
+  "reference": "ML-01866",
+  "title": "Piso de temporada en el Cabanyal",
+  "description": "¡Descubre tu nuevo hogar en el encantador barrio de El Cabañal! Este luminoso piso de 60 m², situado en la segunda planta de un edificio exterior, combina comodidad y estilo en un espacio listo para que lo hagas tuyo..\nAl ingresar, te sorprenderá su ambiente acogedor y bien cuidado, con una distribución que maximiza cada rincón. Cuenta con una habitación espaciosa y una sala de estar amueblada y equipada con cocina moderna, perfecta para preparar tus platos favoritos. El baño, funcional y en buen estado, complementa este hermoso hogar..\nDisfruta del aire fresco y las vistas desde su fantástica terraza, un espacio ideal para relajarte, tomar el sol o compartir momentos con amigos. La orientación oeste garantiza una excelente iluminación y una agradable temperatura en las tardes..\nEl piso está completamente amueblado y equipado con calefacción eléctrica individual, brindándote confort en los meses más fríos. Además, dispone de aire acondicionado para mantenerte cómodo en cualquier estación del año. Aunque no cuenta con ascensor, su ubicación en una planta cómoda facilita el acceso..\nSituado en una zona con excelente conexión y servicios, este apartamento está disponible para estancias cortas de dos meses, desde enero hasta febrero de 2026, por solo 1.350 € al mes..\n¡No pierdas la oportunidad de vivir en una de las áreas más vibrantes y auténticas de Valencia! Contacta con nosotros y haz de este piso tu próximo hogar.",
+  "address": "Calle de José Benlliure, 148",
+  "zone": "El Cabanyal - El Canyamelar",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1350.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "area": 60.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46011",
+   "floor": "2ª",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1EJ7wQPq7MT7YcfcnBp9DWWAdiBSmmzyE",
+   "photosExpected": 13,
+   "inmovillaCode": "27215619",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Aire acondicionado",
+   "Terraza"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 27215619).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01866",
+    "at": "2026-09-25T02:32:59+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 27215619 · alta original 2025-11-17"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.468126497,
+   "lng": -0.330445277
+  },
+  "archivedAt": null,
+  "createdAt": "2025-11-17T16:59:36+01:00",
+  "updatedAt": "2026-09-25T02:32:59+01:00",
+  "owners": [
+   {
+    "id": "o-01866",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01869",
+  "reference": "ML-01869",
+  "title": "Piso en Bétera",
+  "description": "¡Descubre esta fantástica oportunidad en Bétera! Este piso de 100 m² construidos combina comodidad, luminosidad y buena ubicación en un espacio que te enamorará desde el primer momento. Situado en la tercera planta de un edificio con ascensor, esta propiedad de segunda mano se encuentra en excelente estado, lista para convertirse en tu nuevo hogar.\nLa vivienda cuenta con tres amplias habitaciones equipadas con armarios empotrados, ofreciendo mucho espacio de almacenamiento. Sus dos baños son funcionales y modernos, perfectos para la comodidad diaria. La orientación doble, norte y sur, garantiza una iluminación natural excepcional durante todo el día, haciendo que cada rincón del piso sea luminoso y acogedor.\nAdemás, el piso está amueblado y dispone de cocina totalmente equipada, lista para que puedas comenzar a vivir sin preocuparte por nada. Su distribución exterior, al dar a dos calles, proporciona vistas abiertas y una sensación de amplitud, además de una excelente ventilación.\nCon una ubicación privilegiada en Bétera, este inmueble combina funcionalidad y estilo a un precio competitivo de 1150€. ¡No pierdas la oportunidad de hacer de esta vivienda tu nuevo hogar!",
+  "address": "Carretera Valencia, 33",
+  "zone": "Centro",
+  "municipality": "Betera",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1150.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 100.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46117",
+   "floor": "3ª",
+   "lift": true,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1g1zU1pp_3UY-v28uMKdzyXDGpkg02s72",
+   "photosExpected": 18,
+   "inmovillaCode": "27285776",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Yuliya · Gestionado por Yuliya (Inmovilla 27285776).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01869",
+    "at": "2026-09-25T02:26:05+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 27285776 · alta original 2025-11-24"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.591192854,
+   "lng": -0.45770062
+  },
+  "archivedAt": null,
+  "createdAt": "2025-11-24T12:42:22+01:00",
+  "updatedAt": "2026-09-25T02:26:05+01:00",
+  "owners": [
+   {
+    "id": "o-01869",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01870",
+  "reference": "ML-01870",
+  "title": "Piso en Sant Francesc",
+  "description": "¡Descubre tu nuevo hogar en el corazón de Sant Francesc! Este acogedor piso de 50 m² construidos (40 m² útiles) combina comodidad y funcionalidad en un entorno encantador. Con una habitación luminosa y armarios empotrados que optimizan el espacio, podrás disfrutar de un ambiente ordenado y acogedor. El baño, en excelente estado, complementa esta vivienda lista para entrar a vivir, completamente amueblada y con cocina equipada para que puedas empezar a disfrutar desde el primer día.\nOrientado al norte, este piso exterior en la segunda planta del edificio te ofrece vistas agradables y una iluminación natural que realza cada rincón. La propiedad cuenta con ascensor y calefacción individual, garantizando tu confort durante todo el año. Además, el aire acondicionado asegura una temperatura perfecta en los meses más calurosos.\nSituado en un edificio bien cuidado, en una ubicación privilegiada, este piso de segunda mano se presenta en buen estado, listo para que puedas hacer de él tu nuevo hogar. Todo ello por solo 1.200 €/mes, una oportunidad única para vivir en un lugar privilegiado de Sant Francesc.\n¡No pierdas la oportunidad de vivir en uno de los barrios más exclusivos y vibrantes de la ciudad! Contacta ahora y haz de este encantador piso tu próximo hogar.",
+  "address": "Calle de Vitoria, 9",
+  "zone": "Sant Francesc",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1200.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "area": 50.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46002",
+   "floor": "2ª",
+   "lift": true,
+   "usefulArea": 40.0,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1O9pa_NxECcUDQ1KFxWda_BFnYqmyr7wN",
+   "photosExpected": 12,
+   "inmovillaCode": "27361228",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado",
+   "Aire acondicionado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Yuliya · Gestionado por Yuliya (Inmovilla 27361228).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01870",
+    "at": "2026-09-25T02:21:29+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 27361228 · alta original 2025-12-01"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.472791317,
+   "lng": -0.375459856
+  },
+  "archivedAt": null,
+  "createdAt": "2025-12-01T19:45:26+01:00",
+  "updatedAt": "2026-09-25T02:21:29+01:00",
+  "owners": [
+   {
+    "id": "o-01870",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01897",
+  "reference": "ML-01897",
+  "title": "Piso en Benicalap",
+  "description": "¡Oportunidad única en Benicalap! Descubre este impresionante piso de segunda mano que combina confort, amplitud y una ubicación privilegiada. Con 300 m² construidos y 280 m² útiles, esta vivienda es perfecta para quienes buscan espacio y comodidad en una zona consolidada de la ciudad..\nCuenta con 4 habitaciones espaciosas y luminosas, armarios empotrados que optimizan el almacenamiento, y 3 modernos baños para mayor comodidad. La orientación oeste garantiza agradables atardeceres y una excelente iluminación natural en toda la vivienda..\nDisfruta de una amplia terraza, perfecta para relajarte o compartir momentos con familiares y amigos. La vivienda está amueblada y cuenta con cocina equipada, lista para entrar a vivir. Además, incluye una plaza de garaje en el precio, brindándote seguridad y comodidad en tu día a día..\nSituada en un edificio con ascensor y bajo exterior, esta propiedad ofrece fácil accesibilidad y vistas despejadas. Su excelente estado y cuidado mantenimiento hacen de esta vivienda una elección ideal para quienes desean instalarse sin preocupaciones..\nTodo esto por solo 1950€/mes, ¡y disponible desde ya! No pierdas la oportunidad de vivir en una de las zonas más demandadas de Benicalap. ¡Contacta con nosotros y agenda una visita para enamorarte de tu nuevo hogar!",
+  "address": "Calle de la Florista, 47",
+  "zone": "Benicalap",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1950.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 4,
+  "bathrooms": 3,
+  "area": 300.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46015",
+   "lift": true,
+   "usefulArea": 280.0,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "garage": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1mI9hF8r65qjhHrF3CJFizN0MWOUsws6d",
+   "photosExpected": 9,
+   "inmovillaCode": "27620352",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado",
+   "Terraza",
+   "Garaje"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 27620352).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01897",
+    "at": "2026-09-25T02:07:04+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 27620352 · alta original 2026-01-09"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.49119687,
+   "lng": -0.39316565
+  },
+  "archivedAt": null,
+  "createdAt": "2026-01-09T14:03:43+01:00",
+  "updatedAt": "2026-09-25T02:07:04+01:00",
+  "owners": [
+   {
+    "id": "o-01897",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01925",
+  "reference": "ML-01925",
+  "title": "Piso en Jesus",
+  "description": "¡Descubre tu nuevo hogar en Jesús!\n¿Buscas un apartamento cómodo, moderno y listo para vivir? Este hermoso piso en alquiler de larga estancia es la opción perfecta para quienes valoran la comodidad y el buen gusto..\nSituado en un edificio seminuevo de aproximadamente 15 años, este apartamento ha sido completamente reformado para ofrecerte un espacio acogedor y funcional..\n• Características destacadas: .- **Amplias y luminosas habitaciones**: Dos dormitorios que te brindarán un descanso reparador y un ambiente cálido. .- **Baño moderno**: Un baño completo y actualizado, pensado en tu confort. .- **Salón luminoso y espacioso**: Un lugar ideal para relajarte, recibir visitas o disfrutar de momentos en familia. .- **Cocina con galería**: Cocina equipada y con espacio adicional para lavandería o almacenamiento, perfecta para los amantes de la gastronomía y la organización..\nPor solo **900 €/mes**, podrás vivir en un entorno tranquilo y bien comunicado, con todas las comodidades a tu alcance. Disponible a partir del 15 de Septiembre.\nRequisitos: .- Solvencia demostrable (seguro de impago obligatorio)..\nNo pierdas la oportunidad de hacer de este apartamento tu nuevo hogar. ¡Contáctanos y ven a visitarlo!",
+  "address": "Avenida de Gaspar Aguilar, 1",
+  "zone": "La Raiosa",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Alquilada",
+  "price": 900.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "area": 90.0,
+  "availability": "",
+  "availabilityStatus": "No disponible",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46007",
+   "lift": true,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1O7QiAFVxwZP3nBi4SKneG2BMpJ4rOTkb",
+   "photosExpected": 16,
+   "inmovillaCode": "28275599",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": false,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 28275599).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-cierre-01925",
+    "at": "2026-05-01T14:07:22+01:00",
+    "by": "Inmovilla",
+    "action": "Operación cerrada",
+    "detail": "Cierre registrado en Inmovilla el 2026-05-01"
+   },
+   {
+    "id": "h-imp-01925",
+    "at": "2026-09-25T01:55:56+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 28275599 · alta original 2026-03-03"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.458970002,
+   "lng": -0.38854831
+  },
+  "archivedAt": null,
+  "createdAt": "2026-03-03T16:01:40+01:00",
+  "updatedAt": "2026-09-25T01:55:56+01:00",
+  "owners": [
+   {
+    "id": "o-01925",
+    "name": "Colaborador (agencia)",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01949",
+  "reference": "ML-01949",
+  "title": "Piso en Malvarrosa",
+  "description": "¡Descubre tu nuevo hogar en la vibrante zona de Malvarrosa! Este luminoso piso de tres habitaciones es la opción perfecta para quienes buscan comodidad y conveniencia. Cuenta con dos acogedoras habitaciones individuales ideales para estudiantes o profesionales, y una espaciosa habitación con cama doble, perfecta para descansar con tranquilidad. El baño, completamente amueblado, ofrece un espacio funcional y cómodo, mientras que la cocina equipada te invita a preparar deliciosas comidas en un entorno práctico y moderno.\nUbicado en una zona bien comunicada, a pocos minutos de las principales universidades de la ciudad, podrás desplazarte fácilmente y aprovechar al máximo tu tiempo. Además, tienes a tu alcance el supermercado Mercadona, facilitando tus compras diarias y haciendo tu vida aún más sencilla.\nTodo esto por un presupuesto de 1400 euros mensuales, más gastos. No pierdas la oportunidad de vivir en un lugar cómodo, bien conectado y en una zona llena de vida. ¡Contáctanos y haz de este piso tu nuevo hogar!",
+  "address": "Avenida Malvarrosa, 53",
+  "zone": "El Cabanyal - El Canyamelar",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1400.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 100.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46011",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1HI6HlUP5nb4wxKkjmo_jwI47_gl5VyO5",
+   "photosExpected": 10,
+   "inmovillaCode": "28776469",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 28776469).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01949",
+    "at": "2026-09-25T01:51:35+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 28776469 · alta original 2026-04-14"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.478583609,
+   "lng": -0.328118641
+  },
+  "archivedAt": null,
+  "createdAt": "2026-04-14T16:04:35+01:00",
+  "updatedAt": "2026-09-25T01:51:35+01:00",
+  "owners": [
+   {
+    "id": "o-01949",
+    "name": "Colaborador (agencia)",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01959",
+  "reference": "ML-01959",
+  "title": "Piso en la Creu del Grau",
+  "description": "Vivienda reformada en alquiler en Av. Baleares – Valencia ?\nDisponible este luminoso piso de 3 habitaciones, completamente reformado y listo para entrar a vivir.\nUbicado en una de las zonas más demandadas de Valencia, cerca de avenidas principales, comercios, transporte público y a pocos minutos del centro y la playa. ?\nLa vivienda destaca por su amplitud, luz natural y distribución cómoda para el día a día. Ideal para personas que buscan vivir en una zona bien conectada y con todos los servicios cerca.\n• 3 habitaciones.\n• Muchísima luz natural.\n• Reformado.\n• Zona Av. Baleares.\n• 1.500€/mes.\n• Estancia mínima: 6 meses.\nPerfil solvente.\n• Escríbeme por privado para más información o agendar visita.",
+  "address": "Avenida Baleares, 1",
+  "zone": "La Creu del Grau",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1500.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 100.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46023",
+   "lift": false,
+   "furnished": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1-nHPbKV6rsUO04KUVUWytVrCayiD5i4g",
+   "photosExpected": 10,
+   "inmovillaCode": "29033153",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 29033153).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01959",
+    "at": "2026-09-25T01:48:42+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 29033153 · alta original 2026-05-06"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.464039299,
+   "lng": -0.357385753
+  },
+  "archivedAt": null,
+  "createdAt": "2026-05-06T20:27:47+01:00",
+  "updatedAt": "2026-09-25T01:48:42+01:00",
+  "owners": [
+   {
+    "id": "o-01959",
+    "name": "Colaborador (agencia)",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01961",
+  "reference": "ML-01961",
+  "title": "Villa en Jávea",
+  "description": "¡Imagina despertar cada mañana con el sonido de las olas y vistas panorámicas al mar desde la comodidad de tu hogar! Te presentamos Villa Balcón al Mar, una espectacular propiedad que combina tranquilidad, belleza y potencial en un entorno privilegiado.\nUbicada en una parcela de 1.905 m², esta villa de 240 m² ofrece un espacio amplio y luminoso, ideal para quienes sueñan con vivir cerca del mar. La casa cuenta con tres dormitorios espaciosos, perfectos para familias o para crear un dormitorio adicional como oficina o gimnasio. Sus dos baños, modernos y funcionales, aseguran comodidad para todos los residentes o invitados. Además, existe la posibilidad de ampliación, permitiéndote adaptar y personalizar la vivienda a tu estilo y necesidades.\nEl corazón de la hogar es su cocina abierta y moderna, que se integra perfectamente con una sala de estar generosa y luminosa, ideal para reuniones, cenas con amigos o momentos de relax mientras disfrutas de las vistas marítimas. La propiedad recibe abundante luz natural, llenando cada rincón de calidez y vitalidad, y haciendo que cada día sea una experiencia llena de sol y bienestar.\nDesde sus balcones y ventanas, podrás contemplar vistas impresionantes al mar que te harán sentir en un oasis de paz y belleza. La orientación de la casa y su diseño permiten aprovechar al máximo la luz solar, creando un ambiente cálido y acogedor durante todo el año.\nEste inmueble es una oportunidad perfecta para quienes buscan una inversión con gran potencial de renovación o para quienes desean un refugio en la costa. La propiedad combina ideas de modernización con un entorno natural inigualable, haciendo de ella un lugar único para crear nuevos recuerdos.\nTodo esto por un precio de 1.390.000€. No pierdas la oportunidad de convertir Villa Balcón al Mar en tu hogar soñado, donde cada día será una experiencia de paz, belleza y conexión con el mar. ¡Contáctanos y ven a descubrir tu futuro en este rincón paradisíaco!",
+  "address": "Calle Niccolò Paganini, 2",
+  "zone": "Balcon Al Mar",
+  "municipality": "Jávea - Xàbia",
+  "typology": "Villa",
+  "operation": "Venta",
+  "status": "Disponible",
+  "price": 1390000.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 240.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Alicante",
+   "postalCode": "03738",
+   "lift": false,
+   "exterior": "Exterior",
+   "condition": "Entrar a vivir",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1Xgo3R4Wxsm6h0saBrHyzlQuVX1_i22Et",
+   "photosExpected": 27,
+   "inmovillaCode": "29033919",
+   "originalOperation": "Vender"
+  },
+  "fieldStatus": {},
+  "features": [],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 29033919).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01961",
+    "at": "2026-09-25T01:40:15+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 29033919 · alta original 2026-05-07"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 38.738706243,
+   "lng": 0.226537148
+  },
+  "archivedAt": null,
+  "createdAt": "2026-05-07T01:01:04+01:00",
+  "updatedAt": "2026-09-25T01:40:15+01:00",
+  "owners": [
+   {
+    "id": "o-01961",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01962",
+  "reference": "ML-01962",
+  "title": "Casa en Jávea",
+  "description": "Oportunidad Única en el Corazón de Jávea: Casa de Pueblo para Reformar.\nPrecio: 1.100.000€.\n¿Has soñado con convertir una propiedad histórica en un encantador hotel boutique? Esta casa de pueblo en el centro histórico de Jávea es la inversión perfecta para desarrollar un proyecto de alojamiento turístico con carácter y estilo.\nCaracterísticas principales:.\nUbicación privilegiada: Situada en el casco antiguo, rodeada de calles empedradas, restaurantes y comercios, en una zona de gran atractivo y afluencia turística.\nExcelente distribución: Tres plantas con amplios espacios ideales para crear varias habitaciones y zonas comunes, adaptándose a diferentes conceptos de hotel o alojamiento.\nVistas al mar desde el rooftop: Un espacio perfecto para un bar en la azotea o una zona chill-out con vistas panorámicas.\nPotencial de revalorización: La estructura tradicional y el gran potencial de reforma hacen de esta propiedad una inversión con altas expectativas de valor a futuro.\nHistoria y belleza arquitectónica: Fachada con arcos de tosca natural y suelos históricos que aportan un carácter único y encanto auténtico.\nComercio en funcionamiento: Incluye un restaurante en la planta baja con licencia de terraza, sumando valor y funcionalidad a la propiedad.\nDetalles de la propiedad:.\nZona: Costa Blanca.\nÁrea: Alicante.\nLocalización: Jávea / Xàbia.\nDistrito: Centro ciudad.\nTipo: Casa.\nSuperficie construida: 380 m².Habitaciones: 10.\nBaños: 2.Estado: Para renovar.\nTiene restaurante en uso.\nEsta propiedad representa una oportunidad excepcional para quienes desean invertir en un proyecto único en una de las zonas más codiciadas de la Costa Blanca. ¡No dejes pasar esta oportunidad!\n¿Quieres que ajuste la descripción para algún uso específico, como anuncios en portales inmobiliarios, presentación a inversores o redes sociales?",
+  "address": "Calle Estret, 1",
+  "zone": "Montañar I",
+  "municipality": "Jávea - Xàbia",
+  "typology": "Casa",
+  "operation": "Venta",
+  "status": "Disponible",
+  "price": 1100000.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 10,
+  "bathrooms": 2,
+  "area": 380.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Alicante",
+   "postalCode": "03730",
+   "lift": false,
+   "exterior": "Exterior",
+   "condition": "Para reformar",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/12fy-vwxx2oDJmuyIFvzTKc9rEBhnX3ia",
+   "photosExpected": 10,
+   "inmovillaCode": "29034005",
+   "originalOperation": "Vender"
+  },
+  "fieldStatus": {},
+  "features": [],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 29034005).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01962",
+    "at": "2026-09-25T01:26:43+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 29034005 · alta original 2026-05-07"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 38.788993354,
+   "lng": 0.16391559
+  },
+  "archivedAt": null,
+  "createdAt": "2026-05-07T01:35:35+01:00",
+  "updatedAt": "2026-09-25T01:26:43+01:00",
+  "owners": [
+   {
+    "id": "o-01962",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01966",
+  "reference": "ML-01966",
+  "title": "Villa en Jávea",
+  "description": "¡Descubre la Exclusiva Villa Costa Nova: Tu Paraíso en la Costa!\nUbicada en una de las zonas más cotizadas, esta impresionante villa construida en 2003 combina lujo, comodidad y funcionalidad en cada rincón. Con una parcela de 1.147 m² y 300 m² construidos, es el hogar perfecto para quienes buscan un espacio amplio, elegante y bien equipado para disfrutar del clima mediterráneo y la vida al aire libre.\nCaracterísticas Destacadas:.\nEspacio Exterior y Entretenimiento.- Piscina privada con zona de solárium y jardín exuberante, ideal para relajarse o recibir invitados.\n- Jardín con riego controlado, manteniendo siempre un entorno verde y cuidado.\n- Amplia terraza cubierta en la naya, perfecta para cenas al aire libre o reuniones familiares.\n- Cocina exterior con barbacoa, ducha con agua caliente y aseo en la zona de la piscina, diseñada para el ocio y la disfrute en verano.\n- Caseta moderna con maquinaria de piscina y electricidad, para mayor comodidad y mantenimiento.\nInteriores Elegantes y Confortables.- Planta 0: dormitorio doble con baño en suite, dos habitaciones dobles con armarios empotrados, baño completo, cuarto de lavandería, cocina totalmente equipada y salón con chimenea para cálidas veladas.\n- Planta 1: habitación doble con vestidor, baño con jacuzzi y dos terrazas (una orientada al norte y otra al sur), además de trasteros en la terraza para almacenamiento adicional.\n- Planta -1 (sótano): bodega climatizada para disfrutar de tus vinos favoritos, trastero y sistema anti humedad con ventilación interna, garantizando un ambiente perfecto en todo momento.\nDetalles Técnicos y Seguridad.- Suelo radiante y aire acondicionado con splits en toda la vivienda, para un confort excepcional durante todo el año.\n- Orientación sur que maximiza la luz natural y las vistas.\n- Videoportero, alarma con cámaras y sistema de seguridad avanzado, brindando tranquilidad y protección.\n- Fosa séptica conectada a la red de alcantarillado público, y depósito de gas propano para mayor autonomía.\n- Garaje cerrado para dos coches (5000 x 5000), ofreciendo seguridad y protección para tus vehículos.\n- Caseta adicional con maquinaria de aire acondicionado y sistemas eléctricos.\nInformación Adicional.- La propiedad fue construida en 2003 y ha sido mantenida en excelentes condiciones.\n- Actualmente alquilada con visitas realizadas en julio y disponibilidad en agosto (consulta para fechas).\n- Precio: 1.150.000€.\n¡No pierdas la oportunidad de convertir esta maravillosa villa en tu nuevo hogar! Una residencia que combina elegancia, comodidad y un entorno privilegiado. Contáctanos para más información y organiza tu visita para experimentar en primera persona todo lo que Villa Costa Nova tiene para ofrecerte.",
+  "address": "Calle Torre Ambolo, 1",
+  "zone": "Portichol - Balcón al Mar",
+  "municipality": "Jávea - Xàbia",
+  "typology": "Villa",
+  "operation": "Venta",
+  "status": "Disponible",
+  "price": 1150000.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 4,
+  "bathrooms": 2,
+  "area": 300.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Alicante",
+   "postalCode": "03738",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "pool": true,
+   "garden": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1ISMfctVQ-FSPrOZyh4CxjdUpP1q89uR4",
+   "photosExpected": 26,
+   "inmovillaCode": "29034129",
+   "originalOperation": "Vender",
+   "conditions": "Garaje opcional"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Aire acondicionado",
+   "Jardín",
+   "Piscina propia"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 29034129).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01966",
+    "at": "2026-09-25T01:06:34+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 29034129 · alta original 2026-05-07"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 38.733752964,
+   "lng": 0.2189913
+  },
+  "archivedAt": null,
+  "createdAt": "2026-05-07T02:22:03+01:00",
+  "updatedAt": "2026-09-25T01:06:34+01:00",
+  "owners": [
+   {
+    "id": "o-01966",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01970",
+  "reference": "ML-01970",
+  "title": "Piso de temporada en Denia",
+  "description": "Apartamento en Les Marines · Dénia (3) PLANTA BAJA.\n• Ctra. Les Marines km 5,5 (zona Farmacia Miralles).\nApartamento en planta baja de aprox. 90m², a solo 100 metros andando de la playa y con acceso directo a piscina y zonas comunes ?\n• Características:.* 2 habitaciones.* 2 baños.* 2 terrazas.* Aire acondicionado.* Ascensor.* Plaza de garaje.* Totalmente amueblado y equipado.* Piscina, pádel y jardines.* Supermercado, restaurantes, farmacia y transporte cerca.\n• Propuesta especial temporada 2026:.* Junio: 1.400€.* Julio: 3.800€",
+  "address": "Carretera Marines a Dénia, 1",
+  "zone": "Las marinas",
+  "municipality": "Denia",
+  "typology": "Planta baja",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1400.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 90.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Alicante",
+   "postalCode": "03700",
+   "floor": "Bajo",
+   "lift": true,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "garage": true,
+   "pool": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1ufADLrRzgP5Hfsj73IotDjqAHX8JkYuB",
+   "photosExpected": 9,
+   "inmovillaCode": "29179030",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado",
+   "Aire acondicionado",
+   "Terraza",
+   "Piscina comunitaria",
+   "Garaje"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 29179030).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01970",
+    "at": "2026-09-25T01:00:58+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 29179030 · alta original 2026-05-19"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 38.84743618,
+   "lng": 0.101994717
+  },
+  "archivedAt": null,
+  "createdAt": "2026-05-19T18:36:04+01:00",
+  "updatedAt": "2026-09-25T01:00:58+01:00",
+  "owners": [
+   {
+    "id": "o-01970",
+    "name": "Colaborador (agencia)",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01971",
+  "reference": "ML-01971",
+  "title": "Casa en Denia",
+  "description": "¡Vive el sueño de la playa en Denia!\nTe presentamos esta espectacular casa en venta, situada a tan solo 50 metros de la arena de las hermosas playas de Marinas. Imagina despertar cada día con el sonido de las olas y la brisa marina, en un entorno privilegiado que combina comodidad y belleza natural.\nEsta impresionante propiedad cuenta con 3 luminosas habitaciones, perfectas para disfrutar en familia o con amigos, y 2 elegantes baños que ofrecen confort y funcionalidad. La amplia terraza de 164 metros cuadrados es el espacio ideal para relajarse al sol, organizar cenas al aire libre o simplemente contemplar las vistas del mar.\nAdemás, la casa dispone de una refrescante piscina para disfrutar en los cálidos días de verano y un garaje privado que garantiza la seguridad y comodidad para tu vehículo. Todo esto en un entorno exclusivo y bien comunicado, a solo unos pasos de la playa y cerca de servicios, restaurantes y tiendas.\nCon un precio de 1.090.000 €, esta propiedad es una oportunidad única para vivir en el paraíso. ¡No dejes pasar la oportunidad de convertir esta casa en tu hogar junto al mar en Denia!\nContáctanos hoy mismo para más información y agenda tu visita. ¡Tu nueva vida en la playa te espera!",
+  "address": "Calle Oceà Pacífic, 7",
+  "zone": "El Palmar-Los Molinos",
+  "municipality": "Denia",
+  "typology": "Casa",
+  "operation": "Venta",
+  "status": "Disponible",
+  "price": 1090000.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 164.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Alicante",
+   "postalCode": "03700",
+   "lift": false,
+   "kitchen": "Equipada",
+   "exterior": "Exterior",
+   "terrace": true,
+   "garage": true,
+   "pool": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1pg0qHyoHycQE0hKcRSkZem5BLHwXbfAu",
+   "photosExpected": 12,
+   "inmovillaCode": "29188586",
+   "originalOperation": "Vender"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Terraza",
+   "Piscina propia",
+   "Garaje"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 29188586).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01971",
+    "at": "2026-09-25T00:48:59+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 29188586 · alta original 2026-05-20"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 38.860051681,
+   "lng": 0.048185632
+  },
+  "archivedAt": null,
+  "createdAt": "2026-05-20T15:41:49+01:00",
+  "updatedAt": "2026-09-25T00:48:59+01:00",
+  "owners": [
+   {
+    "id": "o-01971",
+    "name": "Colaborador (agencia)",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01977",
+  "reference": "ML-01977",
+  "title": "Piso en Denia",
+  "description": "¡Descubre el refugio perfecto en Denia! Este hermoso piso en planta baja combina comodidad, lujo y una ubicación privilegiada para que disfrutes al máximo de tus vacaciones o estancia prolongada. Con dos amplias habitaciones y dos modernos baños, tendrás espacio de sobra para relajarte y compartir momentos inolvidables con familia y amigos.\nImagina despertar cada mañana con la brisa marina y tener acceso directo a la refrescante piscina, perfecta para combatir el calor y disfrutar del sol en total privacidad. Además, contarás con un amplio parking para tu comodidad y facilidad de desplazamiento.\nSituado en una zona estratégica, tendrás supermercados a pocos pasos para tus compras diarias y la playa a tan solo unos minutos caminando, donde podrás pasear, tomar el sol o practicar deportes acuáticos.\nCondiciones de alquiler para verano:\n• Junio: 1.700€.\n• Julio: 6.000€.\n• Ambos meses: 7.700€.\n¡No dejes pasar esta oportunidad de vivir unas vacaciones inolvidables en Denia! Contacta ahora y haz de este espacio tu próximo destino de descanso.",
+  "address": "Carretera Marines a Dénia, 1",
+  "zone": "Centro Urbano",
+  "municipality": "Denia",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1100.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 100.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Alicante",
+   "postalCode": "03700",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "garage": true,
+   "pool": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1mWY9CqM5r9sUi2Kfsgpi1K55v64rBMIB",
+   "photosExpected": 12,
+   "inmovillaCode": "29221946",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Piscina comunitaria",
+   "Garaje"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 29221946).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01977",
+    "at": "2026-09-25T00:32:17+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 29221946 · alta original 2026-05-25"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 38.84743618,
+   "lng": 0.101994717
+  },
+  "archivedAt": null,
+  "createdAt": "2026-05-25T14:50:07+01:00",
+  "updatedAt": "2026-09-25T00:32:17+01:00",
+  "owners": [
+   {
+    "id": "o-01977",
+    "name": "Colaborador (agencia)",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01978",
+  "reference": "ML-01978",
+  "title": "Loft en Cabanyal",
+  "description": "¡Vive la esencia del barrio del Cabanyal en un coqueto loft con encanto marinero! Situado en la primera planta de una casa típica de la zona, este acogedor espacio combina tradición y modernidad para ofrecerte un hogar único a solo unos pasos del vibrante Mercado Municipal del Cabanyal, supermercados Mercadona, y los bares de moda que marcan tendencia.\nIdeal para parejas que buscan un refugio con carácter, este loft de 75 m² cuidadosamente decorado y completamente equipado te invita a disfrutar de su ambiente luminoso y acogedor. La vivienda cuenta con dos habitaciones: una habitación individual con balcón privado que recibe la luz del sol desde la mañana, perfecta para relajarse y tomar el aire, y un dormitorio principal en altillo con zona de trabajo, armarios amplios y una altura de 3 metros que aporta amplitud y confort.\nEl espacio se completa con un baño completo y una cocina moderna y funcional, ubicada en la misma planta junto a la zona de estar, ideal para convivir y compartir momentos especiales. Desde la terraza exterior con zona abierta y el porche cubierto con vigas de madera y bancada exterior, podrás disfrutar de momentos al aire libre en un entorno tranquilo y con vistas a la ciudad.\nCaracterísticas destacadas:.\n75 m² construidos en primera planta exterior.1 habitación y 1 baño completo.\nTerraza y balcón privado.\nCocina equipada y amueblada.\nAire acondicionado y calefacción eléctrica para tu confort.\nOrientación este y oeste que llenan el espacio de luz natural.\nSin ascensor, en una vivienda en buen estado de segunda mano.\nDisponible a partir del 1 de junio, este loft es la opción perfecta para quienes desean vivir en un barrio con vida, tradición y cercanía a todo lo que necesitas. ¡No pierdas la oportunidad de convertir este rincón marinero en tu nuevo hogar por solo 1.650 € al mes!",
+  "address": "Calle de Vicente Gallart 'arcipreste', 19",
+  "zone": "El Cabanyal - El Canyamelar",
+  "municipality": "Valencia",
+  "typology": "Loft",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1650.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "area": 75.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46011",
+   "floor": "1ª",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/10tqjh6IFtdi-qQlIUMuqcHNtqsxl7Jwm",
+   "photosExpected": 11,
+   "inmovillaCode": "29257403",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Aire acondicionado",
+   "Terraza",
+   "Balcón"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 29257403).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01978",
+    "at": "2026-09-24T13:46:46+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 29257403 · alta original 2026-05-27"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.465835747,
+   "lng": -0.333086324
+  },
+  "archivedAt": null,
+  "createdAt": "2026-05-27T17:37:20+01:00",
+  "updatedAt": "2026-09-24T13:46:46+01:00",
+  "owners": [
+   {
+    "id": "o-01978",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01980",
+  "reference": "ML-01980",
+  "title": "Chalet en Alcoceber",
+  "description": "¡Descubra su refugio ideal en Alcossebre: Encantador Chalet en Cap y Corp!\n¿Busca un espacio que combine tranquilidad, belleza natural y comodidad en un entorno privilegiado? Este hermoso chalet en Alcossebre, Castelló, le ofrece todo eso y mucho más, a solo 100 metros del mar, en una de las zonas más codiciadas de la costa mediterránea..\n• Un Hogar Espacioso y Acogedor.\nEste elegante chalet cuenta con una distribución inteligente y luminosa, perfecta para disfrutar en familia o con amigos. Incluye tres dormitorios confortables y dos baños modernos, diseñados pensando en su bienestar. La cocina independiente es un espacio funcional y elegante, ideal para preparar deliciosas comidas, mientras que la cálida chimenea en la sala principal crea un ambiente íntimo y acogedor, perfecto para las veladas en las noches más frescas..\n• Espacios Exteriores para la Vida al Aire Libre.\nUbicado en una parcela generosa de 568 m², este chalet ofrece un amplio jardín, perfecto para los amantes de la naturaleza y las actividades al aire libre. Imagine relajarse en la terraza cubierta o disfrutar de reuniones en la zona de barbacoa, rodeado de un entorno tranquilo y privado. El espacio exterior también cuenta con ducha al aire libre y un área perfecta para crear su propio oasis personal..\n• Comodidades Modernas y Seguridad.\nPensando en su confort, la propiedad está equipada con aire acondicionado tipo split, doble acristalamiento, sistema de alarma y puerta de seguridad. Además, cuenta con acceso a internet, trastero, lavadero y un práctico garaje, asegurando que todas sus necesidades diarias estén cubiertas. La propiedad está completamente amueblada, lista para convertirse en su nuevo hogar..\n• Ubicación Privilegiada y Conectada.\nSituado en Cap y Corp, este chalet combina la serenidad de un entorno natural con excelentes conexiones a las playas, comercios y servicios locales. Disfrute del clima privilegiado y del ambiente relajante que hacen de Alcossebre un destino único y un lugar perfecto para vivir o invertir..\n• Una Oportunidad Única.\nPor solo 420.000 €, puede adquirir este encantador refugio que ofrece calidad de vida, confort y la magia del Mediterráneo en un solo lugar. No deje pasar esta oportunidad de convertir este chalet en su nuevo hogar o en una excelente inversión en uno de los destinos más bellos de Castelló..\n¡Contáctenos hoy mismo y déjenos ayudarle a hacer realidad su sueño de vivir en Alcossebre!",
+  "address": "Carretera Alcossebre, 1",
+  "zone": "Alcocebre",
+  "municipality": "Alcoceber",
+  "typology": "Villa",
+  "operation": "Venta",
+  "status": "Disponible",
+  "price": 420000.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": 131.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Castellón",
+   "postalCode": "12579",
+   "lift": false,
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "garage": true,
+   "garden": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1gtl8r1R9zqmSNwkMgTOR3u4iNoy6kPZB",
+   "photosExpected": 18,
+   "inmovillaCode": "29312773",
+   "originalOperation": "Vender"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Aire acondicionado",
+   "Terraza",
+   "Jardín",
+   "Garaje"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 29312773).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01980",
+    "at": "2026-09-23T18:25:33+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 29312773 · alta original 2026-06-02"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 40.243972509,
+   "lng": 0.272620722
+  },
+  "archivedAt": null,
+  "createdAt": "2026-06-02T14:04:45+01:00",
+  "updatedAt": "2026-09-23T18:25:33+01:00",
+  "owners": [
+   {
+    "id": "o-01980",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01984",
+  "reference": "ML-01984",
+  "title": "Estudio en Nou Benicalap",
+  "description": "¡Descubre tu nuevo refugio en Nou Benicalap! Este acogedor estudio, ubicado en una zona privilegiada y con una superficie de menos de 100 metros cuadrados, es la opción perfecta para quienes buscan comodidad y conveniencia en un entorno urbano vibrante.\nImagina vivir en un espacio cuidadosamente equipado y diseñado para tu confort: una habitación principal luminosa y acogedora, un baño moderno, y una cocina completamente equipada que te invita a preparar tus platillos favoritos sin preocupaciones. El amplio salón comedor es ideal para relajarte, recibir amigos o disfrutar de momentos de ocio y descanso en un ambiente cálido y funcional. Además, cuenta con una zona de descanso pensada para tu bienestar y tranquilidad.\nTodo esto por tan solo 1.100 euros mensuales, con el valor añadido de incluir Wi-Fi de alta velocidad, para que estés siempre conectado. Los servicios de luz y agua son a tu cargo, permitiéndote gestionar tu consumo de manera sencilla y transparente.\nUbicado en Nou Benicalap, uno de los barrios más dinámicos y bien comunicados de Valencia, tendrás cerca tiendas, supermercados, transporte público y todo lo que necesitas para vivir cómodamente y con facilidad.\nNo dejes pasar esta oportunidad de vivir en un espacio que combina funcionalidad, confort y excelente ubicación. ¡Contáctanos hoy mismo y haz de este estudio tu nuevo hogar!",
+  "address": "Plaza Vicent Añón Marco, 1",
+  "zone": "Nou Benicalap",
+  "municipality": "Valencia",
+  "typology": "Estudio",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1100.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "area": 100.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46025",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/17ISHQ4lNYmZajhqsP_10OITbU9rtzopt",
+   "photosExpected": 13,
+   "inmovillaCode": "29378223",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 29378223).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01984",
+    "at": "2026-09-23T16:31:33+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 29378223 · alta original 2026-06-09"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.494892703,
+   "lng": -0.387910506
+  },
+  "archivedAt": null,
+  "createdAt": "2026-06-09T19:49:49+01:00",
+  "updatedAt": "2026-09-23T16:31:33+01:00",
+  "owners": [
+   {
+    "id": "o-01984",
+    "name": "Colaborador (agencia)",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01985",
+  "reference": "ML-01985",
+  "title": "Ático en Torres de Serranos",
+  "description": "¡Vive la experiencia de un ático excepcional en el corazón de la historia y la modernidad! Te presentamos un elegante y luminoso ático en Torres de Serranos, una de las zonas más emblemáticas y vibrantes de la ciudad. Este magnífico espacio combina comodidad, estilo y funcionalidad para ofrecerte un hogar único.\nDisfruta de dos amplias habitaciones llenas de luz natural, perfectas para descansar y crear tu propio refugio. El baño, equipado con todas las comodidades, será tu oasis de relajación. La cocina está completamente equipada con lavavajillas y lavadora, facilitando tu día a día y permitiéndote disfrutar más tiempo de lo que realmente importa.\nEl ático cuenta con dos modernos aires acondicionados, asegurando una temperatura perfecta en cada estación del año. Aunque aún falta el sofá, que llegará en 9 días, este espacio ya es una invitación a vivir con comodidad y estilo, rodeado de vistas impresionantes y el encanto de una ubicación privilegiada.\n¿Buscas una estancia corta o prolongada? Tenemos opciones a tu medida: por cortas, solo 2500€, y por largas, 2100€ al mes. ¡No pierdas la oportunidad de convertir este ático en tu próximo hogar o espacio de inspiración!\nContáctanos ahora y déjate seducir por la magia de Torres de Serranos. ¡Tu nuevo hogar te espera!",
+  "address": "Avenida del Primado Reig, 50",
+  "zone": "El Carme",
+  "municipality": "Valencia",
+  "typology": "Ático",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 2500.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "area": 100.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46010",
+   "lift": true,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "terrace": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/15kxfovqZ-tCmW9dFC_TLpJHqbN0O0QhU",
+   "photosExpected": 7,
+   "inmovillaCode": "29455371",
+   "originalOperation": "Alquilar",
+   "conditions": "Garaje opcional"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado",
+   "Aire acondicionado",
+   "Terraza"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 29455371).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01985",
+    "at": "2026-09-23T14:43:44+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 29455371 · alta original 2026-06-18"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.487062313,
+   "lng": -0.367375019
+  },
+  "archivedAt": null,
+  "createdAt": "2026-06-18T16:46:34+01:00",
+  "updatedAt": "2026-09-23T14:43:44+01:00",
+  "owners": [
+   {
+    "id": "o-01985",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01988",
+  "reference": "ML-01988",
+  "title": "Piso en Mestalla",
+  "description": "Luz, confort y encanto histórico en el corazón de Mestalla.\nDISPONIBLE PARA ENTRAR A VIVIR.\nSi buscas un hogar con personalidad, muchísima luz natural y todas las comodidades modernas en uno de los barrios más consolidados y vivos de Valencia, este piso es para ti. Situado en una 2ª planta exterior con ascensor y con una envidiable orientación sur-este, esta vivienda destaca por su luz y su excelente distribución en sus 74 m² construidos (68 m² útiles).\nUn espacio diseñado para disfrutar.\nEl corazón de la casa: Un amplio y luminoso salón-comedor con acceso directo a un agradable balcón, el rincón perfecto para tomar el café por la mañana o relajarte al final del día.\nDormitorio principal (Double size): De generosas dimensiones, cuenta con un gran armario empotrado y dos ventanales que lo inundan de luz natural, además de salida directa al balcón.\nSegunda habitación versátil: Una habitación individual con acceso también al balcón, ideal como dormitorio, habitación de invitados o tu espacio creativo.\nZona de trabajo privada: Un despacho interior, el espacio independiente perfecto si teletrabajas o necesitas máxima concentración sin distracciones.\nCocina independiente y equipada: Espaciosa, con excelente capacidad de almacenaje y totalmente equipada con electrodomésticos de primera necesidad (frigorífico, lavadora, lavavajillas, horno y placa).\nBaño tipo spa: Un baño completo con doble lavabo y una elegante ducha de estilo romano que aporta un toque de diseño único.\nConfort premium en un edificio con historia.\nConstruida originalmente en 1937, la vivienda mantiene ese encanto clásico pero se encuentra completamente renovada, amueblada y lista para entrar a vivir.\nClimatización total: Dispone de aire acondicionado en todas las estancias y calefacción individual eléctrica, garantizando tu temperatura ideal durante todo el año.\nAlmacenaje extra: Incluye un práctico trastero dentro de la vivienda para que el orden nunca sea un problema.\nUbicación inmejorable: Barrio de Mestalla.\nVivir en Mestalla significa tenerlo todo a mano. Disfrutarás de un barrio residencial tranquilo, seguro y con una oferta gastronómica y de servicios espectacular. Excelente conexión con transporte público (metro y autobús), a un paseo del cauce del río Turia y muy cerca de las principales zonas universitarias y del centro de la ciudad.\nDetalles clave:.Precio: 1.750 € / mes.\nDistribución: 2 habitaciones + despacho independiente, 1 baño, balcón exterior.\nEstado: Segunda mano en excelente estado, completamente amueblado.\n• ¡Listo para recibirte! No dejes pasar la oportunidad de vivir en una casa llena de luz en una de las zonas más deseadas de Valencia. ¡Contáctanos para coordinar una visita!",
+  "address": "Avenida Cardenal Benlloch, 1",
+  "zone": "La Creu del Grau",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1750.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "area": 74.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46021",
+   "floor": "2ª",
+   "lift": false,
+   "usefulArea": 68.0,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1zLjtlxSDcVCxYkqBfpLJOZpHud29AbKM",
+   "photosExpected": 9,
+   "inmovillaCode": "29637702",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Aire acondicionado",
+   "Balcón"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 29637702).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01988",
+    "at": "2026-09-23T13:27:26+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 29637702 · alta original 2026-07-08"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.467465042,
+   "lng": -0.356469471
+  },
+  "archivedAt": null,
+  "createdAt": "2026-07-08T18:31:53+01:00",
+  "updatedAt": "2026-09-23T13:27:26+01:00",
+  "owners": [
+   {
+    "id": "o-01988",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01997",
+  "reference": "ML-01997",
+  "title": "Piso en temporada en el Cabañal",
+  "description": "¡Descubre tu nuevo hogar en el corazón de El Cabañal Bajo!\nEste hermoso piso de temporada, completamente amueblado y con cocina equipada, te ofrece una experiencia única en una de las zonas más vibrantes y encantadoras de la ciudad. Con un diseño moderno y acogedor, cuenta con 2 amplias habitaciones que te brindarán comodidad y tranquilidad, perfectas para descansar y disfrutar de tu estancia. Sus 2 baños están equipados con todas las comodidades para tu conveniencia, haciendo que cada día sea especial..\nUbicado en una zona privilegiada, a solo pasos del mar y del bullicioso puerto, podrás disfrutar de paseos por la playa, saborear la deliciosa gastronomía local y vivir la esencia de El Cabañal. El precio mensual de 1.300€ incluye todos los servicios, garantizando una experiencia sin preocupaciones..\nDisponible desde septiembre hasta junio, este piso es ideal para quienes buscan una estancia cómoda, flexible y llena de vida. ¡No pierdas la oportunidad de vivir en uno de los barrios más auténticos y dinámicos de Valencia!\nContáctanos hoy mismo y haz de este piso tu próximo hogar temporal. ¡Te esperamos con los brazos abiertos!",
+  "address": "Calle de las Columbretes, 25",
+  "zone": "El Cabanyal - El Canyamelar",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1300.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": 70.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46011",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "rentalDuration": "Temporada",
+   "photosFolder": "https://drive.google.com/drive/folders/1FwLYSN8au6D5j4ApCi1oVTOHDKnokzU3",
+   "photosExpected": 11,
+   "inmovillaCode": "30051848",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 30051848).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01997",
+    "at": "2026-09-22T17:51:01+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 30051848 · alta original 2026-08-26"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.468314489,
+   "lng": -0.330328496
+  },
+  "archivedAt": null,
+  "createdAt": "2026-08-26T14:03:35+01:00",
+  "updatedAt": "2026-09-22T17:51:01+01:00",
+  "owners": [
+   {
+    "id": "o-01997",
+    "name": "Propietario pendiente de identificar",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-01998",
+  "reference": "ML-01998",
+  "title": "Piso en Benicalap",
+  "description": "¡Descubre tu nuevo hogar en Benicalap! Este hermoso apartamento en alquiler combina comodidad, estilo y una ubicación privilegiada. Con dos habitaciones amplias y luminosas, este piso es perfecto para quienes buscan espacio y bienestar. La vivienda cuenta con dos aires acondicionados que garantizan una temperatura ideal en cualquier estación del año, y un baño recién reformado que refleja modernidad y confort.\nLa cocina, completamente equipada, invita a preparar deliciosas comidas en un ambiente funcional y acogedor. El salón-comedor, espacioso y lleno de luz natural, es el lugar perfecto para relajarse o compartir momentos con familiares y amigos. Además, el apartamento se encuentra amueblado y listo para que puedas mudarte sin preocupaciones.\nSituado en una zona bien comunicada, tendrás a tu alcance una amplia variedad de restaurantes, comercios y servicios que facilitan tu día a día. La propiedad cuenta con ascensor, lo que añade comodidad a tu vida cotidiana.\nPor solo 1300€/mes, este apartamento en Benicalap te ofrece una oportunidad única de vivir en un espacio moderno, bien ubicado y con todas las comodidades que mereces. ¡No dejes pasar esta excelente oportunidad!",
+  "address": "Calle Conchita Piquer, 10",
+  "zone": "Benicalap",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1300.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "area": 80.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46015",
+   "floor": "4ª",
+   "lift": true,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "airConditioning": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1oRPJ5QQI2XRC0eX_MOQ7myqaTy1BDm3H",
+   "photosExpected": 4,
+   "inmovillaCode": "30058835",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Ascensor",
+   "Amueblado",
+   "Aire acondicionado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 30058835).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-01998",
+    "at": "2026-09-10T15:27:06+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 30058835 · alta original 2026-08-27"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.487173685,
+   "lng": -0.391620548
+  },
+  "archivedAt": null,
+  "createdAt": "2026-08-27T13:17:17+01:00",
+  "updatedAt": "2026-09-10T15:27:06+01:00",
+  "owners": [
+   {
+    "id": "o-01998",
+    "name": "Propietario pendiente de identificar",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-02001",
+  "reference": "ML-02001",
+  "title": "Apartamento en Burjassot",
+  "description": "",
+  "address": "Calle Maestro Giner, 10",
+  "zone": "Burjassot",
+  "municipality": "Burjassot",
+  "typology": "Apartamento",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1300.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 4,
+  "bathrooms": 1,
+  "area": 100.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46100",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "condition": "Entrar a vivir",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1NN1finuA2eUW3E2043CUliwySftZcg1i",
+   "photosExpected": 8,
+   "inmovillaCode": "30111184",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 30111184).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-02001",
+    "at": "2026-09-22T14:29:06+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 30111184 · alta original 2026-09-01"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.504642906,
+   "lng": -0.409056848
+  },
+  "archivedAt": null,
+  "createdAt": "2026-09-01T16:39:01+01:00",
+  "updatedAt": "2026-09-22T14:29:06+01:00",
+  "owners": [
+   {
+    "id": "o-02001",
+    "name": "Propietario pendiente de identificar",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ },
+ {
+  "id": "p-02004",
+  "reference": "ML-02004",
+  "title": "Piso en Sueca",
+  "description": "¡Oportunidad única en Sueca! Encantador piso antiguo, prácticamente de origen, que combina el encanto clásico con las comodidades modernas. Ubicado en una zona privilegiada cerca de los juzgados, este acogedor primer piso semi exterior te ofrece un espacio luminoso y cómodo para vivir.\nEl inmueble cuenta con una cocina totalmente renovada y equipada, perfecta para preparar deliciosas comidas en un ambiente funcional y con estilo. Dispone de tres amplias habitaciones dobles, ideales para familias, profesionales o estudiantes que buscan un lugar espacioso y bien ubicado.\nEste piso, además, posee un patio encantador que te ofrece un rincón de paz y privacidad para disfrutar al aire libre. Totalmente amueblado, listo para entrar a vivir, y con la ventaja de un precio asequible de 750 euros mensuales. Luz y agua son gastos aparte, permitiéndote gestionar tus consumos de manera sencilla.\nSe alquila por meses, con una duración máxima de 9 meses, ideal para quienes buscan una estancia temporal en una zona tranquila y bien comunicada.\nNo pierdas la oportunidad de vivir en un espacio que combina historia y comodidad en Sueca. ¡Contáctanos y haz de este piso tu nuevo hogar!",
+  "address": "Avenida Maestro Serrano, 1",
+  "zone": "Zona pueblo",
+  "municipality": "Sueca",
+  "typology": "Piso",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 750.0,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 100.0,
+  "availability": "",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "postalCode": "46410",
+   "floor": "1ª",
+   "lift": false,
+   "kitchen": "Equipada",
+   "furnished": true,
+   "exterior": "Exterior",
+   "condition": "Buen estado",
+   "energyCertificate": "En trámite",
+   "photosFolder": "https://drive.google.com/drive/folders/1QcaaZdffL8hJj9Eu6DHd-TUq6SySBSkp",
+   "photosExpected": 8,
+   "inmovillaCode": "30171746",
+   "originalOperation": "Alquilar"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Amueblado",
+   "Balcón",
+   "Patio"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "collaboratorIds": [],
+  "notes": "Captado por Mari · Gestionado por Mari (Inmovilla 30171746).",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-02004",
+    "at": "2026-09-22T13:18:05+01:00",
+    "by": "Importación",
+    "action": "Importada de Inmovilla",
+    "detail": "Código 30171746 · alta original 2026-09-08"
+   }
+  ],
+  "source": "import",
+  "portfolio": "inmovilla",
+  "externalUrl": null,
+  "mapPoint": {
+   "lat": 39.201752925,
+   "lng": -0.315596126
+  },
+  "archivedAt": null,
+  "createdAt": "2026-09-08T19:07:30+01:00",
+  "updatedAt": "2026-09-22T13:18:05+01:00",
+  "owners": [
+   {
+    "id": "o-02004",
+    "name": "Propietario",
+    "notes": "Datos de contacto en la base real (no se incluyen en la demo)."
+   }
+  ]
+ }
+]
