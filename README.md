@@ -3,15 +3,24 @@
 CRM privado de Mari Lozada Real Estate. Es una reconstrucción editable del original de Manus (`core.marilozada.com`), ampliada con los módulos que necesita una inmobiliaria: inventario (incluido el alquiler por habitaciones), leads desde WhatsApp, pipeline, agenda, agentes, contratos, finanzas, reportes y automatizaciones.
 
 - **Stack:** React 19, Vite, TypeScript, Tailwind v4, wouter, lucide y sonner (el mismo que la web pública).
-- **Datos:** hoy funciona con una base de datos simulada en el navegador. El esquema para el servidor real (Supabase) está en `supabase/migrations`.
+- **Datos:** dos modos. *Demo*: base simulada en el navegador, para enseñar y probar. *Api*: backend real en Supabase (base de datos, sesión, archivos y bot), ya desplegado.
 
 ## Arrancar
 
 ```bash
 npm install
-npm run dev      # http://localhost:5174
-npm run build    # genera dist/
+npm run dev        # modo demo  · http://localhost:5174
+npm run dev:api    # modo real  · se conecta a Supabase (.env.api)
+npm run build      # dist/ en modo demo
+npm run build:api  # dist/ para producción, conectado a Supabase
+npm run test:bot   # pruebas del guion del bot
 ```
+
+### Modo real (Supabase)
+
+La primera vez que se abre en modo api, la pantalla de acceso pide **crear la cuenta de administración** (nombre, email y contraseña de al menos 10 caracteres). Solo funciona mientras no exista ninguna cuenta. Las demás personas se dan de alta en **Administración → Añadir persona**, con una contraseña inicial que pueden cambiar en **Mi acceso**.
+
+La base de datos real está vacía: no trae las propiedades ni los contactos de la demo.
 
 En el modo demo, el login muestra un botón de acceso por rol (Administración, Dirección, Comercial y ATC). Cada rol ve y puede hacer cosas distintas. La contraseña común de demo está en `src/demo/seed.ts`. Para volver a los datos iniciales: **Administración → Restablecer datos de demostración**.
 
@@ -48,10 +57,12 @@ Pendientes del original: Property Scout, Captación, Vista privada, Sales Guardi
   - Si no existe, se **crea** con una tarea de «Primera respuesta» y se asigna al agente de su zona o al que menos carga tenga.
 - **Exportar:** **Leads → Exportar a Excel** genera el mismo formato, así que el archivo sirve para editarlo y volver a cargarlo.
 
-## Mensajería y bot (implementado, sin activar)
+## Backend real y mensajería (desplegado; canales y bot apagados)
 
-- **Base de datos real:** proyecto Supabase `ml-core` (región París), con las migraciones `0001`–`0004` aplicadas.
-- **Servidor:** cuatro funciones en `supabase/functions` (webhook de Meta, formulario web, respuesta del agente y recordatorios). Están escritas y sin desplegar: se despliegan cuando haya credenciales de Meta.
+- **Base de datos real:** proyecto Supabase `ml-core` (región París), con las migraciones `0001`–`0006` aplicadas.
+- **Servidor:** una sola función, `supabase/functions/core`, desplegada. Es la API del CRM (sesión de Supabase Auth, permisos por rol, las mismas rutas que el servidor demo) y además recibe el webhook de Meta, los formularios web y el cron de recordatorios.
+- **Archivos:** las fotos van a un almacén público (las muestra la web) y los documentos a uno privado, servidos con enlaces temporales.
+- **Comprobado:** 52 comprobaciones de extremo a extremo contra el servidor real (propiedades, leads, pipeline, contratos, cuotas, facturas, bot, etiquetas, permisos) y el CRM cargando y guardando en modo api. Pendiente de probar: el tramo de Meta, que necesita sus credenciales.
 - **Bot:** `supabase/functions/_shared/bot.ts`. El mismo archivo corre en el servidor y en el simulador del CRM. Pruebas: `node scripts/probar-bot.ts`.
 - **Todo nace apagado:** canales inactivos y bot desactivado. Requisitos y pasos de activación en [docs/MENSAJERIA.md](docs/MENSAJERIA.md).
 
@@ -99,8 +110,8 @@ supabase/migrations/0001…, 0002…        esquema, seguridad por filas y vista
 ## Siguiente fase: servidor
 
 1. ~~Crear el proyecto en Supabase y aplicar las migraciones.~~ Hecho: proyecto `ml-core`.
-2. Implementar `/api/core/*` con la misma forma que `src/demo/server.ts` y poner `VITE_DATA_MODE=api`.
-3. Usar Supabase Auth para el acceso individual y Storage privado para fotos y documentos.
+2. ~~Implementar la API con la misma forma que `src/demo/server.ts`.~~ Hecho: función `core`.
+3. ~~Supabase Auth y Storage.~~ Hecho.
 4. Automatizar los avisos con una tarea programada (cron) que calcule las alertas de `automations.ts` y las envíe por WhatsApp Business API o por un flujo de n8n.
 5. Añadir firma electrónica con validez legal (Signaturit o DocuSign) y emitir las facturas conforme a Verifactu.
 6. Migrar los datos de Manus (pedir la exportación al cliente) y, después, cambiar el DNS de `core.marilozada.com`. **El DNS no se toca antes de esa migración.**

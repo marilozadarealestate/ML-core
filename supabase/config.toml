@@ -1,0 +1,5 @@
+# La función «core» incluye rutas públicas (webhook de Meta, formulario web, alta inicial),
+# así que no exige JWT en la puerta: valida la sesión y los permisos dentro.
+# Despliegue con la CLI:  supabase functions deploy core --project-ref sskkhexbmlwvmgeqjzhm
+[functions.core]
+verify_jwt = false

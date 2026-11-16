@@ -1,16 +1,18 @@
 # Mensajería y bot: WhatsApp, Instagram y formularios web
 
-Estado a 16/11/2026: **todo está implementado y nada está activo.** La base de datos está creada en Supabase, el código del servidor está en el repositorio sin desplegar y el CRM tiene la bandeja y un simulador para afinar el bot.
+Estado a 16/11/2026: **todo está implementado y desplegado, con los canales y el bot apagados.** La base de datos y la función `core` están en Supabase, y el CRM tiene la bandeja y un simulador para afinar el bot. Lo único que falta son las credenciales de Meta.
 
 ## Qué hace
 
 ```
 WhatsApp (Cloud API oficial) ─┐
-Instagram (API oficial)      ─┼─► meta-webhook ─► bot ─► CRM (lead, conversación, visita, oportunidad)
-Formulario de marilozada.com ─► web-form ───────────────► CRM (lead, conversación, tarea)
-                                                           ▲
-Agente responde desde el CRM ─► inbox-send ─► WhatsApp / Instagram
-Cada 15 min ─► reminders ─► plantilla «recordatorio de visita» por WhatsApp
+Instagram (API oficial)      ─┼─► core/webhooks/meta ─► bot ─► CRM (lead, conversación, visita, oportunidad)
+Formulario de marilozada.com ─► core/web-form ────────────────► CRM (lead, conversación, tarea)
+                                                                 ▲
+Agente responde desde el CRM ─► core/conversations/:id/messages ─► WhatsApp / Instagram
+Cada 15 min ─► core/cron/reminders ─► plantilla «recordatorio de visita» por WhatsApp
+
+Todo vive en una sola función de Supabase, `core`, que también es el backend del CRM.
 ```
 
 1. **Recibe y guarda** cada mensaje en la bandeja **Conversaciones** del CRM, aunque el bot esté apagado.
@@ -31,23 +33,23 @@ Cada 15 min ─► reminders ─► plantilla «recordatorio de visita» por Wha
 | Pieza | Archivo | Estado |
 |---|---|---|
 | Cerebro del bot (guion y reglas) | `supabase/functions/_shared/bot.ts` | Probado: `node scripts/probar-bot.ts` (7 conversaciones) |
-| Tablas, seguridad y disparador | `supabase/migrations/0001…0004` | **Aplicado** en el proyecto Supabase `ml-core` (París) |
-| Webhook de Meta | `supabase/functions/meta-webhook` | Escrito, sin desplegar |
-| Formularios web | `supabase/functions/web-form` | Escrito, sin desplegar |
-| Respuesta del agente | `supabase/functions/inbox-send` | Escrito, sin desplegar |
-| Recordatorios | `supabase/functions/reminders` | Escrito, sin desplegar |
-| IA opcional (entender texto libre) | `supabase/functions/_shared/ai.ts` | Escrito, apagado |
-| Bandeja y simulador en el CRM | `src/pages/Conversations.tsx`, `src/demo/messaging.ts` | Funciona en modo demo |
+| Tablas, seguridad y disparador | `supabase/migrations/0001…0006` | **Aplicado** en el proyecto Supabase `ml-core` (París) |
+| Webhook de Meta | `supabase/functions/core/meta-webhook.ts` | **Desplegado.** Rechaza todo lo que no venga firmado por Meta |
+| Formularios web | `supabase/functions/core/web-form.ts` | **Desplegado.** Responde «no conectado» hasta activar el canal |
+| Respuesta del agente y simulador | `supabase/functions/core/index.ts` | **Desplegado y probado** con el simulador |
+| Recordatorios | `supabase/functions/core/reminders.ts` | **Desplegado.** Necesita `CRON_SECRET` y programar el cron |
+| IA opcional (entender texto libre) | `supabase/functions/_shared/ai.ts` | Desplegado, apagado |
+| Bandeja y simulador en el CRM | `src/pages/Conversations.tsx` | Funciona en modo demo y en modo api |
 
 El bot es una función pura y el mismo archivo se usa en el servidor y en el simulador del CRM. Lo que se prueba en **Conversaciones → Simular mensaje** es lo que responderá por WhatsApp.
 
-Las funciones del servidor no se han ejecutado todavía contra Meta: hay que probarlas con el número de prueba de Meta antes de conectar el número real.
+El bot, el guardado en el CRM y la respuesta del agente están probados en el servidor real con el simulador. Lo que no se ha podido ejecutar es el tramo de Meta (recibir un webhook firmado y enviar por WhatsApp o Instagram): hay que probarlo con el número de prueba de Meta antes de conectar el número real.
 
 ## Los tres interruptores
 
 Todo nace apagado. Para que el bot conteste a un cliente real tienen que darse las tres cosas:
 
-1. Los secretos de Meta puestos en Supabase y las funciones desplegadas.
+1. Los secretos de Meta puestos en Supabase (la función ya está desplegada).
 2. El canal activo (`channels.active = true`).
 3. El bot encendido (`bot_settings.enabled = true`; en el CRM: Conversaciones → Bot y canales).
 
@@ -77,8 +79,8 @@ Con 1 y 2 pero sin 3, los mensajes entran en la bandeja y contesta el equipo a m
 ## Pasos de activación
 
 1. Supabase → Edge Functions → Secrets: añadir los secretos anteriores y `CRON_SECRET` (una cadena larga aleatoria).
-2. Desplegar las 4 funciones. `meta-webhook`, `web-form` y `reminders` van con `verify_jwt = false` (se protegen con firma, origen y secreto); `inbox-send` con `verify_jwt = true`.
-3. En la app de Meta → Webhooks: URL `https://sskkhexbmlwvmgeqjzhm.supabase.co/functions/v1/meta-webhook`, el `META_VERIFY_TOKEN`, y suscribirse a `messages` (WhatsApp e Instagram).
+2. La función `core` ya está desplegada; no hay que volver a desplegar al añadir secretos.
+3. En la app de Meta → Webhooks: URL `https://sskkhexbmlwvmgeqjzhm.supabase.co/functions/v1/core/webhooks/meta`, el `META_VERIFY_TOKEN`, y suscribirse a `messages` (WhatsApp e Instagram).
 4. Guardar el id del número y activar el canal:
    ```sql
    update channels set external_id = '<WHATSAPP_PHONE_ID>', active = true where kind = 'whatsapp';
@@ -88,7 +90,7 @@ Con 1 y 2 pero sin 3, los mensajes entran en la bandeja y contesta el equipo a m
    ```sql
    select cron.schedule('recordatorios-visita', '*/15 * * * *', $$
      select net.http_post(
-       url := 'https://sskkhexbmlwvmgeqjzhm.supabase.co/functions/v1/reminders',
+       url := 'https://sskkhexbmlwvmgeqjzhm.supabase.co/functions/v1/core/cron/reminders',
        headers := jsonb_build_object('x-cron-secret', '<CRON_SECRET>')
      );
    $$);
@@ -100,7 +102,7 @@ Con 1 y 2 pero sin 3, los mensajes entran en la bandeja y contesta el equipo a m
 La web envía un `POST` con JSON. El único cambio en `MariLozadaWeb` es `src/lib/leads.ts`:
 
 ```ts
-await fetch("https://sskkhexbmlwvmgeqjzhm.supabase.co/functions/v1/web-form", {
+await fetch("https://sskkhexbmlwvmgeqjzhm.supabase.co/functions/v1/core/web-form", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
@@ -114,7 +116,7 @@ await fetch("https://sskkhexbmlwvmgeqjzhm.supabase.co/functions/v1/web-form", {
 });
 ```
 
-Solo acepta peticiones desde `marilozada.com` (configurable con `WEB_FORM_ORIGINS`).
+Solo acepta peticiones desde `marilozada.com` (configurable con `WEB_FORM_ORIGINS`). Para activarlo: `update channels set active = true where kind = 'web';`
 
 ## Reglas de WhatsApp que condicionan el diseño
 

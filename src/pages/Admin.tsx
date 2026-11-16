@@ -107,12 +107,13 @@ function UserEditor({ user, self, onClose }: { user?: User; self?: string; onClo
     permissions: user?.permissions ?? ROLE_DEFAULT_PERMISSIONS.agent,
     active: user?.active ?? true,
   });
+  const [password, setPassword] = useState("");
   const toggle = (p: Permission) =>
     setU((x) => ({ ...x, permissions: x.permissions.includes(p) ? x.permissions.filter((y) => y !== p) : [...x.permissions, p] }));
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    const ok = await run("user", () => (user ? api(`/users/${user.id}`, "PATCH", u) : api("/users", "POST", u)), user ? "Persona actualizada." : "Persona añadida.");
+    const ok = await run("user", () => (user ? api(`/users/${user.id}`, "PATCH", u) : api("/users", "POST", { ...u, password })), user ? "Persona actualizada." : "Persona añadida.");
     if (ok) onClose();
   };
 
@@ -142,6 +143,13 @@ function UserEditor({ user, self, onClose }: { user?: User; self?: string; onClo
               ))}
             </select>
           </label>
+          {!user && DATA_MODE === "api" && (
+            <label className="field crm-field-span">
+              Contraseña inicial (mínimo 10 caracteres)
+              <input type="password" autoComplete="new-password" minLength={10} required value={password} onChange={(e) => setPassword(e.target.value)} />
+              <small className="muted">Pásasela por un canal seguro; podrá cambiarla en «Mi acceso».</small>
+            </label>
+          )}
           <fieldset className="crm-field-span">
             <legend>Permisos</legend>
             {(Object.keys(PERMISSION_LABEL) as Permission[]).map((p) => (
@@ -160,7 +168,7 @@ function UserEditor({ user, self, onClose }: { user?: User; self?: string; onClo
           <p className="notice">
             {DATA_MODE === "demo"
               ? "En la demo, la nueva persona entra con la contraseña de demostración."
-              : "Recibirá un enlace individual para crear su contraseña."}
+              : "La persona entra con su email y la contraseña inicial, y puede cambiarla en «Mi acceso»."}
           </p>
         )}
         <div className="form-actions">
@@ -178,6 +186,8 @@ function UserEditor({ user, self, onClose }: { user?: User; self?: string; onClo
 
 export function MyAccess() {
   const { session } = useCore();
+  const { busy, run } = useAction();
+  const [pw, setPw] = useState("");
   if (!session) return null;
   const u = session.user;
   return (
@@ -207,11 +217,22 @@ export function MyAccess() {
         <h2>
           <KeyRound size={18} /> Contraseña
         </h2>
-        <p className="muted">
-          {DATA_MODE === "demo"
-            ? "En la demo las contraseñas no se cambian. Con el servidor real, aquí podrás actualizarla."
-            : "Para cambiarla, solicita a administración un enlace individual."}
-        </p>
+        {DATA_MODE === "demo" ? (
+          <p className="muted">En la demo las contraseñas no se cambian. Con el servidor real, aquí podrás actualizarla.</p>
+        ) : (
+          <form
+            className="row"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void run("pw", () => api("/auth/password", "POST", { password: pw }), "Contraseña actualizada.").then((ok) => ok && setPw(""));
+            }}
+          >
+            <input type="password" autoComplete="new-password" minLength={10} required value={pw} onChange={(e) => setPw(e.target.value)} placeholder="Nueva contraseña (mínimo 10 caracteres)" aria-label="Nueva contraseña" />
+            <button className="btn btn-primary" disabled={!!busy}>
+              Cambiar
+            </button>
+          </form>
+        )}
       </section>
     </div>
   );
