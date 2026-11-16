@@ -22,6 +22,7 @@ import { fieldsFor, fieldValue, goodMatches, propertyQuality, PROPERTY_STATUSES,
 import type { Property } from "../core/types";
 import { Modal } from "../components/Modal";
 import { PropertyImage } from "../components/PropertyImage";
+import { PropertyGallery } from "../components/PropertyGallery";
 import { PropertyForm } from "./PropertyForm";
 import { api } from "../lib/api";
 import { DocumentList } from "../components/Documents";
@@ -450,7 +451,7 @@ function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => vo
     <Modal eyebrow={`ML CORE · ${p.reference}`} title={p.title || "Sin título"} onClose={onClose} className="property-dialog">
       <div className="property-dialog-content">
         <div className="property-hero">
-          <PropertyImage property={p} className="property-image property-image-large" />
+          <PropertyGallery property={p} />
           <div className="stack">
             <div className="row between">
               <span className="badge">{p.operation || "Operación pendiente"}</span>

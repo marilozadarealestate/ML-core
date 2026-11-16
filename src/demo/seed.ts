@@ -3,7 +3,7 @@
 // coinciden con ella. Personas, demandas, tareas y operaciones son ficticias.
 // Ninguna persona real aparece aquí: no introducir datos personales de clientes en el modo demo.
 import { ROLE_DEFAULT_PERMISSIONS } from "../core/domain";
-import type { AutomationSettings, BotSettings, Contact, MatchTrack, Contract, Conversation, Deal, Demand, Invoice, Payment, Property, Task, User } from "../core/types";
+import type { AutomationSettings, BotSettings, Contact, MatchTrack, Prospect, Contract, Conversation, Deal, Demand, Invoice, Payment, Property, Task, User } from "../core/types";
 import { DEFAULT_BOT_CONFIG } from "../../supabase/functions/_shared/bot";
 import cartera from "./cartera-real.json";
 
@@ -252,3 +252,10 @@ export const seedConversations: Conversation[] = [
 
 /** Seguimiento del embudo de cruces: vacío; todos los cruces empiezan «Pendiente de valorar». */
 export const seedMatchTracks: MatchTrack[] = [];
+
+/** Prospectos de captación simulados (personas ficticias). */
+export const seedProspects: Prospect[] = [
+  { id: "pr-1", ownerName: "Propietario Simulado Ruzafa", phone: "+34 600 200 001", address: "Calle Sueca", zone: "Russafa", municipality: "València", typology: "Piso", operation: "Alquiler", expectedPrice: 1400, source: "Particular en portal", stage: "Nuevo", capturedBy: "Ana Comercial", assignedTo: "u-ana", nextAction: { title: "Primera llamada", date: iso(0) }, notes: "Anuncio de particular en portal; 3 dormitorios.", history: [], createdAt: iso(-1, 9), updatedAt: iso(-1, 9) },
+  { id: "pr-2", ownerName: "Propietaria Simulada Benimaclet", phone: "+34 600 200 002", address: "Calle Emilio Baró", zone: "Benimaclet", municipality: "València", typology: "Piso", operation: "Alquiler", expectedPrice: 1100, source: "Cartel", stage: "Contactado", capturedBy: "Luis Comercial", assignedTo: "u-luis", nextAction: { title: "Concretar visita de valoración", date: iso(1) }, notes: "", history: [], createdAt: iso(-6, 9), updatedAt: iso(-3, 9) },
+  { id: "pr-3", ownerName: "Propietario Simulado Jávea", phone: "+34 600 200 003", address: "Partida Cap Martí", zone: "Cap Martí", municipality: "Jávea/Xàbia", typology: "Villa", operation: "Venta", expectedPrice: 950000, valuation: 890000, source: "Referido", stage: "Propuesta enviada", capturedBy: "Ana Comercial", assignedTo: "u-ana", nextAction: { title: "Respuesta a la propuesta de encargo", date: iso(3) }, notes: "Pide exclusiva de 6 meses como máximo.", history: [], createdAt: iso(-15, 9), updatedAt: iso(-2, 9) },
+];

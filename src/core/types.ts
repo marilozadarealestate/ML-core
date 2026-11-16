@@ -382,10 +382,42 @@ export interface CoreState {
   conversations: Conversation[];
   bot: BotSettings;
   matchTracks: MatchTrack[];
+  prospects: Prospect[];
   database:{ connected: boolean; mode: "demo" | "api"; revision: number };
 }
 
 export type MatchDecision = "Compatible" | "Parcialmente compatible" | "Pendiente de verificar" | "Descartado";
+
+/** Captación: propietario que aún no ha firmado el encargo. */
+export type ProspectStage = "Nuevo" | "Contactado" | "Visita de valoración" | "Propuesta enviada" | "Encargo firmado" | "Descartado";
+
+export interface Prospect {
+  id: string;
+  ownerName: string;
+  phone: string;
+  email?: string;
+  address: string;
+  zone: string;
+  municipality: string;
+  typology?: string;
+  operation?: Operation | "";
+  /** Precio que pide o espera el propietario. */
+  expectedPrice?: number | null;
+  /** Precio que proponemos tras la valoración. */
+  valuation?: number | null;
+  source: string;
+  stage: ProspectStage;
+  capturedBy?: string;
+  assignedTo?: string;
+  nextAction?: { title: string; date: string } | null;
+  notes: string;
+  lostReason?: string;
+  propertyId?: string;
+  contactId?: string;
+  history: HistoryEntry[];
+  createdAt: string;
+  updatedAt: string;
+}
 
 /** Embudo de cruces (como Inmovilla): qué se ha hecho con cada pareja propiedad ↔ demanda. */
 export type MatchStage = "Pendiente de valorar" | "No enviado" | "Enviado" | "Descartado" | "Interesante" | "Visita" | "Oferta";

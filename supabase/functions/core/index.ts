@@ -62,8 +62,10 @@ const F = {
   settings: "coldLeadDays contractNoticeDays visitReminderHours rentGraceDays autoAssignLeads documentExpiryDays".split(" "),
   bot: "enabled autoCreateLeads saveLabels welcomeText handoffText outOfHoursText hours visitMinutes maxRentShare aiEnabled".split(" "),
   conversation: "status mode assignedTo labels unread propertyId".split(" "),
+  prospect: "ownerName phone email address zone municipality typology operation expectedPrice valuation source stage capturedBy assignedTo nextAction notes lostReason".split(" "),
 };
 const ALL_PERMISSIONS = ["publish", "confidential", "manageUsers", "export", "edit", "validateOwnCatalogue", "manageContacts", "manageDemands", "manageTasks"];
+const PROSPECT_STAGES = ["Nuevo", "Contactado", "Visita de valoración", "Propuesta enviada", "Encargo firmado", "Descartado"];
 const MATCH_STAGES = ["Pendiente de valorar", "No enviado", "Enviado", "Descartado", "Interesante", "Visita", "Oferta"];
 const STAGE_PROBABILITY: Record<string, number> = { "Contacto inicial": 10, "Visita agendada": 25, "Visita realizada": 40, Negociación: 65, Cierre: 90 };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -140,7 +142,7 @@ const log = (r: Row) => ({ id: r.id, at: r.at, by: r.by_name ?? "Sistema", actio
 
 async function loadState(sb: SupabaseClient, u: Row) {
   const confidential = u.permissions.includes("confidential");
-  const [properties, units, contacts, activity, notes, demands, tasks, comments, deals, dealHistory, profiles, contracts, payments, invoices, settings, dismissed, conversations, messages, bot, channels, matchTracks] = await Promise.all([
+  const [properties, units, contacts, activity, notes, demands, tasks, comments, deals, dealHistory, profiles, contracts, payments, invoices, settings, dismissed, conversations, messages, bot, channels, matchTracks, prospects] = await Promise.all([
     all(sb, "properties"), all(sb, "property_units", "name", true), all(sb, "contacts"), all(sb, "contact_activity", "at"), all(sb, "contact_notes"),
     all(sb, "demands"), all(sb, "tasks"), all(sb, "task_comments", "created_at", true), all(sb, "deals"), all(sb, "deal_history", "at"),
     all(sb, "profiles", "created_at", true), all(sb, "contracts"),
@@ -149,6 +151,7 @@ async function loadState(sb: SupabaseClient, u: Row) {
     all(sb, "conversations", "last_message_at"), all(sb, "messages", "created_at", true),
     sb.from("bot_settings").select("*").single(), all(sb, "channels", "created_at", true),
     all(sb, "match_tracks", "updated_at"),
+    all(sb, "prospects", "updated_at"),
   ]);
   const names = new Map(profiles.map((p) => [p.id, p.name]));
   const by = { units: group(units, "property_id"), activity: group(activity, "contact_id"), notes: group(notes, "contact_id"), comments: group(comments, "task_id"), dealHistory: group(dealHistory, "deal_id"), messages: group(messages, "conversation_id") };
@@ -191,6 +194,7 @@ async function loadState(sb: SupabaseClient, u: Row) {
     })),
     bot: { ...fromRow(bot.data ?? {}), channels: channels.map((c) => ({ kind: c.kind, name: c.name, display: c.display ?? "Sin conectar", active: c.active })) },
     matchTracks: matchTracks.map(fromRow),
+    prospects: prospects.map(fromRow),
     database: { connected: true, mode: "api", revision: Date.now() },
   };
 }
@@ -257,7 +261,7 @@ async function api(sb: SupabaseClient, u: Row, M: string, seg: string[], b: Body
     ]);
     const t = tasks ?? [], d = deals ?? [];
     return {
-      activeProspects: t.filter((x: Row) => x.type === "Captación" && !x.done).length,
+      activeProspects: (await sb.from("prospects").select("id", { count: "exact", head: true }).not("stage", "in", "(\"Encargo firmado\",\"Descartado\")")).count ?? 0,
       captured: captured ?? 0,
       conversion: d.length ? Math.round((d.filter((x: Row) => x.result === "Ganada").length / d.length) * 100) : 0,
       productivity: (agents ?? []).map((a: Row) => ({
@@ -385,6 +389,61 @@ async function api(sb: SupabaseClient, u: Row, M: string, seg: string[], b: Body
   }
 
   // ---- Demandas ----
+  // ---- Captación: prospectos de propietario ----
+  if (seg[0] === "prospects") {
+    need("edit", "manageContacts");
+    const entry = (action: string, detail?: string) => ({ id: crypto.randomUUID(), at: nowIso(), by: u.name, action, ...(detail ? { detail } : {}) });
+    if (seg.length === 1 && M === "POST") {
+      if (!String(b.ownerName ?? "").trim() && !String(b.phone ?? "").trim()) fail(400, "Indica al menos el nombre o el teléfono del propietario.");
+      const row = toRow(b, F.prospect);
+      return fromRow(await insert(sb, "prospects", { ...row, captured_by: row.captured_by ?? u.name, assigned_to: row.assigned_to ?? u.id, history: [entry("Prospecto creado")] }));
+    }
+    const pr = await one(sb, "prospects", seg[1], "Prospecto");
+    if (seg[2] === "visit" && M === "POST") {
+      const date = b.date ? String(b.date) : null;
+      await insert(sb, "tasks", {
+        title: `Valoración ${pr.address || pr.zone} · ${pr.owner_name || pr.phone}`, date, type: "Captación", priority: "Normal", status: "Pendiente", done: false, assigned_to: pr.assigned_to ?? u.id,
+      });
+      await update(sb, "prospects", pr.id, { stage: "Visita de valoración", next_action: { title: "Visita de valoración", date: date ?? "" }, history: [entry("Visita de valoración programada", date ?? undefined), ...(pr.history ?? [])], updated_at: nowIso() });
+      return { ok: true };
+    }
+    if (seg[2] === "convert" && M === "POST") {
+      if (pr.property_id) fail(409, "Este prospecto ya está en la cartera.");
+      const key = phoneKey(pr.phone);
+      let contactId: string | undefined;
+      if (key) contactId = (await sb.from("contacts").select("id").eq("phone_key", key).maybeSingle()).data?.id;
+      if (!contactId) {
+        const c = await insert(sb, "contacts", {
+          name: pr.owner_name || pr.phone, phone: pr.phone, phone_key: key || null, email: pr.email ?? "", source: `Captación · ${pr.source}`, status: "Activo",
+          kind: "Propietario", assigned_to: pr.assigned_to, consent: false, tags: ["Propietario"],
+        });
+        contactId = c.id;
+        await sb.from("contact_activity").insert({ contact_id: c.id, action: "Alta desde captación", by_user: u.id, by_name: u.name });
+      }
+      const { data: agent } = pr.assigned_to ? await sb.from("profiles").select("name").eq("id", pr.assigned_to).maybeSingle() : { data: null };
+      const p = await insert(sb, "properties", {
+        reference: await nextNumber(sb, "properties", "reference", "ML-"), title: `${pr.typology || "Inmueble"} en ${pr.zone || pr.municipality}`,
+        address: pr.address, zone: pr.zone, municipality: pr.municipality, typology: pr.typology, operation: pr.operation, status: "Disponible",
+        price: pr.valuation ?? pr.expected_price, price_status: "Pendiente", approved_for_marketing: false, publish_on_web: false,
+        details: { capturedBy: pr.captured_by ?? u.name, managedBy: agent?.name ?? u.name }, agent_id: pr.assigned_to ?? u.id, notes: pr.notes ?? "",
+        owners: [{ id: crypto.randomUUID(), contactId, name: pr.owner_name || pr.phone, phone: pr.phone, email: pr.email ?? undefined }],
+        history: [entry("Alta en cartera", "Encargo firmado desde captación")], source: "manual",
+      });
+      await update(sb, "prospects", pr.id, {
+        stage: "Encargo firmado", property_id: p.id, contact_id: contactId, next_action: null, updated_at: nowIso(),
+        history: [entry("Encargo firmado", `Alta en cartera: ${p.reference}`), ...(pr.history ?? [])],
+      });
+      return { ok: true, propertyId: p.id, reference: p.reference };
+    }
+    if (M === "PATCH") {
+      const row = toRow(b, F.prospect);
+      if (row.stage && !PROSPECT_STAGES.includes(row.stage)) fail(400, "Etapa no válida.");
+      const history = row.stage && row.stage !== pr.stage ? [entry(`Etapa: ${row.stage}`, row.lost_reason ?? undefined), ...(pr.history ?? [])] : pr.history;
+      await update(sb, "prospects", pr.id, { ...row, history, updated_at: nowIso() });
+      return { ok: true };
+    }
+  }
+
   // ---- Embudo de cruces (propiedad ↔ demanda) ----
   if (seg[0] === "matches" && M === "POST") {
     need("manageDemands", "edit");

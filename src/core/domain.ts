@@ -1,6 +1,7 @@
 // Reglas de negocio de ML CORE: roles, campos de ficha, calidad y cruces.
 // Portadas de la lógica del CRM original (Dashboard, CadastreAddress, Matching).
 import type {
+  ProspectStage,
   MatchStage,
   MatchTrack,
   Demand,
@@ -333,3 +334,7 @@ export function goodMatches(properties: Property[], demands: Demand[]) {
     (m) => m.decision === "Compatible" || m.decision === "Parcialmente compatible",
   );
 }
+
+// ---------- Captación (prospectos de propietario) ----------
+export const PROSPECT_STAGES: ProspectStage[] = ["Nuevo", "Contactado", "Visita de valoración", "Propuesta enviada", "Encargo firmado", "Descartado"];
+export const PROSPECT_SOURCES = ["Particular en portal", "Cartel", "Referido", "Puerta fría", "Web", "Redes sociales", "Antiguo cliente", "Otro"];

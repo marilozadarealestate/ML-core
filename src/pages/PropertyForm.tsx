@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ImagePlus, Loader2, Plus, Star, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, EyeOff, ImagePlus, Loader2, Plus, Star, Trash2 } from "lucide-react";
 import { useAction, useCore } from "../core/context";
 import { fieldsFor, FEATURES, OPERATIONS, PROPERTY_STATUSES, TYPOLOGIES } from "../core/domain";
 import type { Media, Owner, Property, Unit } from "../core/types";
@@ -323,25 +323,48 @@ export function PropertyForm({ property, onClose }: { property?: Property; onClo
             <section className="property-section">
               <div className="property-media-head">
                 <span className="eyebrow">FOTOS</span>
-                <h3>Fotos de la propiedad</h3>
+                <h3>Fotos de la propiedad ({d.media.filter((m) => m.type.startsWith("image/")).length}{Number(d.details?.photosExpected) ? ` de ${d.details.photosExpected} en la ficha de origen` : ""})</h3>
                 <p className="property-media-note">
                   Se reducen a 1600 px. En el modo demo se guardan en este navegador; con servidor irán al almacenamiento privado.
                 </p>
               </div>
-              <label className="dropzone">
+              <label
+                className="dropzone"
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  void addFiles(e.dataTransfer.files);
+                }}
+              >
                 {uploading ? <Loader2 className="spin" /> : <ImagePlus />}
                 <strong>Arrastra o elige imágenes</strong>
                 <span className="muted">JPG, PNG o WebP · hasta 20 por vez</span>
                 <input className="sr-only" type="file" accept="image/*" multiple onChange={(e) => addFiles(e.target.files)} />
               </label>
               <div className="media-grid">
-                {d.media.map((m) => (
+                {d.media.map((m, i) => (
                   <figure key={m.id} className="media-item">
                     <img src={m.url} alt={m.name} />
                     {m.cover && <span className="cover-marker">PORTADA</span>}
+                    {m.restricted && <span className="cover-marker internal-marker">SOLO INTERNA</span>}
                     <div className="row">
+                      <button type="button" className="icon-button" aria-label="Mover a la izquierda" disabled={i === 0} onClick={() => set("media", swap(d.media, i, i - 1))}>
+                        <ChevronLeft size={15} />
+                      </button>
+                      <button type="button" className="icon-button" aria-label="Mover a la derecha" disabled={i === d.media.length - 1} onClick={() => set("media", swap(d.media, i, i + 1))}>
+                        <ChevronRight size={15} />
+                      </button>
                       <button type="button" className="icon-button" aria-label="Usar como portada" onClick={() => set("media", d.media.map((x) => ({ ...x, cover: x.id === m.id })))}>
                         <Star size={15} />
+                      </button>
+                      <button
+                        type="button"
+                        className={`icon-button ${m.restricted ? "active" : ""}`}
+                        aria-label={m.restricted ? "Mostrar también en la web" : "Solo uso interno (no se publica)"}
+                        title={m.restricted ? "Mostrar también en la web" : "Solo uso interno (no se publica)"}
+                        onClick={() => set("media", d.media.map((x) => (x.id === m.id ? { ...x, restricted: !x.restricted } : x)))}
+                      >
+                        <EyeOff size={15} />
                       </button>
                       <button type="button" className="icon-button" aria-label="Quitar foto" onClick={() => set("media", d.media.filter((x) => x.id !== m.id))}>
                         <Trash2 size={15} />
@@ -507,4 +530,11 @@ function UnitsEditor({ d, set }: { d: Draft; set: <K extends keyof Draft>(k: K, 
       )}
     </section>
   );
+}
+
+/** Intercambia dos fotos de posición (el orden es el de la galería y la web). */
+function swap<T>(list: T[], a: number, b: number): T[] {
+  const out = [...list];
+  [out[a], out[b]] = [out[b], out[a]];
+  return out;
 }

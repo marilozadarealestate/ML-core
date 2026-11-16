@@ -11,6 +11,7 @@ import {
   Handshake,
   House,
   Inbox,
+  KeyRound,
   LogOut,
   Menu,
   MessagesSquare,
@@ -35,6 +36,7 @@ import { Assistant, type AssistantTask } from "./Assistant";
 export const NAV: { title: string; path: string; icon: typeof House; perm?: Permission }[] = [
   { title: "Inicio", path: "/", icon: House },
   { title: "Propiedades", path: "/propiedades", icon: Building2 },
+  { title: "Captación", path: "/propiedades/captacion", icon: KeyRound },
   { title: "Conversaciones", path: "/conversaciones", icon: MessagesSquare },
   { title: "Leads", path: "/leads", icon: Inbox },
   { title: "Clientes y demandas", path: "/clientes", icon: Users },
@@ -93,7 +95,7 @@ export function Shell({ children }: { children: (openAI: (t?: AssistantTask) => 
     setAiTask(t);
     setAiOpen(true);
   };
-  const active = NAV.find((n) => (n.path === "/" ? location === "/" : location.startsWith(n.path)));
+  const active = NAV.filter((n) => (n.path === "/" ? location === "/" : location.startsWith(n.path))).sort((a, b) => b.path.length - a.path.length)[0];
   const alerts = state ? computeAlerts(state) : [];
   const urgent = alerts.filter((a) => a.severity === "alta").length;
   const close = () => setMenuOpen(false);

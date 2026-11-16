@@ -228,3 +228,29 @@ tr.row-error td { background: #9a2a1f0d; }
 .match-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .match-actions .btn { display: inline-flex; align-items: center; gap: 5px; }
 .btn.btn-small { padding: 6px 10px; font-size: 11px; min-height: 0; }
+
+/* Galería de la ficha */
+.property-gallery { position: relative; }
+.property-gallery > img { display: block; width: 100%; object-fit: cover; }
+.gallery-count, .gallery-position, .gallery-internal {
+  position: absolute; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px;
+  background: #13273fcc; color: #fff; font-size: 11px; letter-spacing: .5px; border-radius: 3px;
+}
+.gallery-count { top: 10px; left: 10px; }
+.gallery-internal { top: 10px; left: 64px; }
+.gallery-position { bottom: 10px; left: 50%; transform: translateX(-50%); }
+.property-gallery .icon-button { position: absolute; background: #ffffffe6; }
+.gallery-zoom { top: 8px; right: 8px; }
+.gallery-nav { top: 50%; transform: translateY(-50%); }
+.gallery-nav.prev { left: 8px; }
+.gallery-nav.next { right: 8px; }
+.gallery-lightbox { position: fixed; inset: 0; z-index: 1000; background: #0b1726f2; display: flex; align-items: center; justify-content: center; }
+.gallery-lightbox img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
+.gallery-lightbox .gallery-close { top: 16px; right: 16px; }
+.gallery-lightbox .gallery-nav.prev { left: 16px; }
+.gallery-lightbox .gallery-nav.next { right: 16px; }
+.internal-marker { top: auto; bottom: 44px; background: #7a3b2e; }
+
+/* Captación */
+.prospect-actions { flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.prospect-actions .btn { display: inline-flex; align-items: center; gap: 5px; }

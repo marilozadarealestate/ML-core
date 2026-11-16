@@ -1,11 +1,11 @@
 // Servidor simulado de ML CORE: implementa en el navegador la misma API REST que tendrá el
 // servidor real (/api/core/*), con persistencia en localStorage. Aplica los mismos permisos
 // que aplicará el servidor. En la fase 2 se sustituye por Supabase sin tocar las pantallas.
-import { DEAL_STAGES, goodMatches, MATCH_STAGES, STAGE_PROBABILITY } from "../core/domain";
+import { DEAL_STAGES, goodMatches, MATCH_STAGES, PROSPECT_STAGES, STAGE_PROBABILITY } from "../core/domain";
 import { leadPatch, phoneKey, previewImport, type LeadRow } from "../core/leads";
 import { nextContractReference, nextInvoiceNumber, rentSchedule } from "../core/contracts";
 import { toCatalogue } from "../core/catalogue";
-import type { Contact, CoreState, Deal, MatchStage, Permission, Session, User } from "../core/types";
+import type { Contact, CoreState, Deal, MatchStage, Permission, Property, Prospect, Session, User } from "../core/types";
 import { messagingRoutes } from "./messaging";
 import {
   DEMO_PASSWORD,
@@ -19,6 +19,7 @@ import {
   seedPayments,
   seedProperties,
   seedMatchTracks,
+  seedProspects,
   seedSettings,
   seedTasks,
   seedUsers,
@@ -53,6 +54,7 @@ function fresh(): Db {
     conversations: seedConversations,
     bot: seedBot,
     matchTracks: seedMatchTracks,
+    prospects: seedProspects,
     revision: 1,
   });
 }
@@ -142,6 +144,7 @@ function stateFor(u: User): CoreState {
     conversations: db.conversations,
     bot: db.bot,
     matchTracks: db.matchTracks ?? [],
+    prospects: db.prospects ?? [],
     database: { connected: true, mode: "demo", revision: db.revision },
   };
 }
@@ -181,7 +184,7 @@ export async function demoRequest<T>(path: string, method = "GET", body?: unknow
   if (route === "/control-summary") {
     const done = db.tasks.filter((t) => t.done);
     return ok({
-      activeProspects: db.tasks.filter((t) => t.type === "Captación" && !t.done).length,
+      activeProspects: (db.prospects ?? []).filter((p) => p.stage !== "Encargo firmado" && p.stage !== "Descartado").length,
       captured: db.properties.length,
       conversion: db.deals.length ? Math.round((db.deals.filter((d) => d.result === "Ganada").length / db.deals.length) * 100) : 0,
       productivity: db.users
@@ -331,6 +334,76 @@ export async function demoRequest<T>(path: string, method = "GET", body?: unknow
   }
 
   // ---- Demandas ----
+  // ---- Captación: prospectos de propietario ----
+  if (seg[0] === "prospects") {
+    requirePerm(u, "edit", "manageContacts");
+    db.prospects ??= [];
+    if (seg.length === 1 && M === "POST") {
+      if (!String(b.ownerName ?? "").trim() && !String(b.phone ?? "").trim()) throw new ApiError(400, "Indica al menos el nombre o el teléfono del propietario.");
+      const pr = {
+        id: uid("pr"), ownerName: "", phone: "", address: "", zone: "", municipality: "", source: "Otro", stage: "Nuevo", notes: "",
+        capturedBy: u.name, assignedTo: u.id, nextAction: null, ...b, history: [log("Prospecto creado")], createdAt: now(), updatedAt: now(),
+      } as Prospect;
+      db.prospects.unshift(pr);
+      save();
+      return ok(pr);
+    }
+    const pr = find(db.prospects, seg[1], "Prospecto");
+    // Visita de valoración: tarea de captación en la agenda.
+    if (seg[2] === "visit" && M === "POST") {
+      const task = {
+        id: uid("t"), title: `Valoración ${pr.address || pr.zone} · ${pr.ownerName || pr.phone}`, date: String(b.date ?? ""), type: "Captación",
+        priority: "Normal", status: "Pendiente", done: false, comments: [], assignedTo: pr.assignedTo ?? u.id, createdAt: now(),
+      } as unknown as CoreState["tasks"][number];
+      db.tasks.unshift(task);
+      pr.stage = "Visita de valoración";
+      pr.nextAction = { title: "Visita de valoración", date: String(b.date ?? "") };
+      pr.history = [log("Visita de valoración programada", String(b.date ?? "")), ...pr.history];
+      pr.updatedAt = now();
+      save();
+      return ok(pr);
+    }
+    // Encargo firmado: el propietario pasa a contacto y el inmueble a la cartera (borrador).
+    if (seg[2] === "convert" && M === "POST") {
+      if (pr.propertyId) throw new ApiError(409, "Este prospecto ya está en la cartera.");
+      const phoneKeyValue = phoneKey(pr.phone);
+      let contact = phoneKeyValue ? db.contacts.find((c) => c.phoneKey === phoneKeyValue) : undefined;
+      if (!contact) {
+        contact = {
+          id: uid("c"), name: pr.ownerName || pr.phone, phone: pr.phone, phoneKey: phoneKeyValue || undefined, email: pr.email ?? "", source: `Captación · ${pr.source}`,
+          status: "Activo", kind: "Propietario", assignedTo: pr.assignedTo, consent: false, tags: ["Propietario"], notes: [], history: [log("Alta desde captación")], createdAt: now(),
+        } as Contact;
+        db.contacts.unshift(contact);
+      }
+      const n = db.properties.length + 1;
+      const prop = {
+        id: uid("p"), reference: `ML-C${String(n).padStart(4, "0")}`, title: `${pr.typology || "Inmueble"} en ${pr.zone || pr.municipality}`, description: "",
+        address: pr.address, zone: pr.zone, municipality: pr.municipality, typology: pr.typology, operation: pr.operation ?? "", status: "Disponible",
+        price: pr.valuation ?? pr.expectedPrice ?? null, priceStatus: "Pendiente", bedrooms: null, bathrooms: null, area: null, availability: "",
+        availabilityStatus: "Pendiente de confirmar", availabilityPolicyDays: 15, approvedForMarketing: false, isOwnConfirmed: true,
+        details: { capturedBy: pr.capturedBy ?? u.name, managedBy: db.users.find((x) => x.id === pr.assignedTo)?.name ?? u.name },
+        fieldStatus: {}, features: [], rentalMode: "Completo", units: [], documents: [], publishOnWeb: false, publishAddress: false,
+        owners: [{ id: uid("o"), contactId: contact.id, name: contact.name, phone: pr.phone, email: pr.email }], collaboratorIds: [],
+        agentId: pr.assignedTo, notes: pr.notes, media: [], history: [log("Alta en cartera", "Encargo firmado desde captación")], source: "manual",
+        archivedAt: null, createdAt: now(), updatedAt: now(),
+      } as unknown as Property;
+      db.properties.unshift(prop);
+      Object.assign(pr, { stage: "Encargo firmado", propertyId: prop.id, contactId: contact.id, nextAction: null, updatedAt: now() });
+      pr.history = [log("Encargo firmado", `Alta en cartera: ${prop.reference}`), ...pr.history];
+      save();
+      return ok(pr);
+    }
+    if (M === "PATCH") {
+      if (b.stage && !PROSPECT_STAGES.includes(b.stage as Prospect["stage"])) throw new ApiError(400, "Etapa no válida.");
+      if (b.stage && b.stage !== pr.stage) pr.history = [log(`Etapa: ${String(b.stage)}`, b.lostReason ? String(b.lostReason) : undefined), ...pr.history];
+      delete b.history;
+      delete b.propertyId;
+      Object.assign(pr, b, { updatedAt: now() });
+      save();
+      return ok(pr);
+    }
+  }
+
   // ---- Embudo de cruces (propiedad ↔ demanda) ----
   if (seg[0] === "matches" && M === "POST") {
     requirePerm(u, "manageDemands", "edit");

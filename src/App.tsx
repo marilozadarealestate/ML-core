@@ -18,6 +18,7 @@ import { Reports } from "./pages/Reports";
 import { Team } from "./pages/Team";
 import { Automations } from "./pages/Automations";
 import { Administration, ComingSoon, MyAccess } from "./pages/Admin";
+import { Captacion } from "./pages/Captacion";
 
 function Workspace() {
   const [location] = useLocation();
@@ -32,7 +33,7 @@ function Workspace() {
             <ComingSoon path={location} />
           </Route>
           <Route path="/propiedades/captacion">
-            <ComingSoon path={location} />
+            <Captacion />
           </Route>
           <Route path="/propiedades/vista-privada">
             <ComingSoon path={location} />
