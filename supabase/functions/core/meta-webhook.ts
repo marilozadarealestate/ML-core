@@ -1,11 +1,11 @@
 // Webhook único de Meta: recibe los mensajes de WhatsApp (Cloud API) e Instagram.
-// URL que se registra en Meta: https://<proyecto>.supabase.co/functions/v1/meta-webhook
+// URL que se registra en Meta: https://<proyecto>.supabase.co/functions/v1/core/webhooks/meta
 // Se despliega con verify_jwt = false: Meta no envía JWT; la autenticidad se comprueba
 // con la firma X-Hub-Signature-256 (META_APP_SECRET).
 import { db, handleInbound, json } from "../_shared/crm.ts";
 import { parseWebhook, verifySignature } from "../_shared/meta.ts";
 
-Deno.serve(async (req) => {
+export async function metaWebhook(req: Request): Promise<Response> {
   const url = new URL(req.url);
 
   // 1) Verificación inicial del webhook (Meta hace un GET con el token que tú eliges).
@@ -40,4 +40,4 @@ Deno.serve(async (req) => {
   }
   // Siempre 200: si no, Meta reintenta durante horas. Los fallos quedan en webhook_events.
   return json({ received: true });
-});
+}

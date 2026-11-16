@@ -118,7 +118,7 @@ export async function ensureContact(sb: SupabaseClient, conv: Row, data: BotData
       .single();
     if (error) throw error;
     id = created.id;
-    await sb.from("contact_activity").insert({ contact_id: id, action: "Alta automática", detail: `Entró por ${SOURCE[conv.channel as keyof typeof SOURCE]}` });
+    await sb.from("contact_activity").insert({ contact_id: id, action: "Alta automática", by_name: "Sistema", detail: `Entró por ${SOURCE[conv.channel as keyof typeof SOURCE]}` });
   } else if (Object.keys(data).length) {
     const { data: c } = await sb.from("contacts").select("qualification").eq("id", id).single();
     await sb.from("contacts").update({ qualification: { ...(c?.qualification ?? {}), ...data } }).eq("id", id);
@@ -159,7 +159,9 @@ export async function addMessage(sb: SupabaseClient, conv: Row, m: { direction: 
 /** Envía por el canal de la conversación y guarda el mensaje (también si falla, con su error). */
 export async function sendAndStore(sb: SupabaseClient, conv: Row, text: string, author: "bot" | "agente", userId?: string): Promise<SendResult> {
   let result: SendResult;
-  if (conv.channel === "whatsapp") result = await sendWhatsAppText(conv.external_user_id, text);
+  // Chats del simulador («sim:…»): nunca salen a Meta, solo se guardan.
+  if (String(conv.external_user_id).startsWith("sim:")) result = { ok: true };
+  else if (conv.channel === "whatsapp") result = await sendWhatsAppText(conv.external_user_id, text);
   else if (conv.channel === "instagram") result = await sendInstagramText(conv.external_user_id, text);
   else result = { ok: true }; // web: el mensaje queda en el CRM; la respuesta sale por email/teléfono
   await addMessage(sb, conv, { direction: "out", author, body: text, externalId: result.externalId, status: result.ok ? "sent" : "failed", error: result.error, userId });
@@ -174,7 +176,7 @@ export async function applyActions(sb: SupabaseClient, conv: Row, actions: BotAc
       await sb.from("conversations").update({ labels: conv.labels }).eq("id", conv.id);
     } else if (a.type === "save_lead") {
       const id = await ensureContact(sb, conv, a.data);
-      await sb.from("contact_activity").insert({ contact_id: id, action: "Bot", detail: a.reason });
+      await sb.from("contact_activity").insert({ contact_id: id, action: "Bot", detail: a.reason, by_name: "Bot" });
       if (a.propertyId) await sb.from("conversations").update({ property_id: a.propertyId }).eq("id", conv.id);
     } else if (a.type === "schedule_visit") {
       const contactId = await ensureContact(sb, conv);
@@ -192,7 +194,7 @@ export async function applyActions(sb: SupabaseClient, conv: Row, actions: BotAc
           .single();
         dealId = d?.id;
       } else await sb.from("deals").update({ stage: "Visita agendada", probability: 25 }).eq("id", dealId);
-      if (dealId) await sb.from("deal_history").insert({ deal_id: dealId, action: "Etapa: Visita agendada", detail: "Agendada por el bot" });
+      if (dealId) await sb.from("deal_history").insert({ deal_id: dealId, action: "Etapa: Visita agendada", detail: "Agendada por el bot", by_name: "Bot" });
       await sb.from("tasks").insert({ title: `Visita ${p?.title ?? ""} con ${c?.name ?? ""}`, date: a.at, type: "Visita", priority: "Alta", property_id: a.propertyId, contact_id: contactId, deal_id: dealId, assigned_to: agent, reminder_hours: 24, reminder_channel: "WhatsApp" });
       await sb.from("contacts").update({ status: "Activo", next_action_title: "Visita", next_action_date: a.at.slice(0, 10) }).eq("id", contactId);
     } else if (a.type === "handoff") {
@@ -222,14 +224,15 @@ export async function upsertConversation(sb: SupabaseClient, channel: string, ex
  * Procesa un mensaje entrante: lo guarda SIEMPRE (la bandeja funciona aunque el bot esté apagado)
  * y, solo si el bot está encendido y el chat no lo lleva una persona, responde.
  */
-export async function handleInbound(sb: SupabaseClient, m: Inbound) {
+export async function handleInbound(sb: SupabaseClient, m: Omit<Inbound, "channel"> & { channel: string }, opts: { forceBot?: boolean } = {}): Promise<Row | undefined> {
   const conv = await upsertConversation(sb, m.channel, m.from, m.name);
   const isNew = await addMessage(sb, conv, { direction: "in", author: "contacto", body: m.text, externalId: m.externalId, kind: m.kind, at: m.at });
-  if (!isNew) return;
+  if (!isNew) return conv;
 
   const settings = await loadSettings(sb);
   if (settings.autoCreateLeads) await ensureContact(sb, conv);
-  if (!settings.enabled || conv.mode !== "bot" || !m.text.trim() || m.kind !== "text") return;
+  // forceBot: el simulador del CRM ejecuta el bot aunque el interruptor general esté apagado.
+  if ((!settings.enabled && !opts.forceBot) || conv.mode !== "bot" || !m.text.trim() || m.kind !== "text") return conv;
 
   const properties = await loadProperties(sb);
   const now = new Date();
@@ -243,4 +246,5 @@ export async function handleInbound(sb: SupabaseClient, m: Inbound) {
   conv.bot_state = result.state;
   for (const reply of result.replies) await sendAndStore(sb, conv, reply, "bot");
   await applyActions(sb, conv, result.actions);
+  return conv;
 }

@@ -1,5 +1,5 @@
 // Formularios de marilozada.com → CRM. La web hace un POST con JSON a:
-//   https://<proyecto>.supabase.co/functions/v1/web-form
+//   https://<proyecto>.supabase.co/functions/v1/core/web-form
 // Crea (o enlaza) el lead, abre la conversación del canal «web», guarda el mensaje
 // y deja la tarea «Primera respuesta». verify_jwt = false (es un formulario público);
 // se protege con lista de orígenes, campo trampa y límites de tamaño.
@@ -14,7 +14,7 @@ const cors = (origin: string | null) => ({
 });
 const clean = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
 
-Deno.serve(async (req) => {
+export async function webForm(req: Request): Promise<Response> {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405, cors(origin));
@@ -54,4 +54,4 @@ Deno.serve(async (req) => {
   const { data: c } = await sb.from("contacts").select("assigned_to").eq("id", contactId).single();
   await sb.from("tasks").insert({ title: `Primera respuesta a ${name || email || phone} (web)`, date: new Date().toISOString().slice(0, 10), type: "Llamada", priority: "Alta", contact_id: contactId, property_id: property?.id ?? null, assigned_to: c?.assigned_to ?? null });
   return json({ ok: true }, 200, cors(origin));
-});
+}

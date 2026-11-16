@@ -5,7 +5,7 @@ import { db, json, loadSettings } from "../_shared/crm.ts";
 import { slotLabel } from "../_shared/bot.ts";
 import { sendWhatsAppTemplate } from "../_shared/meta.ts";
 
-Deno.serve(async (req) => {
+export async function reminders(req: Request): Promise<Response> {
   const secret = Deno.env.get("CRON_SECRET");
   if (!secret || req.headers.get("x-cron-secret") !== secret) return new Response("Forbidden", { status: 403 });
   const sb = db();
@@ -35,4 +35,4 @@ Deno.serve(async (req) => {
     } else console.error(`Recordatorio ${v.id}: ${r.error}`);
   }
   return json({ sent });
-});
+}
