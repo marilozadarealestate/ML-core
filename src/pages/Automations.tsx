@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { BellRing, Check, MessageCircle, Settings2, X } from "lucide-react";
 import { useAction, useCore } from "../core/context";
+import { TemplatesManager } from "../components/SendTemplate";
 import { ALERT_LABEL, computeAlerts, waLink, type Alert, type AlertKind } from "../core/automations";
 import { api } from "../lib/api";
 import { shortDate } from "../lib/format";
@@ -149,6 +150,7 @@ export function Automations() {
           </p>
         </section>
       )}
+      {(can("manageUsers") || can("confidential")) && <TemplatesManager />}
     </div>
   );
 }

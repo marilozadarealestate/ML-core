@@ -17,6 +17,8 @@ import {
   ShieldCheck,
   Globe,
   Download,
+  FileText,
+  Send,
 } from "lucide-react";
 import { useAction, useCore } from "../core/context";
 import { fieldsFor, fieldValue, goodMatches, propertyQuality, PROPERTY_STATUSES, OPERATIONS } from "../core/domain";
@@ -25,6 +27,7 @@ import { Modal } from "../components/Modal";
 import { PropertyImage } from "../components/PropertyImage";
 import { PropertyGallery } from "../components/PropertyGallery";
 import { BulkBar, ExportModal, SavedFilters, type FilterSet } from "./PropertyTools";
+import { SendTemplateModal } from "../components/SendTemplate";
 import { PropertyForm } from "./PropertyForm";
 import { api } from "../lib/api";
 import { DocumentList } from "../components/Documents";
@@ -498,6 +501,7 @@ function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => vo
   const matches = state ? goodMatches([p], state.demands) : [];
   const sections = [...new Set(fieldsFor(p.typology, confidential).map((f) => f.section))];
   const cover = p.media.filter((m) => m.type.startsWith("image/"));
+  const [sending, setSending] = useState(false);
 
   const confirmAvailability = () =>
     run(
@@ -789,6 +793,14 @@ function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => vo
               Programar visita
             </Link>
           )}
+          <button className="btn btn-secondary" onClick={() => window.open(`/ficha?ids=${p.id}&imprimir=1`, "_blank")}>
+            <FileText size={16} />
+            Ficha PDF
+          </button>
+          <button className="btn btn-secondary" onClick={() => setSending(true)}>
+            <Send size={16} />
+            Enviar a un cliente
+          </button>
           {can("edit") && (
             <button className="btn btn-primary" onClick={onEdit}>
               <Pencil size={16} />
@@ -797,6 +809,7 @@ function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => vo
           )}
         </div>
       </footer>
+      {sending && <SendTemplateModal property={p} defaultTemplate="tpl-propuesta" onClose={() => setSending(false)} />}
     </Modal>
   );
 }

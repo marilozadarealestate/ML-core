@@ -59,7 +59,7 @@ const F = {
   invoice: "date customerName customerTaxId contactId dealId contractId concept base vatPct status paidAt".split(" "),
   user: "name email username phone role zones commissionPct goals permissions active accessProfile".split(" "),
   agent: "phone zones commissionPct goals".split(" "),
-  settings: "coldLeadDays contractNoticeDays visitReminderHours rentGraceDays autoAssignLeads documentExpiryDays".split(" "),
+  settings: "coldLeadDays contractNoticeDays visitReminderHours rentGraceDays autoAssignLeads documentExpiryDays messageTemplates".split(" "),
   bot: "enabled autoCreateLeads saveLabels welcomeText handoffText outOfHoursText hours visitMinutes maxRentShare aiEnabled".split(" "),
   conversation: "status mode assignedTo labels unread propertyId".split(" "),
   prospect: "ownerName phone email address zone municipality typology operation expectedPrice valuation source stage capturedBy assignedTo nextAction notes lostReason".split(" "),

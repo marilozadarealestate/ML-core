@@ -7,11 +7,13 @@ import type { Demand } from "../core/types";
 import { api } from "../lib/api";
 import { formatDate, money, shortDate } from "../lib/format";
 import { ContactEditor, DemandEditor } from "./Clients";
+import { SendTemplateModal } from "../components/SendTemplate";
 
 export function Client360({ id }: { id: string }) {
   const { state, can } = useCore();
   const { busy, run } = useAction();
   const [editing, setEditing] = useState(false);
+  const [sending, setSending] = useState(false);
   const [demandEditor, setDemandEditor] = useState<Demand | "new" | null>(null);
   const [activity, setActivity] = useState({ action: "Seguimiento", detail: "", nextTitle: "", nextDate: "" });
 
@@ -64,11 +66,11 @@ export function Client360({ id }: { id: string }) {
           </p>
         </div>
         <div className="crm-header-actions">
-          {c.phone && (
-            <a className="btn btn-secondary" href={`https://wa.me/${c.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">
+          {(c.phone || c.email) && (
+            <button className="btn btn-secondary" onClick={() => setSending(true)}>
               <Phone size={16} />
-              WhatsApp
-            </a>
+              Mensaje con plantilla
+            </button>
           )}
           {c.email && (
             <a className="btn btn-secondary" href={`mailto:${c.email}`}>
@@ -297,6 +299,13 @@ export function Client360({ id }: { id: string }) {
       </section>
 
       {editing && <ContactEditor contact={c} onClose={() => setEditing(false)} />}
+      {sending && (
+        <SendTemplateModal
+          contact={c}
+          onClose={() => setSending(false)}
+          onSent={(channel) => void api(`/contacts/${c.id}/activity`, "POST", { action: `Mensaje por ${channel}`, detail: "Enviado con plantilla" }).catch(() => undefined)}
+        />
+      )}
       {demandEditor && (
         <DemandEditor demand={demandEditor === "new" ? undefined : demandEditor} contactId={c.id} onClose={() => setDemandEditor(null)} />
       )}

@@ -366,6 +366,15 @@ export interface AutomationSettings {
   autoAssignLeads: boolean;
   documentExpiryDays: number;
   dismissed: string[];
+  /** Plantillas de mensajes; si falta, se usan las de partida. */
+  messageTemplates?: MessageTemplate[];
+}
+
+export interface MessageTemplate {
+  id: string;
+  name: string;
+  category: "Cliente" | "Propietario" | "General";
+  text: string;
 }
 
 export interface CoreState {

@@ -1,7 +1,7 @@
 // Herramientas del listado de propiedades (como Inmovilla): filtros guardados, exportación a
 // Excel eligiendo campos y acciones masivas sobre la selección.
 import { useEffect, useMemo, useState } from "react";
-import { Archive, BadgeCheck, Bookmark, Download, Globe, Trash2, UserRoundCog, X } from "lucide-react";
+import { Archive, BadgeCheck, Bookmark, Download, FileText, Globe, Trash2, UserRoundCog, X } from "lucide-react";
 import { useAction, useCore } from "../core/context";
 import { fieldsFor, fieldValue, PROPERTY_STATUSES } from "../core/domain";
 import type { Property } from "../core/types";
@@ -310,6 +310,14 @@ export function BulkBar({
           </button>
         </>
       )}
+      <button
+        type="button"
+        className="btn btn-secondary btn-small"
+        onClick={() => window.open(`/ficha?ids=${selected.map((p) => p.id).join(",")}&imprimir=1`, "_blank")}
+        title="Una ficha por página, lista para guardar en PDF"
+      >
+        <FileText size={14} /> Fichas PDF
+      </button>
       {can("export") && (
         <button type="button" className="btn btn-secondary btn-small" onClick={onExport}>
           <Download size={14} /> Exportar

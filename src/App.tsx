@@ -19,6 +19,7 @@ import { Team } from "./pages/Team";
 import { Automations } from "./pages/Automations";
 import { Administration, ComingSoon, MyAccess } from "./pages/Admin";
 import { Captacion } from "./pages/Captacion";
+import { PrintSheet } from "./pages/PrintSheet";
 
 function Workspace() {
   const [location] = useLocation();
@@ -115,6 +116,7 @@ function Workspace() {
 
 function Gate() {
   const { session, loading } = useCore();
+  const [location] = useLocation();
   if (loading)
     return (
       <main className="loading-screen" aria-label="Comprobando acceso">
@@ -123,6 +125,7 @@ function Gate() {
         <p>Verificando tu sesión privada…</p>
       </main>
     );
+  if (session && location.startsWith("/ficha")) return <PrintSheet />;
   return session ? <Workspace /> : <Login />;
 }
 

@@ -270,3 +270,50 @@ tr.row-error td { background: #9a2a1f0d; }
 .bulk-manager input { width: 130px; }
 .export-columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 16px; border: 0; padding: 0; margin: 12px 0; max-height: 50vh; overflow: auto; }
 .export-quick { gap: 14px; }
+
+/* Ficha para el cliente (PDF) */
+.print-root { background: #e9e2d8; min-height: 100vh; padding: 24px 0 48px; font-family: Jost, sans-serif; color: var(--navy); }
+.print-toolbar { position: sticky; top: 0; z-index: 3; display: flex; justify-content: center; align-items: center; gap: 16px; padding: 10px; margin: -24px 0 24px; background: var(--navy); color: var(--pearl); font-size: 13px; }
+.print-toolbar .btn { display: inline-flex; gap: 6px; align-items: center; background: var(--pearl); color: var(--navy); }
+.print-sheet { width: 210mm; min-height: 297mm; margin: 0 auto 24px; padding: 0 0 12mm; background: var(--pearl); box-shadow: 0 4px 24px #13273f26; display: flex; flex-direction: column; break-after: page; }
+.print-head { display: flex; justify-content: space-between; align-items: center; padding: 9mm 14mm; background: var(--navy); color: var(--pearl); letter-spacing: 2px; font-size: 11px; }
+.print-head img { height: 13mm; }
+.print-title { display: flex; justify-content: space-between; gap: 10mm; align-items: flex-end; padding: 9mm 14mm 6mm; }
+.print-eyebrow { margin: 0 0 2mm; font-size: 10px; letter-spacing: 2.5px; color: var(--muted); }
+.print-title h1 { margin: 0; font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 30px; line-height: 1.1; }
+.print-where { margin: 2mm 0 0; font-size: 12px; color: var(--muted); }
+.print-price { font-family: "Cormorant Garamond", serif; font-size: 30px; white-space: nowrap; }
+.print-price small { font-size: 15px; margin-left: 2px; }
+.print-photos { display: grid; gap: 2mm; padding: 0 14mm; height: 95mm; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.print-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.print-photos img:first-child { grid-row: span 2; }
+.print-photos.n1 { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.print-photos.n2 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr; }
+.print-photos.n2 img:first-child, .print-photos.n1 img:first-child { grid-row: auto; }
+.print-photos.n3 { grid-template-columns: 2fr 1fr; }
+.print-photos-empty { margin: 0 14mm; height: 40mm; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+.print-body { display: grid; grid-template-columns: 1.7fr 1fr; gap: 9mm; padding: 8mm 14mm 0; flex: 1; font-size: 11.5px; line-height: 1.55; }
+.print-body h2 { margin: 0 0 3mm; font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 18px; }
+.print-body p { margin: 0 0 2.5mm; }
+.print-features { columns: 2; margin: 0; padding-left: 4mm; }
+.print-body aside { border-left: 1px solid var(--line); padding-left: 7mm; }
+.print-body dl { margin: 0; display: grid; gap: 2mm; }
+.print-body dl div { display: flex; justify-content: space-between; gap: 4mm; border-bottom: 1px solid var(--line); padding-bottom: 1.5mm; }
+.print-body dt { color: var(--muted); }
+.print-body dd { margin: 0; text-align: right; }
+.print-foot { display: flex; justify-content: space-between; margin: 8mm 14mm 0; padding-top: 5mm; border-top: 1px solid var(--navy); font-size: 11px; }
+.print-foot div { display: flex; flex-direction: column; gap: 1mm; }
+.print-foot div:last-child { text-align: right; }
+.print-legal { margin: 4mm 14mm 0; font-size: 8.5px; color: var(--muted); }
+.print-empty { padding: 40px; text-align: center; }
+@page { size: A4; margin: 0; }
+@media print {
+  .no-print { display: none !important; }
+  .print-root { background: none; padding: 0; }
+  .print-sheet { margin: 0; box-shadow: none; min-height: 297mm; }
+  .print-sheet, .print-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media screen and (max-width: 860px) {
+  .print-sheet { width: auto; min-height: 0; margin: 0 8px 16px; }
+  .print-body { grid-template-columns: 1fr; }
+}

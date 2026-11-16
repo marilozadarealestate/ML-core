@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { CalendarPlus, Handshake, MessageCircle, RotateCcw, Send, ThumbsUp, X } from "lucide-react";
 import { useAction, useCore } from "../core/context";
 import { allMatches, MATCH_STAGES, matchFunnel, type FunnelRow } from "../core/domain";
-import { waLink } from "../core/automations";
+import { SendTemplateModal } from "../components/SendTemplate";
 import type { MatchDecision, MatchStage, Property } from "../core/types";
 import { Modal } from "../components/Modal";
 import { api } from "../lib/api";
@@ -61,6 +61,7 @@ function Funnel() {
   const { busy, run } = useAction();
   const [filter, setFilter] = useState<MatchStage | "all">("Pendiente de valorar");
   const [visit, setVisit] = useState<FunnelRow | null>(null);
+  const [sending, setSending] = useState<FunnelRow | null>(null);
   const rows = useMemo(() => (state ? matchFunnel(state.properties, state.demands, state.matchTracks) : []), [state]);
   if (!state) return null;
   const edit = can("manageDemands") || can("edit");
@@ -72,14 +73,7 @@ function Funnel() {
   const move = (r: FunnelRow, stage: MatchStage, extra: Record<string, unknown> = {}) =>
     run(`${r.key}-${stage}`, () => api("/matches", "POST", { propertyId: r.propertyId, demandId: r.demandId, stage, ...extra }), `Cruce: ${stage}.`);
 
-  const send = (r: FunnelRow, p: Property) => {
-    const c = state.contacts.find((x) => x.id === r.contactId);
-    if (c?.phone) {
-      const text = `Hola ${c.name.split(" ")[0]}, te comparto una propiedad que encaja con lo que buscas: ${p.title} (${p.reference}), ${money(p.price)}${p.operation !== "Venta" && p.price ? "/mes" : ""}. ¿Te gustaría verla?`;
-      window.open(waLink(c.phone, text), "_blank", "noopener");
-    }
-    void move(r, "Enviado", { note: c?.phone ? "Enviado por WhatsApp" : "Enviado (sin teléfono en la ficha)" });
-  };
+  const send = (r: FunnelRow, _p: Property) => setSending(r);
 
   return (
     <>
@@ -214,6 +208,15 @@ function Funnel() {
         </div>
       </section>
       {visit && <VisitModal row={visit} onClose={() => setVisit(null)} />}
+      {sending && (
+        <SendTemplateModal
+          contact={state.contacts.find((x) => x.id === sending.contactId)}
+          property={state.properties.find((x) => x.id === sending.propertyId)}
+          defaultTemplate="tpl-propuesta"
+          onClose={() => setSending(null)}
+          onSent={(channel) => void move(sending, "Enviado", { note: `Enviado por ${channel}` })}
+        />
+      )}
     </>
   );
 }
