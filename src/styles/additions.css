@@ -317,3 +317,32 @@ tr.row-error td { background: #9a2a1f0d; }
   .print-sheet { width: auto; min-height: 0; margin: 0 8px 16px; }
   .print-body { grid-template-columns: 1fr; }
 }
+
+/* Mapa de la cartera con zona dibujada */
+.properties-map-panel { padding: 12px; }
+.properties-map-tools { flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.properties-map-tools .btn { display: inline-flex; align-items: center; gap: 5px; }
+.properties-map { height: 460px; border-radius: 4px; border: 1px solid var(--line); z-index: 0; }
+.map-popup { display: flex; flex-direction: column; gap: 3px; font-family: Jost, sans-serif; color: var(--navy); }
+.map-popup .text-link { align-self: flex-start; padding: 0; }
+@media (max-width: 760px) { .properties-map { height: 340px; } }
+/* Tailwind y el CSS del CRM limitan las imágenes; las teselas de Leaflet no deben heredarlo. */
+.leaflet-container img, .leaflet-container .leaflet-tile { max-width: none !important; max-height: none !important; width: 256px; height: 256px; }
+.leaflet-container .leaflet-marker-icon { width: auto; height: auto; }
+
+/* Indicadores configurables */
+.kpi-controls { gap: 8px; align-items: center; }
+.kpi-controls .btn { display: inline-flex; align-items: center; gap: 5px; }
+.kpi-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 16px; border: 1px solid var(--line); border-radius: 4px; padding: 12px; margin: 8px 0 14px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.kpi-tile { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: 4px; color: var(--navy); text-decoration: none; background: var(--surface); }
+.kpi-tile:hover { border-color: var(--navy); }
+.kpi-tile strong { font-family: "Cormorant Garamond", serif; font-size: 30px; font-weight: 500; line-height: 1; }
+
+/* Newsletter */
+.newsletter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.newsletter-compose { grid-column: 1 / -1; }
+.newsletter-props { max-height: 420px; overflow: auto; display: grid; gap: 6px; }
+.newsletter-recipients { max-height: 260px; overflow: auto; }
+.newsletter-preview { width: 100%; max-height: 640px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; background: #f6efe6; margin: 10px 0; }
+@media (max-width: 900px) { .newsletter-grid { grid-template-columns: 1fr; } }

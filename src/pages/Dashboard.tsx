@@ -1,3 +1,4 @@
+import { KpiPanel } from "../components/KpiPanel";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import {
@@ -115,6 +116,8 @@ export function Dashboard({ openAI }: { openAI: (t?: AssistantTask) => void }) {
           )}
         </nav>
       )}
+
+      <KpiPanel />
 
       <div className="overview-strip">
         <div>

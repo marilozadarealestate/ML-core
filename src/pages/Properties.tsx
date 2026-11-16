@@ -19,6 +19,7 @@ import {
   Download,
   FileText,
   Send,
+  Map as MapIcon,
 } from "lucide-react";
 import { useAction, useCore } from "../core/context";
 import { fieldsFor, fieldValue, goodMatches, propertyQuality, PROPERTY_STATUSES, OPERATIONS } from "../core/domain";
@@ -28,6 +29,7 @@ import { PropertyImage } from "../components/PropertyImage";
 import { PropertyGallery } from "../components/PropertyGallery";
 import { BulkBar, ExportModal, SavedFilters, type FilterSet } from "./PropertyTools";
 import { SendTemplateModal } from "../components/SendTemplate";
+import { insidePolygon, PropertiesMap, type LatLng } from "../components/PropertiesMap";
 import { PropertyForm } from "./PropertyForm";
 import { api } from "../lib/api";
 import { DocumentList } from "../components/Documents";
@@ -133,6 +135,7 @@ export function Properties() {
   const handled = useRef("");
   const [q, setQ] = useState("");
   const [manager, setManager] = useState("all");
+  const [area, setArea] = useState<LatLng[] | null>(null);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [exporting, setExporting] = useState<Property[] | null>(null);
   const [status, setStatus] = useState("all");
@@ -149,7 +152,7 @@ export function Properties() {
   const edit = can("edit");
   const confidential = can("confidential");
 
-  useEffect(() => setPage(1), [q, status, operation, zone, confirm, quality, collection, manager]);
+  useEffect(() => setPage(1), [q, status, operation, zone, confirm, quality, collection, manager, area]);
 
   /** Captador o gestor de la ficha; «mine» = las de la persona conectada (por nombre o agente asignado). */
   const managers = useMemo(
@@ -203,6 +206,7 @@ export function Properties() {
       return (
         (collection === "archive" ? !!p.archivedAt : !p.archivedAt) &&
         (!needle || hay.includes(needle)) &&
+        (!area || (!!p.mapPoint && insidePolygon(p.mapPoint, area))) &&
         (manager === "all" || isManagedBy(p, manager)) &&
         (status === "all" || p.status === status) &&
         (operation === "all" || p.operation === operation) &&
@@ -217,7 +221,7 @@ export function Properties() {
           (quality === "nophotos" && !qq.hasPhotos))
       );
     });
-  }, [state, q, status, operation, zone, confirm, quality, collection, confidential, manager]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [state, q, status, operation, zone, confirm, quality, collection, confidential, manager, area]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!state)
     return (
@@ -230,7 +234,7 @@ export function Properties() {
   const pages = Math.max(1, Math.ceil(list.length / PAGE));
   const current = Math.min(page, pages);
   const shown = list.slice((current - 1) * PAGE, current * PAGE);
-  const filters: FilterSet = { q, manager, status, operation, zone, confirm, quality, collection };
+  const filters: FilterSet = { q, manager, status, operation, zone, confirm, quality, collection, area: area ? JSON.stringify(area) : "" };
   const applyFilters = (f: FilterSet) => {
     setQ(f.q ?? "");
     setManager(f.manager ?? "all");
@@ -240,6 +244,7 @@ export function Properties() {
     setConfirm(f.confirm ?? "all");
     setQuality(f.quality ?? "all");
     setCollection(f.collection ?? "active");
+    setArea(f.area ? (JSON.parse(f.area) as LatLng[]) : null);
   };
   const selectable = edit || can("export") || can("publish");
   const toggle = (id: string) =>
@@ -259,6 +264,7 @@ export function Properties() {
     setQuality("all");
     setCollection("active");
     setManager("all");
+    setArea(null);
   };
 
   return (
@@ -346,6 +352,9 @@ export function Properties() {
           <button className={`icon-button ${view === "list" ? "active" : ""}`} type="button" aria-label="Vista de lista" aria-pressed={view === "list"} onClick={() => setView("list")}>
             <List aria-hidden="true" />
           </button>
+          <button className={`icon-button ${view === "map" ? "active" : ""}`} type="button" aria-label="Vista de mapa" aria-pressed={view === "map"} onClick={() => setView("map")}>
+            <MapIcon aria-hidden="true" />
+          </button>
         </div>
       </section>
 
@@ -378,6 +387,9 @@ export function Properties() {
         />
       )}
 
+      {(view === "map" || area) && (
+        <PropertiesMap properties={list} area={area} onArea={setArea} onOpen={(p) => setSelected(p)} />
+      )}
       {shown.length ? (
         <section className={`property-grid ${view === "list" ? "property-list" : ""}`} aria-label="Resultados de propiedades">
           {shown.map((p) => (

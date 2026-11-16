@@ -20,6 +20,7 @@ import { Automations } from "./pages/Automations";
 import { Administration, ComingSoon, MyAccess } from "./pages/Admin";
 import { Captacion } from "./pages/Captacion";
 import { PrintSheet } from "./pages/PrintSheet";
+import { Newsletter } from "./pages/Newsletter";
 
 function Workspace() {
   const [location] = useLocation();
@@ -55,6 +56,9 @@ function Workspace() {
             <Matching />
           </Route>
           <Route path="/clientes/360/:id">{(p) => <Client360 id={p.id} />}</Route>
+          <Route path="/campanas/newsletter">
+            <Newsletter />
+          </Route>
           <Route path="/campanas/reactivacion/*?">
             <ComingSoon path="/campanas/reactivacion" />
           </Route>
