@@ -3,7 +3,7 @@
 // coinciden con ella. Personas, demandas, tareas y operaciones son ficticias.
 // Ninguna persona real aparece aquí: no introducir datos personales de clientes en el modo demo.
 import { ROLE_DEFAULT_PERMISSIONS } from "../core/domain";
-import type { AutomationSettings, BotSettings, Contact, Contract, Conversation, Deal, Demand, Invoice, Payment, Property, Task, User } from "../core/types";
+import type { AutomationSettings, BotSettings, Contact, MatchTrack, Contract, Conversation, Deal, Demand, Invoice, Payment, Property, Task, User } from "../core/types";
 import { DEFAULT_BOT_CONFIG } from "../../supabase/functions/_shared/bot";
 import cartera from "./cartera-real.json";
 
@@ -249,3 +249,6 @@ export const seedConversations: Conversation[] = [
     messages: [{ id: "m-2", direction: "in", author: "contacto", at: iso(0, 9), body: "Hola! Vi vuestro reel del ático, ¿sigue disponible?" }],
   },
 ];
+
+/** Seguimiento del embudo de cruces: vacío; todos los cruces empiezan «Pendiente de valorar». */
+export const seedMatchTracks: MatchTrack[] = [];

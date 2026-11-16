@@ -1,6 +1,8 @@
 // Reglas de negocio de ML CORE: roles, campos de ficha, calidad y cruces.
 // Portadas de la lógica del CRM original (Dashboard, CadastreAddress, Matching).
 import type {
+  MatchStage,
+  MatchTrack,
   Demand,
   MatchResult,
   Permission,
@@ -135,6 +137,8 @@ export const PROPERTY_FIELDS: FieldDef[] = [
   { key: "requirements", label: "Requisitos para el inquilino", section: "Comercialización", kind: "text" },
   { key: "petsAllowed", label: "Admite mascotas", section: "Comercialización", kind: "boolean" },
   { key: "rentalDuration", label: "Duración del alquiler", section: "Comercialización", kind: "text" },
+  { key: "capturedBy", label: "Captado por", section: "Gestión", kind: "text" },
+  { key: "managedBy", label: "Gestionado por", section: "Gestión", kind: "text" },
   { key: "ownerNotes", label: "Propietario o agencia de origen", section: "Gestión interna", kind: "text", internal: true },
   { key: "fees", label: "Honorarios acordados", section: "Gestión interna", kind: "number", internal: true },
   { key: "authorizationEvidence", label: "Evidencia de autorización", section: "Gestión interna", kind: "text", internal: true },
@@ -288,6 +292,40 @@ export function allMatches(properties: Property[], demands: Demand[]) {
   return demands
     .filter((d) => d.active)
     .flatMap((d) => properties.filter((p) => !p.archivedAt).map((p) => matchPropertyDemand(p, d)));
+}
+
+export const MATCH_STAGES: MatchStage[] = ["Pendiente de valorar", "No enviado", "Enviado", "Descartado", "Interesante", "Visita", "Oferta"];
+
+export interface FunnelRow {
+  key: string;
+  propertyId: string;
+  demandId: string;
+  contactId: string;
+  stage: MatchStage;
+  match?: MatchResult;
+  track?: MatchTrack;
+}
+
+/**
+ * Embudo de cruces: cada pareja no descartada (compatible, parcial o pendiente de verificar) de una demanda activa con una
+ * propiedad disponible, más las que ya se han trabajado aunque la propiedad haya dejado de encajar.
+ * Sin seguimiento, el cruce está «Pendiente de valorar».
+ */
+export function matchFunnel(properties: Property[], demands: Demand[], tracks: MatchTrack[] = []): FunnelRow[] {
+  const open = properties.filter((p) => !p.archivedAt && (p.status === "Disponible" || p.status === "Reservada" || p.status === ""));
+  const byKey = new Map(tracks.map((t) => [`${t.demandId}|${t.propertyId}`, t]));
+  const rows = new Map<string, FunnelRow>();
+  for (const m of allMatches(open, demands).filter((x) => x.decision !== "Descartado")) {
+    const key = `${m.demandId}|${m.propertyId}`;
+    const track = byKey.get(key);
+    rows.set(key, { key, propertyId: m.propertyId, demandId: m.demandId, contactId: m.contactId, stage: track?.stage ?? "Pendiente de valorar", match: m, track });
+  }
+  for (const t of tracks) {
+    const key = `${t.demandId}|${t.propertyId}`;
+    if (!rows.has(key) && properties.some((p) => p.id === t.propertyId))
+      rows.set(key, { key, propertyId: t.propertyId, demandId: t.demandId, contactId: t.contactId, stage: t.stage, track: t });
+  }
+  return [...rows.values()];
 }
 
 export function goodMatches(properties: Property[], demands: Demand[]) {

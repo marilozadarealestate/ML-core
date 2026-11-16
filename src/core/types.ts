@@ -381,10 +381,28 @@ export interface CoreState {
   settings: AutomationSettings;
   conversations: Conversation[];
   bot: BotSettings;
-  database: { connected: boolean; mode: "demo" | "api"; revision: number };
+  matchTracks: MatchTrack[];
+  database:{ connected: boolean; mode: "demo" | "api"; revision: number };
 }
 
 export type MatchDecision = "Compatible" | "Parcialmente compatible" | "Pendiente de verificar" | "Descartado";
+
+/** Embudo de cruces (como Inmovilla): qué se ha hecho con cada pareja propiedad ↔ demanda. */
+export type MatchStage = "Pendiente de valorar" | "No enviado" | "Enviado" | "Descartado" | "Interesante" | "Visita" | "Oferta";
+
+export interface MatchTrack {
+  id: string;
+  propertyId: string;
+  demandId: string;
+  contactId: string;
+  stage: MatchStage;
+  note?: string;
+  dealId?: string;
+  taskId?: string;
+  history: { at: string; by: string; stage: MatchStage; note?: string }[];
+  updatedAt: string;
+  createdAt: string;
+}
 
 export interface MatchResult {
   propertyId: string;

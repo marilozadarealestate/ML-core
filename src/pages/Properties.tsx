@@ -103,10 +103,11 @@ function PropertyCard({ p, view, onOpen, confidential }: { p: Property; view: st
 }
 
 export function Properties() {
-  const { state, can } = useCore();
+  const { state, can, session } = useCore();
   const search = useSearch();
   const handled = useRef("");
   const [q, setQ] = useState("");
+  const [manager, setManager] = useState("all");
   const [status, setStatus] = useState("all");
   const [operation, setOperation] = useState("all");
   const [zone, setZone] = useState("all");
@@ -121,7 +122,26 @@ export function Properties() {
   const edit = can("edit");
   const confidential = can("confidential");
 
-  useEffect(() => setPage(1), [q, status, operation, zone, confirm, quality, collection]);
+  useEffect(() => setPage(1), [q, status, operation, zone, confirm, quality, collection, manager]);
+
+  /** Captador o gestor de la ficha; «mine» = las de la persona conectada (por nombre o agente asignado). */
+  const managers = useMemo(
+    () =>
+      [...new Set((state?.properties ?? []).flatMap((p) => [p.details?.managedBy, p.details?.capturedBy]).filter(Boolean).map(String))].sort((a, b) =>
+        a.localeCompare(b, "es"),
+      ),
+    [state],
+  );
+  const isManagedBy = (p: Property, who: string) => {
+    const names = [p.details?.managedBy, p.details?.capturedBy].map((x) => normalize(String(x ?? "")));
+    if (who === "mine") {
+      const me = session?.user;
+      if (!me) return false;
+      const first = normalize(me.name.split(" ")[0]);
+      return p.agentId === me.id || names.some((n) => n && (n === normalize(me.name) || n === first));
+    }
+    return names.includes(normalize(who));
+  };
 
   useEffect(() => {
     const params = new URLSearchParams(search);
@@ -156,6 +176,7 @@ export function Properties() {
       return (
         (collection === "archive" ? !!p.archivedAt : !p.archivedAt) &&
         (!needle || hay.includes(needle)) &&
+        (manager === "all" || isManagedBy(p, manager)) &&
         (status === "all" || p.status === status) &&
         (operation === "all" || p.operation === operation) &&
         (zone === "all" || market(p) === zone) &&
@@ -169,7 +190,7 @@ export function Properties() {
           (quality === "nophotos" && !qq.hasPhotos))
       );
     });
-  }, [state, q, status, operation, zone, confirm, quality, collection, confidential]);
+  }, [state, q, status, operation, zone, confirm, quality, collection, confidential, manager]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!state)
     return (
@@ -190,6 +211,7 @@ export function Properties() {
     setConfirm("all");
     setQuality("all");
     setCollection("active");
+    setManager("all");
   };
 
   return (
@@ -248,6 +270,12 @@ export function Properties() {
           {filtersOpen ? "Cerrar filtros" : "Filtrar propiedades"}
         </button>
         <Select label="Conjunto" value={collection} onChange={setCollection} options={[["active", "Cartera activa"], ["archive", "Archivo"]]} />
+        <Select
+          label="Captador o gestor"
+          value={manager}
+          onChange={setManager}
+          options={[["all", "Todos los gestores"], ["mine", "Mis propiedades"], ...managers.map((m) => [m, m] as [string, string])]}
+        />
         <Select label="Estado comercial" value={status} onChange={setStatus} options={[["all", "Estado comercial"], ...PROPERTY_STATUSES.map((s) => [s, s] as [string, string])]} />
         <Select
           label="Confirmación"
@@ -341,6 +369,58 @@ function Select({ label, value, onChange, options }: { label: string; value: str
   );
 }
 
+/** Ubicación: mapa de OpenStreetMap con el punto exacto y los datos de dirección. */
+function PropertyLocation({ p }: { p: Property }) {
+  const d = p.details ?? {};
+  const pt = p.mapPoint;
+  const facts: [string, unknown][] = [
+    ["Dirección", p.address],
+    ["Código postal", d.postalCode],
+    ["Planta", d.floor],
+    ["Puerta", d.door],
+    ["Zona", p.zone],
+    ["Municipio", p.municipality],
+    ["Provincia", d.province],
+    ["Orientación", d.orientation],
+  ];
+  const delta = 0.006;
+  const src = pt
+    ? `https://www.openstreetmap.org/export/embed.html?bbox=${pt.lng - delta * 1.6},${pt.lat - delta},${pt.lng + delta * 1.6},${pt.lat + delta}&layer=mapnik&marker=${pt.lat},${pt.lng}`
+    : "";
+  return (
+    <section className="panel compact-panel property-location-panel">
+      <div className="section-title">
+        <h3>
+          <MapPin size={16} aria-hidden="true" /> Ubicación
+        </h3>
+        {pt && (
+          <a className="text-link" target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/?mlat=${pt.lat}&mlon=${pt.lng}#map=17/${pt.lat}/${pt.lng}`}>
+            Ampliar mapa <ExternalLink size={14} />
+          </a>
+        )}
+      </div>
+      <div className="property-location-grid">
+        {pt ? (
+          <iframe className="property-map" title={`Mapa de ${p.title}`} src={src} referrerPolicy="strict-origin-when-cross-origin" />
+        ) : (
+          <div className="property-map property-placeholder">
+            <MapPin size={28} strokeWidth={1} />
+            <span>SIN COORDENADAS · AÑÁDELAS EN LA FICHA</span>
+          </div>
+        )}
+        <dl className="details-list">
+          {facts.map(([label, v]) => (
+            <div key={label}>
+              <dt className="muted">{label}</dt>
+              <dd>{v === undefined || v === null || v === "" ? "—" : String(v)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => void; onEdit: () => void }) {
   const { state, can } = useCore();
   const { busy, run } = useAction();
@@ -401,6 +481,18 @@ function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => vo
                   {p.availabilityConfirmedAt ? ` · confirmada ${formatDate(p.availabilityConfirmedAt)}` : ""}
                 </dd>
               </div>
+              <div>
+                <dt className="muted">Captación y gestión</dt>
+                <dd>
+                  Captó {String(p.details?.capturedBy || "—")} · gestiona {String(p.details?.managedBy || "—")}
+                </dd>
+              </div>
+              <div>
+                <dt className="muted">Alta y actualización</dt>
+                <dd>
+                  Alta {formatDate(p.createdAt)} · actualizada {formatDate(p.updatedAt)}
+                </dd>
+              </div>
             </dl>
             <PropertyMeta p={p} />
             <p>{p.description}</p>
@@ -414,6 +506,8 @@ function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => vo
             </a>
           </div>
         </div>
+
+        <PropertyLocation p={p} />
 
         <div className="property-quality-strip">
           <strong>Ficha completada al {q.completion}%</strong>

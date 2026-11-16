@@ -209,7 +209,10 @@ def convert(r):
         notes_parts.append(obs)
     captador = r.get("Nombre Captador", "").capitalize()
     gestor = r.get("Gestionado por", "").capitalize()
-    notes_parts.append(f"Captado por {captador} · Gestionado por {gestor} (Inmovilla {r['Codigo']}).")
+    if captador:
+        details["capturedBy"] = captador
+    if gestor:
+        details["managedBy"] = gestor
     created = date(r["Fecha Alta Propiedad"]) or "2025-01-01T00:00:00+01:00"
     updated = date(r["Fecha Act Propiedad"]) or created
     on_web = r["En Internet"] not in ("", "0") and status == "Disponible"

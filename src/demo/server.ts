@@ -1,11 +1,11 @@
 // Servidor simulado de ML CORE: implementa en el navegador la misma API REST que tendrá el
 // servidor real (/api/core/*), con persistencia en localStorage. Aplica los mismos permisos
 // que aplicará el servidor. En la fase 2 se sustituye por Supabase sin tocar las pantallas.
-import { goodMatches, STAGE_PROBABILITY } from "../core/domain";
+import { DEAL_STAGES, goodMatches, MATCH_STAGES, STAGE_PROBABILITY } from "../core/domain";
 import { leadPatch, phoneKey, previewImport, type LeadRow } from "../core/leads";
 import { nextContractReference, nextInvoiceNumber, rentSchedule } from "../core/contracts";
 import { toCatalogue } from "../core/catalogue";
-import type { Contact, CoreState, Deal, Permission, Session, User } from "../core/types";
+import type { Contact, CoreState, Deal, MatchStage, Permission, Session, User } from "../core/types";
 import { messagingRoutes } from "./messaging";
 import {
   DEMO_PASSWORD,
@@ -18,6 +18,7 @@ import {
   seedInvoices,
   seedPayments,
   seedProperties,
+  seedMatchTracks,
   seedSettings,
   seedTasks,
   seedUsers,
@@ -51,6 +52,7 @@ function fresh(): Db {
     settings: seedSettings,
     conversations: seedConversations,
     bot: seedBot,
+    matchTracks: seedMatchTracks,
     revision: 1,
   });
 }
@@ -139,6 +141,7 @@ function stateFor(u: User): CoreState {
     settings: db.settings,
     conversations: db.conversations,
     bot: db.bot,
+    matchTracks: db.matchTracks ?? [],
     database: { connected: true, mode: "demo", revision: db.revision },
   };
 }
@@ -328,6 +331,60 @@ export async function demoRequest<T>(path: string, method = "GET", body?: unknow
   }
 
   // ---- Demandas ----
+  // ---- Embudo de cruces (propiedad ↔ demanda) ----
+  if (seg[0] === "matches" && M === "POST") {
+    requirePerm(u, "manageDemands", "edit");
+    const stage = String(b.stage ?? "") as MatchStage;
+    if (!MATCH_STAGES.includes(stage)) throw new ApiError(400, "Etapa del cruce no válida.");
+    const p = find(db.properties, String(b.propertyId), "Propiedad");
+    const d = find(db.demands, String(b.demandId), "Demanda");
+    const contact = db.contacts.find((c) => c.id === d.contactId);
+    const note = b.note ? String(b.note) : undefined;
+    db.matchTracks ??= [];
+    let t = db.matchTracks.find((x) => x.propertyId === p.id && x.demandId === d.id);
+    if (!t) {
+      t = { id: uid("mt"), propertyId: p.id, demandId: d.id, contactId: d.contactId, stage, history: [], createdAt: now(), updatedAt: now() };
+      db.matchTracks.unshift(t);
+    }
+    t.stage = stage;
+    if (note) t.note = note;
+    t.updatedAt = now();
+    t.history.unshift({ at: now(), by: u.name, stage, note });
+    if (contact && ["Enviado", "Interesante", "Descartado"].includes(stage))
+      contact.history = [log(`Cruce: ${stage}`, `${p.reference} · ${p.title}${note ? ` · ${note}` : ""}`), ...contact.history];
+    // Visita u oferta: el cruce pasa al pipeline (oportunidad) y, si es visita, a la agenda.
+    if (stage === "Visita" || stage === "Oferta") {
+      let deal = db.deals.find((x) => x.result === "Abierta" && x.contactId === d.contactId && x.propertyId === p.id);
+      if (!deal) {
+        deal = {
+          id: uid("deal"), title: `${p.title} · ${contact?.name ?? "cliente"}`, propertyId: p.id, contactId: d.contactId,
+          operation: (p.operation || d.operation) as Deal["operation"], stage: "Contacto inicial", result: "Abierta",
+          probability: STAGE_PROBABILITY["Contacto inicial"], amount: p.price, agentId: contact?.assignedTo ?? u.id,
+          expectedFee: null, collectedFee: null, history: [log("Oportunidad creada", "Desde el embudo de cruces")], createdAt: now(),
+        } as Deal;
+        db.deals.unshift(deal);
+      }
+      t.dealId = deal.id;
+      const to = stage === "Visita" ? "Visita agendada" : "Negociación";
+      if (DEAL_STAGES.indexOf(deal.stage) < DEAL_STAGES.indexOf(to)) {
+        deal.stage = to;
+        deal.probability = Math.max(deal.probability, STAGE_PROBABILITY[to]);
+        deal.history = [log(`Etapa: ${to}`, "Desde el embudo de cruces"), ...deal.history];
+      }
+      if (stage === "Visita") {
+        const task = {
+          id: uid("t"), title: `Visita ${p.reference} con ${contact?.name ?? "cliente"}`, date: String(b.visitDate || ""), type: "Visita",
+          priority: "Normal", status: "Pendiente", done: false, comments: [], propertyId: p.id, contactId: d.contactId, dealId: deal.id,
+          assignedTo: deal.agentId ?? u.id, reminder: { hoursBefore: db.settings.visitReminderHours ?? 24, channel: "WhatsApp" }, createdAt: now(),
+        } as unknown as CoreState["tasks"][number];
+        db.tasks.unshift(task);
+        t.taskId = task.id;
+      }
+    }
+    save();
+    return ok(t);
+  }
+
   if (seg[0] === "demands") {
     requirePerm(u, "manageDemands", "edit");
     if (seg.length === 1 && M === "POST") {

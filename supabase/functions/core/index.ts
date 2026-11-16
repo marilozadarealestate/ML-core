@@ -64,6 +64,7 @@ const F = {
   conversation: "status mode assignedTo labels unread propertyId".split(" "),
 };
 const ALL_PERMISSIONS = ["publish", "confidential", "manageUsers", "export", "edit", "validateOwnCatalogue", "manageContacts", "manageDemands", "manageTasks"];
+const MATCH_STAGES = ["Pendiente de valorar", "No enviado", "Enviado", "Descartado", "Interesante", "Visita", "Oferta"];
 const STAGE_PROBABILITY: Record<string, number> = { "Contacto inicial": 10, "Visita agendada": 25, "Visita realizada": 40, Negociación: 65, Cierre: 90 };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const today = () => new Date().toISOString().slice(0, 10);
@@ -139,7 +140,7 @@ const log = (r: Row) => ({ id: r.id, at: r.at, by: r.by_name ?? "Sistema", actio
 
 async function loadState(sb: SupabaseClient, u: Row) {
   const confidential = u.permissions.includes("confidential");
-  const [properties, units, contacts, activity, notes, demands, tasks, comments, deals, dealHistory, profiles, contracts, payments, invoices, settings, dismissed, conversations, messages, bot, channels] = await Promise.all([
+  const [properties, units, contacts, activity, notes, demands, tasks, comments, deals, dealHistory, profiles, contracts, payments, invoices, settings, dismissed, conversations, messages, bot, channels, matchTracks] = await Promise.all([
     all(sb, "properties"), all(sb, "property_units", "name", true), all(sb, "contacts"), all(sb, "contact_activity", "at"), all(sb, "contact_notes"),
     all(sb, "demands"), all(sb, "tasks"), all(sb, "task_comments", "created_at", true), all(sb, "deals"), all(sb, "deal_history", "at"),
     all(sb, "profiles", "created_at", true), all(sb, "contracts"),
@@ -147,6 +148,7 @@ async function loadState(sb: SupabaseClient, u: Row) {
     sb.from("automation_settings").select("*").single(), all(sb, "dismissed_alerts", "at"),
     all(sb, "conversations", "last_message_at"), all(sb, "messages", "created_at", true),
     sb.from("bot_settings").select("*").single(), all(sb, "channels", "created_at", true),
+    all(sb, "match_tracks", "updated_at"),
   ]);
   const names = new Map(profiles.map((p) => [p.id, p.name]));
   const by = { units: group(units, "property_id"), activity: group(activity, "contact_id"), notes: group(notes, "contact_id"), comments: group(comments, "task_id"), dealHistory: group(dealHistory, "deal_id"), messages: group(messages, "conversation_id") };
@@ -188,6 +190,7 @@ async function loadState(sb: SupabaseClient, u: Row) {
       messages: (by.messages.get(c.id) ?? []).map((m) => ({ id: m.id, direction: m.direction, author: m.author, body: m.body, at: m.created_at, status: m.status, userName: names.get(m.user_id) })),
     })),
     bot: { ...fromRow(bot.data ?? {}), channels: channels.map((c) => ({ kind: c.kind, name: c.name, display: c.display ?? "Sin conectar", active: c.active })) },
+    matchTracks: matchTracks.map(fromRow),
     database: { connected: true, mode: "api", revision: Date.now() },
   };
 }
@@ -382,6 +385,56 @@ async function api(sb: SupabaseClient, u: Row, M: string, seg: string[], b: Body
   }
 
   // ---- Demandas ----
+  // ---- Embudo de cruces (propiedad ↔ demanda) ----
+  if (seg[0] === "matches" && M === "POST") {
+    need("manageDemands", "edit");
+    const stage = String(b.stage ?? "");
+    if (!MATCH_STAGES.includes(stage)) fail(400, "Etapa del cruce no válida.");
+    const p = await one(sb, "properties", String(b.propertyId), "Propiedad");
+    const d = await one(sb, "demands", String(b.demandId), "Demanda");
+    const note = b.note ? String(b.note) : null;
+    const at = nowIso();
+    const { data: prev } = await sb.from("match_tracks").select("*").eq("property_id", p.id).eq("demand_id", d.id).maybeSingle();
+    const entry = { at, by: u.name, stage, ...(note ? { note } : {}) };
+    const patch: Row = { stage, updated_at: at, history: [entry, ...((prev?.history as Row[]) ?? [])], ...(note ? { note } : {}) };
+    if (["Enviado", "Interesante", "Descartado"].includes(stage) && d.contact_id)
+      await sb.from("contact_activity").insert({ contact_id: d.contact_id, action: `Cruce: ${stage}`, detail: `${p.reference} · ${p.title}${note ? ` · ${note}` : ""}`, by_user: u.id, by_name: u.name });
+    if (stage === "Visita" || stage === "Oferta") {
+      const { data: open } = await sb.from("deals").select("*").eq("result", "Abierta").eq("contact_id", d.contact_id).eq("property_id", p.id).maybeSingle();
+      let deal = open;
+      if (!deal) {
+        const { data: c } = await sb.from("contacts").select("name, assigned_to").eq("id", d.contact_id).maybeSingle();
+        deal = await insert(sb, "deals", {
+          title: `${p.title} · ${c?.name ?? "cliente"}`, property_id: p.id, contact_id: d.contact_id, operation: p.operation ?? d.operation,
+          stage: "Contacto inicial", result: "Abierta", probability: STAGE_PROBABILITY["Contacto inicial"], amount: p.price, agent_id: c?.assigned_to ?? u.id,
+        });
+        await sb.from("deal_history").insert({ deal_id: deal.id, action: "Oportunidad creada", detail: "Desde el embudo de cruces", by_user: u.id, by_name: u.name });
+      }
+      patch.deal_id = deal.id;
+      const to = stage === "Visita" ? "Visita agendada" : "Negociación";
+      const ORDER = Object.keys(STAGE_PROBABILITY);
+      if (ORDER.indexOf(deal.stage) < ORDER.indexOf(to)) {
+        await update(sb, "deals", deal.id, { stage: to, probability: Math.max(deal.probability, STAGE_PROBABILITY[to]) });
+        await sb.from("deal_history").insert({ deal_id: deal.id, action: `Etapa: ${to}`, detail: "Desde el embudo de cruces", by_user: u.id, by_name: u.name });
+      }
+      if (stage === "Visita") {
+        const { data: st } = await sb.from("automation_settings").select("visit_reminder_hours").maybeSingle();
+        const { data: c } = await sb.from("contacts").select("name").eq("id", d.contact_id).maybeSingle();
+        const t = await insert(sb, "tasks", {
+          title: `Visita ${p.reference} con ${c?.name ?? "cliente"}`, date: b.visitDate ? String(b.visitDate) : null, type: "Visita", priority: "Normal",
+          status: "Pendiente", done: false, property_id: p.id, contact_id: d.contact_id, deal_id: deal.id, assigned_to: deal.agent_id ?? u.id,
+          reminder_hours: st?.visit_reminder_hours ?? 24, reminder_channel: "WhatsApp",
+        });
+        patch.task_id = t.id;
+      }
+    }
+    if (prev) {
+      await update(sb, "match_tracks", prev.id, patch);
+      return fromRow({ ...prev, ...patch });
+    }
+    return fromRow(await insert(sb, "match_tracks", { property_id: p.id, demand_id: d.id, contact_id: d.contact_id, ...patch }));
+  }
+
   if (seg[0] === "demands") {
     need("manageDemands", "edit");
     if (seg.length === 1 && M === "POST") return fromRow(await insert(sb, "demands", toRow(b, F.demand)));

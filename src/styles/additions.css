@@ -211,3 +211,20 @@ tr.row-error td { background: #9a2a1f0d; }
   .inbox-back { display: inline-flex; }
   .msg { max-width: 90%; }
 }
+
+/* Ficha: ubicación con mapa (estilo Inmovilla) */
+.property-location-panel .section-title h3 { display: inline-flex; align-items: center; gap: 8px; }
+.property-location-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.property-map { width: 100%; height: 320px; border: 1px solid var(--line); border-radius: 4px; background: #13273f0d; }
+.property-location-grid .details-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .property-location-grid { grid-template-columns: 1fr; }
+  .property-map { height: 240px; }
+}
+
+/* Cruces: embudo y acciones */
+.matching-tabs { gap: 8px; margin-bottom: 16px; }
+.match-funnel { flex-wrap: wrap; }
+.match-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.match-actions .btn { display: inline-flex; align-items: center; gap: 5px; }
+.btn.btn-small { padding: 6px 10px; font-size: 11px; min-height: 0; }
