@@ -6,6 +6,7 @@ import { ROLE_DEFAULT_PERMISSIONS } from "../core/domain";
 import type { AutomationSettings, BotSettings, Contact, MatchTrack, Prospect, Contract, Conversation, Deal, Demand, Invoice, Payment, Property, Task, User } from "../core/types";
 import { DEFAULT_BOT_CONFIG } from "../../supabase/functions/_shared/bot";
 import cartera from "./cartera-real.json";
+import carteraMlVlc from "./cartera-ml-vlc.json";
 import { DEFAULT_TEMPLATES } from "../core/templates";
 
 /** Contraseña común de los usuarios de demostración (solo modo demo, nunca en producción). */
@@ -124,7 +125,7 @@ const simulatedProperties: Property[] = bases.map((b, i) => {
  * real y se conservan las habitaciones, documentos, agente y propietario simulados de los que
  * cuelgan las tareas, oportunidades y contratos de la demo.
  */
-const real = cartera as unknown as Property[];
+const real = [...(carteraMlVlc as unknown as Property[]), ...(cartera as unknown as Property[])];
 export const seedProperties: Property[] = [
   ...real.map((r) => {
     const sim = simulatedProperties.find((s) => s.id === r.id);

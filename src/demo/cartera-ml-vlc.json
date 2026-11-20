@@ -1,0 +1,1328 @@
+[
+ {
+  "id": "p-ml-vlc-001",
+  "reference": "ML-VLC-001",
+  "title": "Planta baja reformada en La Zaidía",
+  "description": "Vivienda en planta baja en La Zaidía, Valencia, para alquiler de vivienda habitual. Un barrio consolidado, con comercios, supermercados y servicios para el día a día, y buena conexión con el resto de la ciudad.\n\nEl interior se ha renovado con un estilo limpio y actual: salón con cocina abierta, suelo en tono madera y pilares de hormigón visto que le dan un aire de loft.\n\nDispone de 2 dormitorios, uno con cama de matrimonio y otro con dos camas individuales, ambos con armario, y 2 baños.\n\nCocina equipada con horno, placa, campana y frigorífico. Aire acondicionado, termo eléctrico, lavadora y secadora. Se entrega amueblada.\n\nPrecio: 950 €/mes.\nDisponible a partir del 10 de diciembre de 2026.",
+  "address": "",
+  "zone": "La Zaidía",
+  "municipality": "Valencia",
+  "typology": "Planta baja",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 950,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": null,
+  "availability": "Desde el 10/12/2026",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "furnished": true,
+   "photosExpected": 19,
+   "floor": "Planta baja"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Alquiler de vivienda habitual",
+   "Interior renovado",
+   "Amueblada",
+   "Cocina equipada",
+   "Aire acondicionado",
+   "Lavadora y secadora",
+   "Termo eléctrico",
+   "Pilares de hormigón visto"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "owners": [],
+  "collaboratorIds": [],
+  "notes": "",
+  "media": [
+   {
+    "id": "ML-VLC-001-01",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/01.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-01.webp",
+    "cover": true
+   },
+   {
+    "id": "ML-VLC-001-02",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/02.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-02.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-03",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/03.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-03.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-04",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/04.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-04.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-05",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/05.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-05.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-06",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/06.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-06.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-07",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/07.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-07.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-08",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/08.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-08.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-09",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/09.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-09.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-10",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/10.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-10.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-11",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/11.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-11.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-12",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/12.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-12.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-13",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/13.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-13.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-14",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/14.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-14.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-15",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/15.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-15.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-16",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/16.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-16.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-17",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/17.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-17.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-18",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/18.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-18.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-19",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/19.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001-19.webp",
+    "cover": false
+   }
+  ],
+  "history": [
+   {
+    "id": "h-imp-ML-VLC-001",
+    "at": "2026-11-20T12:00:00+01:00",
+    "by": "Importación",
+    "action": "Importada del listado con fotos"
+   }
+  ],
+  "source": "import",
+  "portfolio": "ml-vlc",
+  "archivedAt": null,
+  "createdAt": "2026-11-20T12:00:00+01:00",
+  "updatedAt": "2026-11-20T12:00:00+01:00"
+ },
+ {
+  "id": "p-ml-vlc-002",
+  "reference": "ML-VLC-002",
+  "title": "Piso con carácter en La Roqueta",
+  "description": "Piso de 2 dormitorios en la La Roqueta, en el centro de Valencia, para alquiler de temporada de 6 a 11 meses.\n\nUn interior con personalidad: ladrillo visto, vigas de madera y suelo en tono cálido, con un mobiliario cuidado. El salón comedor es amplio, se abre a la cocina y tiene salida a balcón.\n\nDos dormitorios, uno con cama de matrimonio y otro con dos camas y escritorio, y un baño completo con plato de ducha y lavadora.\n\nSegunda planta con ascensor y aire acondicionado. Se entrega amueblado y equipado.\n\nPrecio: 1.200 €/mes. Suministros y wifi a cargo de los inquilinos.\nDisponible a partir del 20 de diciembre de 2026.",
+  "address": "",
+  "zone": "Centro",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1200,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "area": null,
+  "availability": "Desde el 20/12/2026",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": false,
+  "publishOnWeb": false,
+  "publishAddress": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "furnished": true,
+   "photosExpected": 12,
+   "floor": "2ª planta con ascensor",
+   "rentalDuration": "Temporada"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Alquiler de temporada (6 a 11 meses)",
+   "2ª planta con ascensor",
+   "Aire acondicionado",
+   "Amueblado",
+   "Cocina equipada",
+   "Lavadora",
+   "Ladrillo visto y vigas de madera",
+   "Balcón"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "owners": [],
+  "collaboratorIds": [],
+  "notes": "Solo envío interno: no publicar en la web.",
+  "media": [
+   {
+    "id": "ML-VLC-002-01",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-002/01.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-002-01.webp",
+    "cover": true
+   },
+   {
+    "id": "ML-VLC-002-02",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-002/02.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-002-02.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-002-03",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-002/03.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-002-03.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-002-04",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-002/04.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-002-04.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-002-05",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-002/05.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-002-05.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-002-06",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-002/06.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-002-06.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-002-07",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-002/07.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-002-07.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-002-08",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-002/08.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-002-08.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-002-09",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-002/09.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-002-09.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-002-10",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-002/10.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-002-10.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-002-11",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-002/11.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-002-11.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-002-12",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-002/12.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-002-12.webp",
+    "cover": false
+   }
+  ],
+  "history": [
+   {
+    "id": "h-imp-ML-VLC-002",
+    "at": "2026-11-20T12:00:00+01:00",
+    "by": "Importación",
+    "action": "Importada del listado con fotos"
+   }
+  ],
+  "source": "import",
+  "portfolio": "ml-vlc",
+  "archivedAt": null,
+  "createdAt": "2026-11-20T12:00:00+01:00",
+  "updatedAt": "2026-11-20T12:00:00+01:00"
+ },
+ {
+  "id": "p-ml-vlc-003",
+  "reference": "ML-VLC-003",
+  "title": "Apartamento de temporada en Nou Campanar",
+  "description": "Apartamento de 2 dormitorios y 2 baños en Nou Campanar, Valencia, para alquiler de temporada, preferiblemente de 6 a 11 meses.\n\nSalón comedor luminoso con ventanal en mirador y barra abierta a la cocina. La cocina está equipada con horno, microondas, placa, lavavajillas y menaje, con acceso a la galería de lavado.\n\nDormitorio principal con cama de matrimonio y armario empotrado. Dos baños completos, uno con ducha y otro con bañera de hidromasaje. Terraza exterior.\n\nSe entrega completamente amueblado y equipado.\n\nPrecio: 1.620 €/mes, gastos y plaza de garaje incluidos.\nEntrada inmediata.",
+  "address": "",
+  "zone": "Nou Campanar",
+  "municipality": "Valencia",
+  "typology": "Apartamento",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1620,
+  "priceStatus": "Vigente",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "area": null,
+  "availability": "Inmediata",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "furnished": true,
+   "photosExpected": 19,
+   "conditions": "Gastos y garaje incluidos",
+   "rentalDuration": "Temporada"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Alquiler de temporada (6 a 11 meses)",
+   "Gastos incluidos",
+   "Plaza de garaje incluida",
+   "Completamente amueblado",
+   "Cocina con electrodomésticos y menaje",
+   "Terraza exterior",
+   "Bañera de hidromasaje",
+   "Entrada inmediata"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "owners": [],
+  "collaboratorIds": [],
+  "notes": "",
+  "media": [
+   {
+    "id": "ML-VLC-003-01",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/01.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-01.webp",
+    "cover": true
+   },
+   {
+    "id": "ML-VLC-003-02",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/02.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-02.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-03",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/03.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-03.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-04",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/04.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-04.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-05",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/05.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-05.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-06",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/06.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-06.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-07",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/07.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-07.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-08",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/08.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-08.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-09",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/09.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-09.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-10",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/10.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-10.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-11",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/11.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-11.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-12",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/12.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-12.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-13",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/13.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-13.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-14",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/14.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-14.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-15",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/15.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-15.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-16",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/16.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-16.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-17",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/17.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-17.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-18",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/18.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-18.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-003-19",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-003/19.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-003-19.webp",
+    "cover": false
+   }
+  ],
+  "history": [
+   {
+    "id": "h-imp-ML-VLC-003",
+    "at": "2026-11-20T12:00:00+01:00",
+    "by": "Importación",
+    "action": "Importada del listado con fotos"
+   }
+  ],
+  "source": "import",
+  "portfolio": "ml-vlc",
+  "archivedAt": null,
+  "createdAt": "2026-11-20T12:00:00+01:00",
+  "updatedAt": "2026-11-20T12:00:00+01:00"
+ },
+ {
+  "id": "p-ml-vlc-004",
+  "reference": "ML-VLC-004",
+  "title": "Apartamento 5 en El Carmen, centro histórico",
+  "description": "Apartamento en pleno centro histórico de Valencia, junto a la Plaza del Carmen y a pocos pasos de las Torres de Serranos. El encanto del casco antiguo con comercios, restaurantes, servicios y ocio a pocos minutos.\n\nEspacio diáfano y luminoso, con contraventanas de madera y balcones de forja con vistas al entorno monumental. Zona de dormir con cama de matrimonio, salón con sofá cama, cocina equipada con lavadora y microondas, y baño con ducha. Aire acondicionado.\n\nPrecio: 1.300 €/mes + 200 €/mes de gastos.\nPlaza de garaje opcional: 100 €/mes.\nDisponible del 30 de noviembre al 30 de diciembre de 2026.",
+  "address": "",
+  "zone": "El Carmen, Ciutat Vella",
+  "municipality": "Valencia",
+  "typology": "Apartamento",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1300,
+  "priceStatus": "Vigente",
+  "bedrooms": null,
+  "bathrooms": null,
+  "area": null,
+  "availability": "Desde el 30/11/2026",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "furnished": true,
+   "photosExpected": 8,
+   "conditions": "+ 200 €/mes de gastos · Garaje opcional 100 €/mes"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Centro histórico · El Carmen",
+   "Balcones con vistas",
+   "Cama de matrimonio y sofá cama",
+   "Cocina equipada",
+   "Lavadora",
+   "Aire acondicionado",
+   "Garaje opcional (100 €/mes)"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "owners": [],
+  "collaboratorIds": [],
+  "notes": "",
+  "media": [
+   {
+    "id": "ML-VLC-004-01",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-004/01.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-004-01.webp",
+    "cover": true
+   },
+   {
+    "id": "ML-VLC-004-02",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-004/02.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-004-02.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-004-03",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-004/03.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-004-03.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-004-04",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-004/04.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-004-04.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-004-05",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-004/05.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-004-05.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-004-06",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-004/06.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-004-06.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-004-07",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-004/07.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-004-07.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-004-08",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-004/08.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-004-08.webp",
+    "cover": false
+   }
+  ],
+  "history": [
+   {
+    "id": "h-imp-ML-VLC-004",
+    "at": "2026-11-20T12:00:00+01:00",
+    "by": "Importación",
+    "action": "Importada del listado con fotos"
+   }
+  ],
+  "source": "import",
+  "portfolio": "ml-vlc",
+  "archivedAt": null,
+  "createdAt": "2026-11-20T12:00:00+01:00",
+  "updatedAt": "2026-11-20T12:00:00+01:00"
+ },
+ {
+  "id": "p-ml-vlc-005",
+  "reference": "ML-VLC-005",
+  "title": "Apartamento 6 en El Carmen, centro histórico",
+  "description": "Apartamento en pleno centro histórico de Valencia, junto a la Plaza del Carmen y a pocos pasos de las Torres de Serranos. El encanto del casco antiguo con comercios, restaurantes, servicios y ocio a pocos minutos.\n\nEspacio diáfano y luminoso, con contraventanas de madera y salida a balcón. Zona de dormir con cama de matrimonio, sillones, cocina equipada con lavadora y microondas, y baño con ducha. Aire acondicionado.\n\nHay dos apartamentos iguales: uno disponible a partir del 1 de diciembre y otro a partir del 7 de diciembre.\n\nPrecio: 1.100 €/mes + 200 €/mes de gastos.\nPlaza de garaje opcional: 100 €/mes.",
+  "address": "",
+  "zone": "El Carmen, Ciutat Vella",
+  "municipality": "Valencia",
+  "typology": "Apartamento",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1100,
+  "priceStatus": "Vigente",
+  "bedrooms": null,
+  "bathrooms": null,
+  "area": null,
+  "availability": "Desde el 01/12/2026",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "furnished": true,
+   "photosExpected": 3,
+   "conditions": "+ 200 €/mes de gastos · Garaje opcional 100 €/mes"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Centro histórico · El Carmen",
+   "2 unidades iguales (1/12 y 7/12)",
+   "Cocina equipada",
+   "Lavadora",
+   "Aire acondicionado",
+   "Garaje opcional (100 €/mes)"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "owners": [],
+  "collaboratorIds": [],
+  "notes": "",
+  "media": [
+   {
+    "id": "ML-VLC-005-01",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-005/01.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-005-01.webp",
+    "cover": true
+   },
+   {
+    "id": "ML-VLC-005-02",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-005/02.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-005-02.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-005-03",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-005/03.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-005-03.webp",
+    "cover": false
+   }
+  ],
+  "history": [
+   {
+    "id": "h-imp-ML-VLC-005",
+    "at": "2026-11-20T12:00:00+01:00",
+    "by": "Importación",
+    "action": "Importada del listado con fotos"
+   }
+  ],
+  "source": "import",
+  "portfolio": "ml-vlc",
+  "archivedAt": null,
+  "createdAt": "2026-11-20T12:00:00+01:00",
+  "updatedAt": "2026-11-20T12:00:00+01:00"
+ },
+ {
+  "id": "p-ml-vlc-006",
+  "reference": "ML-VLC-006",
+  "title": "Apartamento 1 en El Carmen, centro histórico",
+  "description": "Apartamento en pleno centro histórico de Valencia, junto a la Plaza del Carmen y a pocos pasos de las Torres de Serranos. El encanto del casco antiguo con comercios, restaurantes, servicios y ocio a pocos minutos.\n\nEspacio diáfano y luminoso, con contraventanas de madera y balcón de forja con vistas al entorno monumental. Zona de dormir con cama de matrimonio separada por cortina, salón con sofá, cocina equipada con lavadora y microondas, y baño con ducha y barra de apoyo. Aire acondicionado.\n\nPrecio: 1.300 €/mes + 200 €/mes de gastos.\nPlaza de garaje opcional: 100 €/mes.\nDisponible a partir del 4 de enero de 2027.",
+  "address": "",
+  "zone": "El Carmen, Ciutat Vella",
+  "municipality": "Valencia",
+  "typology": "Apartamento",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1300,
+  "priceStatus": "Vigente",
+  "bedrooms": null,
+  "bathrooms": null,
+  "area": null,
+  "availability": "Desde el 04/01/2027",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "furnished": true,
+   "photosExpected": 4,
+   "conditions": "+ 200 €/mes de gastos · Garaje opcional 100 €/mes"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Centro histórico · El Carmen",
+   "Balcón con vistas",
+   "Cama de matrimonio y sofá",
+   "Cocina equipada",
+   "Lavadora",
+   "Aire acondicionado",
+   "Garaje opcional (100 €/mes)"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "owners": [],
+  "collaboratorIds": [],
+  "notes": "",
+  "media": [
+   {
+    "id": "ML-VLC-006-01",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-006/01.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-006-01.webp",
+    "cover": true
+   },
+   {
+    "id": "ML-VLC-006-02",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-006/02.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-006-02.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-006-03",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-006/03.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-006-03.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-006-04",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-006/04.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-006-04.webp",
+    "cover": false
+   }
+  ],
+  "history": [
+   {
+    "id": "h-imp-ML-VLC-006",
+    "at": "2026-11-20T12:00:00+01:00",
+    "by": "Importación",
+    "action": "Importada del listado con fotos"
+   }
+  ],
+  "source": "import",
+  "portfolio": "ml-vlc",
+  "archivedAt": null,
+  "createdAt": "2026-11-20T12:00:00+01:00",
+  "updatedAt": "2026-11-20T12:00:00+01:00"
+ },
+ {
+  "id": "p-ml-vlc-007",
+  "reference": "ML-VLC-007",
+  "title": "Apartamento 4 en El Carmen, centro histórico",
+  "description": "Apartamento en pleno centro histórico de Valencia, junto a la Plaza del Carmen y a pocos pasos de las Torres de Serranos. El encanto del casco antiguo con comercios, restaurantes, servicios y ocio a pocos minutos.\n\nEspacio diáfano y luminoso, con contraventanas de madera y balcón de forja. Zona de dormir con cama de matrimonio separada por cortina, salón con sofá cama, cocina equipada con lavadora y microondas, y baño con ducha. Aire acondicionado.\n\nPrecio: 1.300 €/mes + 200 €/mes de gastos.\nPlaza de garaje opcional: 100 €/mes.\nDisponible a partir del 4 de enero de 2027.",
+  "address": "",
+  "zone": "El Carmen, Ciutat Vella",
+  "municipality": "Valencia",
+  "typology": "Apartamento",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 1300,
+  "priceStatus": "Vigente",
+  "bedrooms": null,
+  "bathrooms": null,
+  "area": null,
+  "availability": "Desde el 04/01/2027",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "furnished": true,
+   "photosExpected": 4,
+   "conditions": "+ 200 €/mes de gastos · Garaje opcional 100 €/mes"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Centro histórico · El Carmen",
+   "Balcón",
+   "Cama de matrimonio y sofá cama",
+   "Cocina equipada",
+   "Lavadora",
+   "Aire acondicionado",
+   "Garaje opcional (100 €/mes)"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "owners": [],
+  "collaboratorIds": [],
+  "notes": "",
+  "media": [
+   {
+    "id": "ML-VLC-007-01",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-007/01.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-007-01.webp",
+    "cover": true
+   },
+   {
+    "id": "ML-VLC-007-02",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-007/02.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-007-02.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-007-03",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-007/03.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-007-03.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-007-04",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-007/04.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-007-04.webp",
+    "cover": false
+   }
+  ],
+  "history": [
+   {
+    "id": "h-imp-ML-VLC-007",
+    "at": "2026-11-20T12:00:00+01:00",
+    "by": "Importación",
+    "action": "Importada del listado con fotos"
+   }
+  ],
+  "source": "import",
+  "portfolio": "ml-vlc",
+  "archivedAt": null,
+  "createdAt": "2026-11-20T12:00:00+01:00",
+  "updatedAt": "2026-11-20T12:00:00+01:00"
+ },
+ {
+  "id": "p-ml-vlc-008",
+  "reference": "ML-VLC-008",
+  "title": "Estudio con patio-jardín junto a la playa de la Malvarrosa",
+  "description": "Estudio de 22 m² en la parte trasera de una vivienda unifamiliar en primera línea de la playa de la Malvarrosa, Valencia. Alquiler de temporada, solo para estudiantes o nómadas digitales: personas tranquilas y respetuosas.\n\nUn espacio con encanto: techo de bóveda con vigas de madera y suelo hidráulico. Zona de dormir con cama de matrimonio, burro para la ropa, televisión, rincón con sofá y mesa junto a la ventana. Cocina equipada con placa de inducción, microondas, frigorífico, hervidor, tostadora y lavadora. Aire acondicionado.\n\nSe sale directamente a un patio-jardín con mesa, sillas y plantas.\n\nImportante: el baño (con ducha) está en el exterior del estudio, en el patio, y para entrar al estudio se pasa por la casa familiar.\n\nPrecio con gastos incluidos:\n· 1.200 €/mes en estancias desde 4 meses.\n· 1.400 €/mes en estancias de 1 a 3 meses.\nDisponible a partir del 8 de diciembre de 2026.",
+  "address": "",
+  "zone": "Malvarrosa, Playa",
+  "municipality": "Valencia",
+  "typology": "Estudio",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1200,
+  "priceStatus": "Vigente",
+  "bedrooms": null,
+  "bathrooms": 1,
+  "area": 22,
+  "availability": "Desde el 08/12/2026",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "furnished": true,
+   "photosExpected": 19,
+   "floor": "Bajo exterior",
+   "conditions": "Gastos incluidos (estancias desde 4 meses) · 1.400 €/mes de 1 a 3 meses",
+   "rentalDuration": "Temporada"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Solo estudiantes o nómadas digitales",
+   "Alquiler de temporada",
+   "Gastos incluidos",
+   "Primera línea de playa",
+   "Patio-jardín",
+   "Cocina equipada",
+   "Lavadora",
+   "Aire acondicionado"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "owners": [],
+  "collaboratorIds": [],
+  "notes": "",
+  "media": [
+   {
+    "id": "ML-VLC-008-01",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/01.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-01.webp",
+    "cover": true
+   },
+   {
+    "id": "ML-VLC-008-02",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/02.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-02.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-03",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/03.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-03.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-04",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/04.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-04.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-05",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/05.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-05.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-06",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/06.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-06.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-07",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/07.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-07.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-08",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/08.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-08.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-09",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/09.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-09.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-10",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/10.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-10.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-11",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/11.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-11.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-12",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/12.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-12.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-13",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/13.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-13.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-14",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/14.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-14.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-15",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/15.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-15.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-16",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/16.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-16.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-17",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/17.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-17.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-18",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/18.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-18.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-008-19",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-008/19.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-008-19.webp",
+    "cover": false
+   }
+  ],
+  "history": [
+   {
+    "id": "h-imp-ML-VLC-008",
+    "at": "2026-11-20T12:00:00+01:00",
+    "by": "Importación",
+    "action": "Importada del listado con fotos"
+   }
+  ],
+  "source": "import",
+  "portfolio": "ml-vlc",
+  "archivedAt": null,
+  "createdAt": "2026-11-20T12:00:00+01:00",
+  "updatedAt": "2026-11-20T12:00:00+01:00"
+ },
+ {
+  "id": "p-ml-vlc-009",
+  "reference": "ML-VLC-009",
+  "title": "Piso de 3 habitaciones a 200 m de la playa de la Malvarrosa",
+  "description": "Piso de 75 m² en la Malvarrosa, a unos 200 metros a pie de la playa. Alquiler de temporada, solo para estudiantes o nómadas digitales.\n\nPrimera planta exterior, sin ascensor, con orientación sur y oeste. Tres habitaciones exteriores, todas con ventilador de techo y amuebladas: la principal con cama de 135 y salida a un balcón privado, y dos habitaciones con cama individual de 105, armario y estantería. Un baño.\n\nSalón comedor con aire acondicionado, televisión, sofá y mesa de comedor, abierto a un segundo balcón. Cocina americana equipada con frigorífico, horno, cafetera, hervidor y tostadora.\n\nZona tranquila y bien comunicada: cerca del Campus de los Naranjos (Universidad de Valencia) y con buena conexión con la UPV, con autobús y tranvía cerca, y supermercados, farmacias y gimnasios a pocos pasos.\n\nPrecio: 1.500 €/mes, gastos aparte.\nDisponible a partir de septiembre de 2027.",
+  "address": "",
+  "zone": "Malvarrosa, Playa",
+  "municipality": "Valencia",
+  "typology": "Piso",
+  "operation": "Alquiler temporal",
+  "status": "Disponible",
+  "price": 1500,
+  "priceStatus": "Vigente",
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "area": 75,
+  "availability": "Desde el 01/09/2027",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "furnished": true,
+   "photosExpected": 0,
+   "floor": "1ª planta exterior sin ascensor",
+   "conditions": "Gastos aparte",
+   "rentalDuration": "Temporada"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Solo estudiantes o nómadas digitales",
+   "Alquiler de temporada",
+   "3 habitaciones · 1 baño",
+   "Dos balcones",
+   "A 200 m de la playa",
+   "Cerca de la Universidad de Valencia y la UPV",
+   "Aire acondicionado en el salón",
+   "Amueblado y cocina equipada"
+  ],
+  "rentalMode": "Completo",
+  "units": [],
+  "documents": [],
+  "owners": [],
+  "collaboratorIds": [],
+  "notes": "",
+  "media": [],
+  "history": [
+   {
+    "id": "h-imp-ML-VLC-009",
+    "at": "2026-11-20T12:00:00+01:00",
+    "by": "Importación",
+    "action": "Importada del listado con fotos"
+   }
+  ],
+  "source": "import",
+  "portfolio": "ml-vlc",
+  "archivedAt": null,
+  "createdAt": "2026-11-20T12:00:00+01:00",
+  "updatedAt": "2026-11-20T12:00:00+01:00"
+ },
+ {
+  "id": "p-ml-vlc-010",
+  "reference": "ML-VLC-010",
+  "title": "Habitaciones individuales en Patraix",
+  "description": "Habitaciones individuales disponibles en la calle Juan de Garay, en Patraix (Valencia).\n\nPrecio: 580 €/mes por habitación, con limpieza, agua y wifi incluidos. La luz va aparte.\n\nLas habitaciones están amuebladas con cama individual, armario, mesita y escritorio, y cuentan con ventilador de techo y aire acondicionado.\n\nZonas comunes: salón con cocina equipada y baños.\n\nDisponibles ahora.",
+  "address": "Calle Juan de Garay",
+  "zone": "Patraix",
+  "municipality": "Valencia",
+  "typology": "Habitación",
+  "operation": "Alquiler",
+  "status": "Disponible",
+  "price": 580,
+  "priceStatus": "Vigente",
+  "bedrooms": 1,
+  "bathrooms": null,
+  "area": null,
+  "availability": "Desde el 13/11/2026",
+  "availabilityStatus": "Pendiente de confirmar",
+  "availabilityPolicyDays": 15,
+  "approvedForMarketing": true,
+  "publishOnWeb": true,
+  "publishAddress": false,
+  "isOwnConfirmed": true,
+  "details": {
+   "province": "Valencia",
+   "furnished": true,
+   "photosExpected": 13,
+   "conditions": "Limpieza, agua y wifi incluidos · luz aparte"
+  },
+  "fieldStatus": {},
+  "features": [
+   "Habitaciones individuales",
+   "Limpieza incluida",
+   "Agua incluida",
+   "Wifi incluido",
+   "Aire acondicionado",
+   "Ventilador",
+   "Luz aparte"
+  ],
+  "rentalMode": "Por habitaciones",
+  "units": [],
+  "documents": [],
+  "owners": [],
+  "collaboratorIds": [],
+  "notes": "",
+  "media": [
+   {
+    "id": "ML-VLC-010-01",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/01.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-01.webp",
+    "cover": true
+   },
+   {
+    "id": "ML-VLC-010-02",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/02.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-02.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-010-03",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/03.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-03.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-010-04",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/04.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-04.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-010-05",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/05.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-05.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-010-06",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/06.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-06.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-010-07",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/07.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-07.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-010-08",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/08.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-08.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-010-09",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/09.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-09.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-010-10",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/10.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-10.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-010-11",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/11.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-11.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-010-12",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/12.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-12.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-010-13",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-010/13.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-010-13.webp",
+    "cover": false
+   }
+  ],
+  "history": [
+   {
+    "id": "h-imp-ML-VLC-010",
+    "at": "2026-11-20T12:00:00+01:00",
+    "by": "Importación",
+    "action": "Importada del listado con fotos"
+   }
+  ],
+  "source": "import",
+  "portfolio": "ml-vlc",
+  "archivedAt": null,
+  "createdAt": "2026-11-20T12:00:00+01:00",
+  "updatedAt": "2026-11-20T12:00:00+01:00"
+ }
+]
