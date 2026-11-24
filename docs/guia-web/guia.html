@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía de uso · Propiedades en la web · ML CORE</title>
+<style>
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 400; src: url(../../public/brand/font-1.ttf); }
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url(../../public/brand/font-2.ttf); }
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url(../../public/brand/font-3.ttf); }
+  @font-face { font-family: Jost; font-weight: 400; src: url(../../public/brand/font-4.ttf); }
+  @font-face { font-family: Jost; font-weight: 500; src: url(../../public/brand/font-5.ttf); }
+  @font-face { font-family: Jost; font-weight: 600; src: url(../../public/brand/font-6.ttf); }
+  :root { --navy: #13273f; --pearl: #f6efe6; --muted: #13273f99; --line: #13273f26; --green: #3f6b5a; --sand: #8a6d4b; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; background: var(--pearl); color: var(--navy); font-family: Jost, sans-serif; font-size: 10.5pt; line-height: 1.55; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; padding: 22mm 20mm 24mm; }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3 { font-family: "Cormorant Garamond", serif; font-weight: 500; margin: 0; }
+  h2 { font-size: 24pt; line-height: 1.1; margin-bottom: 4mm; }
+  h3 { font-size: 15pt; margin: 6mm 0 2mm; }
+  p { margin: 0 0 3mm; }
+  .eyebrow { font-size: 7.5pt; letter-spacing: 2.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 3mm; }
+  .foot { position: absolute; left: 20mm; right: 20mm; bottom: 12mm; display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: 1.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 3mm; text-transform: uppercase; }
+
+  /* Portada */
+  .cover { background: var(--navy); color: var(--pearl); padding: 0; display: flex; flex-direction: column; }
+  .cover .top { padding: 26mm 22mm 0; }
+  .cover img { height: 15mm; }
+  .cover .mid { margin-top: auto; padding: 0 22mm; }
+  .cover .eyebrow { color: #f6efe6aa; }
+  .cover h1 { font-size: 40pt; line-height: 1.02; margin-bottom: 6mm; }
+  .cover .lead { font-size: 12pt; max-width: 135mm; color: #f6efe6dd; }
+  .cover .bottom { margin-top: 30mm; padding: 9mm 22mm; border-top: 1px solid #f6efe633; display: flex; justify-content: space-between; font-size: 8pt; letter-spacing: 1.6px; text-transform: uppercase; color: #f6efe6aa; }
+
+  /* Pasos */
+  .steps { counter-reset: s; margin: 4mm 0 2mm; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 4mm 12mm; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -0.5mm; width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--navy); color: var(--pearl); font-size: 9pt; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  b { font-weight: 600; }
+  .ui { display: inline-block; padding: 0.4mm 2.2mm; border: 1px solid var(--line); border-radius: 2px; background: #fff; font-size: 9pt; font-weight: 500; white-space: nowrap; }
+
+  /* Maquetas de la interfaz */
+  .figure { margin: 4mm 0 5mm; }
+  .figure .cap { font-size: 8pt; color: var(--muted); margin-top: 1.5mm; }
+  .switch { display: flex; align-items: center; gap: 4mm; padding: 4mm 5mm; border: 1px solid var(--line); border-left: 4px solid #b9b2a8; border-radius: 3px; background: #13273f08; }
+  .switch.on { border-left-color: var(--green); background: #3f6b5a14; }
+  .switch .ico { width: 7mm; height: 7mm; border-radius: 50%; border: 1.5px solid var(--navy); position: relative; flex: none; }
+  .switch .ico::after { content: ""; position: absolute; inset: 1.2mm 2.6mm; border: 1px solid var(--navy); border-radius: 50%; }
+  .switch .txt { flex: 1; display: flex; flex-direction: column; }
+  .switch .txt strong { font-weight: 600; }
+  .switch .txt span { font-size: 8.5pt; color: var(--muted); }
+  .btn { padding: 2.2mm 4mm; border-radius: 2px; font-size: 8.5pt; font-weight: 500; border: 1px solid var(--navy); white-space: nowrap; }
+  .btn.primary { background: var(--navy); color: var(--pearl); }
+  .btn.secondary { background: #fff; color: var(--navy); border-color: var(--line); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5mm; padding: 3.5mm 4mm; border: 1px solid var(--line); border-radius: 3px; background: #fff; font-size: 8.5pt; }
+  .bar .sep { width: 1px; align-self: stretch; background: var(--line); }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .card { border: 1px solid var(--line); border-radius: 3px; background: #fff; overflow: hidden; }
+  .card .img { height: 22mm; background: linear-gradient(135deg, #d9cdbd, #efe6da); position: relative; }
+  .card .chk { position: absolute; top: 2mm; left: 2mm; width: 4.5mm; height: 4.5mm; border: 1.5px solid var(--navy); background: #fff; border-radius: 1px; }
+  .card .chk.x::after { content: "✓"; position: absolute; inset: -1.4mm 0 0 0.6mm; font-size: 9pt; }
+  .card .body { padding: 2.5mm 3mm; }
+  .card .body strong { font-family: "Cormorant Garamond", serif; font-size: 12pt; font-weight: 500; display: block; }
+  .tag { display: inline-block; font-size: 7pt; letter-spacing: .8px; text-transform: uppercase; padding: 0.6mm 2mm; border-radius: 2px; border: 1px solid var(--line); margin-top: 1.5mm; }
+  .tag.on { background: #3f6b5a1f; border-color: #3f6b5a66; color: var(--green); }
+  .select { display: inline-flex; gap: 6mm; padding: 2.2mm 3.5mm; border: 1px solid var(--line); border-radius: 2px; background: #fff; font-size: 8.5pt; }
+
+  /* Tabla y avisos */
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 9.5pt; }
+  th, td { text-align: left; padding: 2.5mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 7.5pt; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  td:first-child { width: 6mm; font-family: "Cormorant Garamond", serif; font-size: 14pt; }
+  .note { border-left: 3px solid var(--sand); background: #8a6d4b12; padding: 3.5mm 5mm; margin: 4mm 0; font-size: 9.5pt; }
+  .note b { color: var(--sand); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .box { border: 1px solid var(--line); border-radius: 3px; padding: 4mm 5mm; background: #ffffff80; }
+  .box h3 { margin-top: 0; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Portada -->
+<section class="page cover">
+  <div class="top"><img src="../../public/brand/MLRE-logo-ivory-transparente.png" alt="Mari Lozada Real Estate"></div>
+  <div class="mid">
+    <p class="eyebrow">ML CORE · Guía de uso</p>
+    <h1>Propiedades<br>en la web</h1>
+    <p class="lead">Cómo activar y desactivar propiedades en marilozada.com desde el CRM, una a una o varias a la vez, y cómo saber en todo momento cuáles están publicadas.</p>
+  </div>
+  <div class="bottom"><span>Mari Lozada Real Estate</span><span>Uso interno · Noviembre 2026</span></div>
+</section>
+
+<!-- 2 · Cómo funciona + una propiedad -->
+<section class="page">
+  <p class="eyebrow">01 · Cómo funciona</p>
+  <h2>El CRM manda; la web obedece</h2>
+  <p>La página de propiedades de <b>marilozada.com</b> lee los datos directamente del ML CORE. Por eso no hay que «subir» nada a la web: lo que activas, desactivas o corriges en una ficha se ve en la web <b>al momento</b> (precio, fotos, textos…).</p>
+  <p>Desactivar una propiedad <b>no la borra</b>: sigue en el CRM con todo su historial y se puede volver a activar cuando quieras.</p>
+
+  <p class="eyebrow" style="margin-top:8mm">02 · Una propiedad</p>
+  <h2>Activar o desactivar desde la ficha</h2>
+  <ol class="steps">
+    <li>Entra en el ML CORE y abre <span class="ui">Propiedades</span>.</li>
+    <li>Pulsa sobre la propiedad para abrir su ficha.</li>
+    <li>Arriba del todo verás el recuadro de la web, que indica si la propiedad se ve o no en marilozada.com.</li>
+    <li>Pulsa el botón. Al desactivar, el CRM pide confirmación.</li>
+  </ol>
+
+  <div class="figure">
+    <div class="switch on">
+      <span class="ico"></span>
+      <span class="txt"><strong>Visible en marilozada.com</strong><span>Los cambios de la ficha (precio, fotos, textos) se ven en la web al momento.</span></span>
+      <span class="btn secondary">Desactivar en la web</span>
+    </div>
+    <p class="cap">Propiedad publicada: el recuadro es verde y el botón la retira de la web.</p>
+  </div>
+  <div class="figure">
+    <div class="switch">
+      <span class="ico"></span>
+      <span class="txt"><strong>No aparece en marilozada.com</strong><span>Desactivada en la web</span></span>
+      <span class="btn primary">Activar en la web</span>
+    </div>
+    <p class="cap">Propiedad no publicada: el recuadro es gris, explica el motivo y el botón la publica.</p>
+  </div>
+  <div class="foot"><span>ML CORE · Propiedades en la web</span><span>2</span></div>
+</section>
+
+<!-- 3 · Varias + saber cuáles -->
+<section class="page">
+  <p class="eyebrow">03 · Varias propiedades</p>
+  <h2>Activar o desactivar en bloque</h2>
+  <ol class="steps">
+    <li>En <span class="ui">Propiedades</span>, marca la casilla de cada tarjeta (o usa <span class="ui">Seleccionar esta página</span>).</li>
+    <li>Aparece una barra con las acciones para la selección.</li>
+    <li>Pulsa <span class="ui">Activar en la web</span> o <span class="ui">Desactivar en la web</span> y confirma.</li>
+  </ol>
+  <div class="figure">
+    <div class="cards">
+      <div class="card"><div class="img"><span class="chk x"></span></div><div class="body"><strong>Apartamento en El Carmen</strong><span class="tag on">En la web</span></div></div>
+      <div class="card"><div class="img"><span class="chk x"></span></div><div class="body"><strong>Estudio en la Malvarrosa</strong><span class="tag on">En la web</span></div></div>
+    </div>
+    <div class="bar" style="margin-top:3mm">
+      <b>2 seleccionadas</b><span class="sep"></span>
+      <span class="btn secondary">Cambiar estado…</span>
+      <span class="btn secondary">Activar en la web</span>
+      <span class="btn secondary">Desactivar en la web</span>
+      <span class="btn secondary">Exportar</span>
+    </div>
+    <p class="cap">Tarjetas seleccionadas y barra de acciones en bloque.</p>
+  </div>
+
+  <p class="eyebrow" style="margin-top:7mm">04 · Saber cuáles están publicadas</p>
+  <h2>Etiqueta y filtro «Web»</h2>
+  <p>Cada tarjeta lleva la etiqueta <span class="tag on">En la web</span> o <span class="tag">No está en la web</span>. Si pasas el ratón por encima, te dice el motivo.</p>
+  <p>Para ver solo un grupo, usa el filtro del listado:</p>
+  <div class="figure"><span class="select"><span>Web: todas</span><span>·</span><span><b>En la web</b></span><span>·</span><span>No están en la web</span></span></div>
+  <div class="foot"><span>ML CORE · Propiedades en la web</span><span>3</span></div>
+</section>
+
+<!-- 4 · Reglas + permisos -->
+<section class="page">
+  <p class="eyebrow">05 · Cuándo sale una propiedad en la web</p>
+  <h2>Las cuatro condiciones</h2>
+  <p>Una propiedad aparece en marilozada.com solo si se cumplen las cuatro. Si falta alguna, el recuadro de la ficha dice cuál.</p>
+  <table>
+    <tr><th></th><th>Condición</th><th>Dónde se cambia</th></tr>
+    <tr><td>1</td><td><b>Autorización de difusión</b> registrada</td><td>La marca sola el botón «Activar en la web» si tienes permiso de publicar.</td></tr>
+    <tr><td>2</td><td><b>Activada</b> en la web</td><td>Botón «Activar / Desactivar en la web» de la ficha o de la barra en bloque.</td></tr>
+    <tr><td>3</td><td>Estado <b>Disponible</b> o <b>Reservada</b></td><td>Editar ficha → Estado comercial. Al pasar a Alquilada o Vendida desaparece sola de la web.</td></tr>
+    <tr><td>4</td><td><b>No archivada</b></td><td>Botón «Archivar / Recuperar» de la ficha.</td></tr>
+  </table>
+
+  <div class="note"><b>Consejo.</b> Cuando cierres una operación, cambia el estado a Alquilada o Vendida: la propiedad sale de la web automáticamente y no tienes que acordarte de desactivarla.</div>
+
+  <div class="two" style="margin-top:6mm">
+    <div class="box">
+      <h3>Quién puede hacerlo</h3>
+      <p>Activar o desactivar: cualquier persona con permiso para <b>editar fichas</b>.</p>
+      <p style="margin:0">La primera publicación de una propiedad necesita el permiso de <b>publicar</b> (dirección o administración), porque registra la autorización de difusión.</p>
+    </div>
+    <div class="box">
+      <h3>Antes de activar</h3>
+      <p>Revisa que la ficha tenga <b>fotos</b>, precio y una descripción clara.</p>
+      <p style="margin:0">La <b>dirección exacta</b> no se muestra en la web salvo que se marque expresamente con permiso del propietario.</p>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:6mm"><b>Importante.</b> Estos pasos se hacen en el ML CORE conectado a la base real. El modo demostración sirve para practicar, pero sus cambios no llegan a la web.</div>
+  <div class="foot"><span>ML CORE · Propiedades en la web</span><span>4</span></div>
+</section>
+
+</body>
+</html>
