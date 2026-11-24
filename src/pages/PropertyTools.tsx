@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Archive, BadgeCheck, Bookmark, Download, FileText, Globe, Trash2, UserRoundCog, X } from "lucide-react";
 import { useAction, useCore } from "../core/context";
-import { fieldsFor, fieldValue, PROPERTY_STATUSES } from "../core/domain";
+import { fieldsFor, fieldValue, PROPERTY_STATUSES, webVisibility } from "../core/domain";
 import type { Property } from "../core/types";
 import { Modal } from "../components/Modal";
 import { api } from "../lib/api";
@@ -108,7 +108,7 @@ function columns(confidential: boolean, userName: (id?: string) => string): Col[
     { key: "capturedBy", label: "Captado por", get: (p) => (p.details?.capturedBy as string) ?? null },
     { key: "managedBy", label: "Gestionado por", get: (p) => (p.details?.managedBy as string) ?? null },
     { key: "agent", label: "Comercial asignado", get: (p) => (p.agentId ? userName(p.agentId) : null) },
-    { key: "web", label: "Publicada en la web", get: (p) => yesNo(!!p.approvedForMarketing && p.publishOnWeb !== false) },
+    { key: "web", label: "Visible en la web", get: (p) => yesNo(webVisibility(p).visible) },
     { key: "photos", label: "Nº de fotos", get: (p) => p.media.filter((m) => m.type.startsWith("image/")).length },
     { key: "features", label: "Características", get: (p) => p.features.join(", ") || null },
     { key: "createdAt", label: "Alta", get: (p) => formatDate(p.createdAt) },
@@ -296,17 +296,17 @@ export function BulkBar({
             type="button"
             className="btn btn-secondary btn-small"
             disabled={!!busy}
-            onClick={() => each("¿Publicar en la web", () => ({ approvedForMarketing: true, publishOnWeb: true }), "Publicadas en la web.")}
+            onClick={() => each("¿Activar en la web", () => ({ approvedForMarketing: true, publishOnWeb: true }), "Activadas en la web.")}
           >
-            <Globe size={14} /> Publicar
+            <Globe size={14} /> Activar en la web
           </button>
           <button
             type="button"
             className="btn btn-secondary btn-small"
             disabled={!!busy}
-            onClick={() => each("¿Quitar de la web", () => ({ publishOnWeb: false }), "Retiradas de la web.")}
+            onClick={() => each("¿Desactivar en la web", () => ({ publishOnWeb: false }), "Desactivadas en la web.")}
           >
-            Quitar de la web
+            Desactivar en la web
           </button>
         </>
       )}

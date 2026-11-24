@@ -125,7 +125,8 @@ const simulatedProperties: Property[] = bases.map((b, i) => {
  * real y se conservan las habitaciones, documentos, agente y propietario simulados de los que
  * cuelgan las tareas, oportunidades y contratos de la demo.
  */
-const real = [...(carteraMlVlc as unknown as Property[]), ...(cartera as unknown as Property[])];
+// Igual que en la base real: las fichas de Inmovilla (sin fotos) no se muestran en la web.
+const real = [...(carteraMlVlc as unknown as Property[]), ...(cartera as unknown as Property[]).map((p) => ({ ...p, publishOnWeb: false }))];
 export const seedProperties: Property[] = [
   ...real.map((r) => {
     const sim = simulatedProperties.find((s) => s.id === r.id);

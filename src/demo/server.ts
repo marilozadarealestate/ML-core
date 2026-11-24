@@ -25,7 +25,7 @@ import {
   seedUsers,
 } from "./seed";
 
-const DB_KEY = "mlcore-demo-db-v5";
+const DB_KEY = "mlcore-demo-db-v6";
 const SESSION_KEY = "mlcore-demo-session";
 
 type Db = Omit<CoreState, "database"> & { revision: number };

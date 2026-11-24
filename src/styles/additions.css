@@ -346,3 +346,9 @@ tr.row-error td { background: #9a2a1f0d; }
 .newsletter-recipients { max-height: 260px; overflow: auto; }
 .newsletter-preview { width: 100%; max-height: 640px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; background: #f6efe6; margin: 10px 0; }
 @media (max-width: 900px) { .newsletter-grid { grid-template-columns: 1fr; } }
+
+/* Interruptor «en la web» de la ficha */
+.web-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 14px; border: 1px solid var(--line); border-left: 4px solid #b9b2a8; border-radius: 4px; background: #13273f08; }
+.web-switch.is-on { border-left-color: #3f6b5a; background: #3f6b5a12; }
+.web-switch > div { display: flex; flex-direction: column; gap: 2px; flex: 1 1 240px; }
+.web-switch .text-link { display: inline-flex; align-items: center; gap: 4px; }

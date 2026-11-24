@@ -338,3 +338,16 @@ export function goodMatches(properties: Property[], demands: Demand[]) {
 // ---------- Captación (prospectos de propietario) ----------
 export const PROSPECT_STAGES: ProspectStage[] = ["Nuevo", "Contactado", "Visita de valoración", "Propuesta enviada", "Encargo firmado", "Descartado"];
 export const PROSPECT_SOURCES = ["Particular en portal", "Cartel", "Referido", "Puerta fría", "Web", "Redes sociales", "Antiguo cliente", "Otro"];
+
+// ---------- Visibilidad en la web pública (marilozada.com) ----------
+/** Estados comerciales que la web muestra. Mismo criterio que la vista `public_catalogue` de Supabase. */
+export const WEB_STATUSES = ["Disponible", "Reservada"];
+
+/** ¿Se ve esta propiedad en marilozada.com? Y si no, por qué. */
+export function webVisibility(p: Property): { visible: boolean; reason?: string } {
+  if (p.archivedAt) return { visible: false, reason: "Está archivada" };
+  if (!p.approvedForMarketing) return { visible: false, reason: "Sin autorización de difusión" };
+  if (p.publishOnWeb === false) return { visible: false, reason: "Desactivada en la web" };
+  if (!WEB_STATUSES.includes(p.status)) return { visible: false, reason: `Estado «${p.status || "sin estado"}»: la web solo muestra Disponible o Reservada` };
+  return { visible: true };
+}

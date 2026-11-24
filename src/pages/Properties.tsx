@@ -22,7 +22,7 @@ import {
   Map as MapIcon,
 } from "lucide-react";
 import { useAction, useCore } from "../core/context";
-import { fieldsFor, fieldValue, goodMatches, propertyQuality, PROPERTY_STATUSES, OPERATIONS } from "../core/domain";
+import { fieldsFor, fieldValue, goodMatches, propertyQuality, PROPERTY_STATUSES, OPERATIONS, WEB_STATUSES, webVisibility } from "../core/domain";
 import type { Property } from "../core/types";
 import { Modal } from "../components/Modal";
 import { PropertyImage } from "../components/PropertyImage";
@@ -108,7 +108,7 @@ function PropertyCard({
           <div className="property-detail-status">
             <span className="badge">Comunicada: {p.status || "—"}</span>
             <span className="badge">Ficha: {q.completion}%</span>
-            <span className="badge">Difusión: {p.approvedForMarketing ? (p.publishOnWeb === false ? "autorizada · no en web" : "en la web") : "no autorizada"}</span>
+            <span className={`badge ${webVisibility(p).visible ? "status-confirmed" : ""}`} title={webVisibility(p).reason}>{webVisibility(p).visible ? "En la web" : "No está en la web"}</span>
             {p.rentalMode && p.rentalMode !== "Completo" && !!p.units?.length && (
               <span className="badge">
                 {p.rentalMode}: {p.units.filter((u) => u.status === "Disponible").length}/{p.units.length} libres
@@ -135,6 +135,7 @@ export function Properties() {
   const handled = useRef("");
   const [q, setQ] = useState("");
   const [manager, setManager] = useState("all");
+  const [web, setWeb] = useState("all");
   const [area, setArea] = useState<LatLng[] | null>(null);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [exporting, setExporting] = useState<Property[] | null>(null);
@@ -152,7 +153,7 @@ export function Properties() {
   const edit = can("edit");
   const confidential = can("confidential");
 
-  useEffect(() => setPage(1), [q, status, operation, zone, confirm, quality, collection, manager, area]);
+  useEffect(() => setPage(1), [q, status, operation, zone, confirm, quality, collection, manager, area, web]);
 
   /** Captador o gestor de la ficha; «mine» = las de la persona conectada (por nombre o agente asignado). */
   const managers = useMemo(
@@ -207,6 +208,7 @@ export function Properties() {
         (collection === "archive" ? !!p.archivedAt : !p.archivedAt) &&
         (!needle || hay.includes(needle)) &&
         (!area || (!!p.mapPoint && insidePolygon(p.mapPoint, area))) &&
+        (web === "all" || (web === "on") === webVisibility(p).visible) &&
         (manager === "all" || isManagedBy(p, manager)) &&
         (status === "all" || p.status === status) &&
         (operation === "all" || p.operation === operation) &&
@@ -221,7 +223,7 @@ export function Properties() {
           (quality === "nophotos" && !qq.hasPhotos))
       );
     });
-  }, [state, q, status, operation, zone, confirm, quality, collection, confidential, manager, area]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [state, q, status, operation, zone, confirm, quality, collection, confidential, manager, area, web]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!state)
     return (
@@ -234,7 +236,7 @@ export function Properties() {
   const pages = Math.max(1, Math.ceil(list.length / PAGE));
   const current = Math.min(page, pages);
   const shown = list.slice((current - 1) * PAGE, current * PAGE);
-  const filters: FilterSet = { q, manager, status, operation, zone, confirm, quality, collection, area: area ? JSON.stringify(area) : "" };
+  const filters: FilterSet = { q, manager, status, operation, zone, confirm, quality, collection, web, area: area ? JSON.stringify(area) : "" };
   const applyFilters = (f: FilterSet) => {
     setQ(f.q ?? "");
     setManager(f.manager ?? "all");
@@ -244,6 +246,7 @@ export function Properties() {
     setConfirm(f.confirm ?? "all");
     setQuality(f.quality ?? "all");
     setCollection(f.collection ?? "active");
+    setWeb(f.web ?? "all");
     setArea(f.area ? (JSON.parse(f.area) as LatLng[]) : null);
   };
   const selectable = edit || can("export") || can("publish");
@@ -265,6 +268,7 @@ export function Properties() {
     setCollection("active");
     setManager("all");
     setArea(null);
+    setWeb("all");
   };
 
   return (
@@ -343,6 +347,7 @@ export function Properties() {
           options={[["all", "Calidad de ficha"], ["complete", "Sin críticos"], ["critical", "Con críticos"], ["nophotos", "Sin fotografías"]]}
         />
         <Select label="Zona" value={zone} onChange={setZone} options={[["all", "Todas las zonas"], ["Valencia", "Valencia"], ["Costa Blanca", "Costa Blanca"], ["Por clasificar", "Por clasificar"]]} />
+        <Select label="Web" value={web} onChange={setWeb} options={[["all", "Web: todas"], ["on", "En la web"], ["off", "No están en la web"]]} />
         <Select label="Operación" value={operation} onChange={setOperation} options={[["all", "Todas las operaciones"], ...OPERATIONS.map((o) => [o, o] as [string, string])]} />
         <SavedFilters current={filters} onApply={applyFilters} />
         <div className="view-toggle" role="group" aria-label="Vista de resultados">
@@ -528,11 +533,46 @@ function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => vo
       p.archivedAt ? "Propiedad recuperada." : "Propiedad archivada.",
     );
 
+  const vis = webVisibility(p);
+  const toggleWeb = () => {
+    if (vis.visible) {
+      if (!confirm(`¿Quitar ${p.reference} de marilozada.com? Seguirá en el CRM.`)) return;
+      return run("web", () => api(`/properties/${p.id}`, "PATCH", { publishOnWeb: false }), "Desactivada: ya no aparece en la web.");
+    }
+    const patch: Record<string, unknown> = { publishOnWeb: true };
+    if (can("publish")) patch.approvedForMarketing = true;
+    return run("web", () => api(`/properties/${p.id}`, "PATCH", patch), "Activada en la web.");
+  };
+  const canActivate = !p.archivedAt && WEB_STATUSES.includes(p.status) && (p.approvedForMarketing || can("publish"));
+
   const show = (v: unknown) => (v === true ? "Sí" : v === false ? "No" : v === null || v === undefined || v === "" ? "No facilitado" : String(v));
 
   return (
     <Modal eyebrow={`ML CORE · ${p.reference}`} title={p.title || "Sin título"} onClose={onClose} className="property-dialog">
       <div className="property-dialog-content">
+        <div className={`web-switch ${vis.visible ? "is-on" : ""}`}>
+          <Globe size={18} aria-hidden="true" />
+          <div>
+            <strong>{vis.visible ? "Visible en marilozada.com" : "No aparece en marilozada.com"}</strong>
+            <span className="muted">
+              {vis.visible
+                ? "Los cambios de la ficha (precio, fotos, textos) se ven en la web al momento."
+                : !canActivate && vis.reason
+                  ? `${vis.reason}.${!WEB_STATUSES.includes(p.status) ? " Cambia el estado para poder activarla." : ""}`
+                  : vis.reason}
+            </span>
+          </div>
+          {can("edit") && (vis.visible || canActivate) && (
+            <button type="button" className={`btn ${vis.visible ? "btn-secondary" : "btn-primary"}`} disabled={!!busy} onClick={toggleWeb}>
+              {vis.visible ? "Desactivar en la web" : "Activar en la web"}
+            </button>
+          )}
+          {vis.visible && (
+            <a className="text-link" href={`https://marilozada.com/propiedades/`} target="_blank" rel="noreferrer">
+              Ver la web <ExternalLink size={13} />
+            </a>
+          )}
+        </div>
         <div className="property-hero">
           <PropertyGallery property={p} />
           <div className="stack">
