@@ -25,7 +25,7 @@
   "details": {
    "province": "Valencia",
    "furnished": true,
-   "photosExpected": 19,
+   "photosExpected": 33,
    "floor": "Planta baja"
   },
   "fieldStatus": {},
@@ -47,137 +47,258 @@
   "notes": "",
   "media": [
    {
+    "id": "ML-VLC-001-s01",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s01.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 01.webp",
+    "cover": true
+   },
+   {
+    "id": "ML-VLC-001-s02",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s02.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 02.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-s03",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s03.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 03.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-s04",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s04.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 04.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-s05",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s05.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 05.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-s06",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s06.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 06.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-s07",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s07.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 07.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-s08",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s08.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 08.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-s09",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s09.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 09.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-s10",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s10.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 10.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-s11",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s11.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 11.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-s12",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s12.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 12.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-s13",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s13.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 13.webp",
+    "cover": false
+   },
+   {
+    "id": "ML-VLC-001-s14",
+    "url": "https://marilozada.com/images/catalogo/ML-VLC-001/s14.webp",
+    "type": "image/webp",
+    "name": "ML-VLC-001 home staging 14.webp",
+    "cover": false
+   },
+   {
     "id": "ML-VLC-001-01",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/01.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-01.webp",
-    "cover": true
+    "name": "ML-VLC-001-01.webp"
    },
    {
     "id": "ML-VLC-001-02",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/02.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-02.webp",
-    "cover": false
+    "name": "ML-VLC-001-02.webp"
    },
    {
     "id": "ML-VLC-001-03",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/03.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-03.webp",
-    "cover": false
+    "name": "ML-VLC-001-03.webp"
    },
    {
     "id": "ML-VLC-001-04",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/04.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-04.webp",
-    "cover": false
+    "name": "ML-VLC-001-04.webp"
    },
    {
     "id": "ML-VLC-001-05",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/05.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-05.webp",
-    "cover": false
+    "name": "ML-VLC-001-05.webp"
    },
    {
     "id": "ML-VLC-001-06",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/06.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-06.webp",
-    "cover": false
+    "name": "ML-VLC-001-06.webp"
    },
    {
     "id": "ML-VLC-001-07",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/07.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-07.webp",
-    "cover": false
+    "name": "ML-VLC-001-07.webp"
    },
    {
     "id": "ML-VLC-001-08",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/08.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-08.webp",
-    "cover": false
+    "name": "ML-VLC-001-08.webp"
    },
    {
     "id": "ML-VLC-001-09",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/09.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-09.webp",
-    "cover": false
+    "name": "ML-VLC-001-09.webp"
    },
    {
     "id": "ML-VLC-001-10",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/10.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-10.webp",
-    "cover": false
+    "name": "ML-VLC-001-10.webp"
    },
    {
     "id": "ML-VLC-001-11",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/11.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-11.webp",
-    "cover": false
+    "name": "ML-VLC-001-11.webp"
    },
    {
     "id": "ML-VLC-001-12",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/12.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-12.webp",
-    "cover": false
+    "name": "ML-VLC-001-12.webp"
    },
    {
     "id": "ML-VLC-001-13",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/13.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-13.webp",
-    "cover": false
+    "name": "ML-VLC-001-13.webp"
    },
    {
     "id": "ML-VLC-001-14",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/14.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-14.webp",
-    "cover": false
+    "name": "ML-VLC-001-14.webp"
    },
    {
     "id": "ML-VLC-001-15",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/15.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-15.webp",
-    "cover": false
+    "name": "ML-VLC-001-15.webp"
    },
    {
     "id": "ML-VLC-001-16",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/16.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-16.webp",
-    "cover": false
+    "name": "ML-VLC-001-16.webp"
    },
    {
     "id": "ML-VLC-001-17",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/17.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-17.webp",
-    "cover": false
+    "name": "ML-VLC-001-17.webp"
    },
    {
     "id": "ML-VLC-001-18",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/18.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-18.webp",
-    "cover": false
+    "name": "ML-VLC-001-18.webp"
    },
    {
     "id": "ML-VLC-001-19",
     "url": "https://marilozada.com/images/catalogo/ML-VLC-001/19.webp",
     "type": "image/webp",
-    "name": "ML-VLC-001-19.webp",
-    "cover": false
+    "name": "ML-VLC-001-19.webp"
+   },
+   {
+    "id": "ML-VLC-001-v02",
+    "url": "https://marilozada.com/videos/catalogo/ML-VLC-001/v02.mp4",
+    "type": "video/mp4",
+    "name": "ML-VLC-001 vídeo 02.mp4",
+    "poster": "https://marilozada.com/videos/catalogo/ML-VLC-001/v02.jpg"
+   },
+   {
+    "id": "ML-VLC-001-v06",
+    "url": "https://marilozada.com/videos/catalogo/ML-VLC-001/v06.mp4",
+    "type": "video/mp4",
+    "name": "ML-VLC-001 vídeo 06.mp4",
+    "poster": "https://marilozada.com/videos/catalogo/ML-VLC-001/v06.jpg"
+   },
+   {
+    "id": "ML-VLC-001-v05",
+    "url": "https://marilozada.com/videos/catalogo/ML-VLC-001/v05.mp4",
+    "type": "video/mp4",
+    "name": "ML-VLC-001 vídeo 05.mp4",
+    "poster": "https://marilozada.com/videos/catalogo/ML-VLC-001/v05.jpg"
+   },
+   {
+    "id": "ML-VLC-001-v03",
+    "url": "https://marilozada.com/videos/catalogo/ML-VLC-001/v03.mp4",
+    "type": "video/mp4",
+    "name": "ML-VLC-001 vídeo 03.mp4",
+    "poster": "https://marilozada.com/videos/catalogo/ML-VLC-001/v03.jpg"
+   },
+   {
+    "id": "ML-VLC-001-v04",
+    "url": "https://marilozada.com/videos/catalogo/ML-VLC-001/v04.mp4",
+    "type": "video/mp4",
+    "name": "ML-VLC-001 vídeo 04.mp4",
+    "poster": "https://marilozada.com/videos/catalogo/ML-VLC-001/v04.jpg"
+   },
+   {
+    "id": "ML-VLC-001-v01",
+    "url": "https://marilozada.com/videos/catalogo/ML-VLC-001/v01.mp4",
+    "type": "video/mp4",
+    "name": "ML-VLC-001 vídeo 01.mp4",
+    "poster": "https://marilozada.com/videos/catalogo/ML-VLC-001/v01.jpg"
    }
   ],
   "history": [

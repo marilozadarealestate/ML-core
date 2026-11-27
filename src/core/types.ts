@@ -68,6 +68,8 @@ export interface Media {
   name: string;
   cover?: boolean;
   restricted?: boolean;
+  /** Fotograma de vista previa (vídeos). */
+  poster?: string;
 }
 
 export type DocumentKind =

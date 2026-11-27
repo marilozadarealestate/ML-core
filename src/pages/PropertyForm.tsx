@@ -344,7 +344,7 @@ export function PropertyForm({ property, onClose }: { property?: Property; onClo
               <div className="media-grid">
                 {d.media.map((m, i) => (
                   <figure key={m.id} className="media-item">
-                    <img src={m.url} alt={m.name} />
+                    {m.type.startsWith("video/") ? <video src={m.url} poster={m.poster} muted playsInline preload="metadata" /> : <img src={m.url} alt={m.name} />}
                     {m.cover && <span className="cover-marker">PORTADA</span>}
                     {m.restricted && <span className="cover-marker internal-marker">SOLO INTERNA</span>}
                     <div className="row">
