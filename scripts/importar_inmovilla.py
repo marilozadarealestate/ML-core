@@ -128,7 +128,10 @@ def owner_of(r):
 
 def convert(r):
     ref = r["Referencia"]
-    op = OPERATION.get(r["tipo operacion"], "")
+    raw_op = r["tipo operacion"]
+    # Operaciones mixtas de Inmovilla («Vender o Alquilar», «Traspasar y Alquilar»…): la venta manda;
+    # el texto original queda en details.originalOperation.
+    op = OPERATION.get(raw_op) or ("Venta" if "Vend" in raw_op else "Alquiler" if "Alquil" in raw_op else "")
     raw_title = r.get("Titulo Castellano", "")
     if op == "Alquiler" and "TEMPORADA" in raw_title.upper():
         op = "Alquiler temporal"
@@ -137,7 +140,8 @@ def convert(r):
     status = ("Vendida" if op == "Venta" else "Alquilada") if closed else "Disponible"
     typology = r["Tipo"]
     zone = r["Zona"] or r["Ciudad"]
-    title = nice_title(raw_title) or f"{typology} en {zone}"
+    nice_zone = title_case_words(zone) if zone.isupper() else zone
+    title = nice_title(raw_title) or f"{typology} en {nice_zone}"
     street = title_case_words(r["Calle Prop"])
     via = r["Tipo Via"]
     address = " ".join(x for x in (via if via and not street.lower().startswith(via.lower()) else "", street) if x)
@@ -311,11 +315,44 @@ def to_sql(items):
     lines.append("on conflict (reference) do nothing;")
     return "\n".join(lines) + "\n"
 
+def owners_of(kind, name, phone, email):
+    owners = [] if kind == "Pendiente" else [{"id": str(uuid.uuid4()), "name": name or kind, "phone": phone or None,
+                                               "email": email or None, "notes": "Colaborador" if kind == "Colaborador" else None}]
+    return [{k: v for k, v in o.items() if v} for o in owners]
+
+def to_rows(items):
+    """Filas de la tabla properties (snake_case) para cargarlas por la API. Sin publicar en la web."""
+    out = []
+    for p, (kind, name, phone, email) in items:
+        slug = re.sub(r"[^a-z0-9]+", "-", (p["title"] + " " + p["reference"]).lower()
+                      .translate(str.maketrans("áéíóúàèìòùñç", "aeiouaeiounc"))).strip("-")
+        out.append({
+            "reference": p["reference"], "slug": slug, "title": p["title"], "description": p["description"],
+            "address": p["address"], "zone": p["zone"], "municipality": p["municipality"],
+            "province": p["details"].get("province"), "postal_code": p["details"].get("postalCode"),
+            "typology": p["typology"] or None, "operation": p["operation"] or None, "status": p["status"],
+            "price": p["price"], "price_status": p["priceStatus"], "bedrooms": p["bedrooms"], "bathrooms": p["bathrooms"],
+            "area": p["area"], "availability": p["availability"], "availability_status": p["availabilityStatus"],
+            "availability_policy_days": p["availabilityPolicyDays"], "approved_for_marketing": p["approvedForMarketing"],
+            # Listas para publicar, pero sin publicar: se activan desde el CRM («Activar en la web»).
+            "publish_on_web": False, "publish_address": False,
+            "details": p["details"], "field_status": {}, "features": p["features"], "portfolio": p["portfolio"],
+            "source": p["source"], "notes": p["notes"], "rental_mode": p["rentalMode"], "owners": owners_of(kind, name, phone, email),
+            "documents": [], "history": p["history"], "map_point": p["mapPoint"], "is_own_confirmed": True,
+            "external_url": p["externalUrl"], "created_at": p["createdAt"], "updated_at": p["updatedAt"],
+        })
+    return out
+
 def main():
     args = sys.argv[1:]
     if not args:
         sys.exit(__doc__)
     items = [convert(r) for r in load(args[0])]
+    if "--json" in args:
+        dest = Path(args[args.index("--json") + 1])
+        dest.write_text(json.dumps(to_rows(items), ensure_ascii=False), encoding="utf8")
+        print(f"{len(items)} filas con propietarios -> {dest}")
+        return
     demo = []
     for p, (kind, *_rest) in items:
         d = dict(p)
