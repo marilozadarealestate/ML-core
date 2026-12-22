@@ -3,3 +3,7 @@
 # Despliegue con la CLI:  supabase functions deploy core --project-ref sskkhexbmlwvmgeqjzhm
 [functions.core]
 verify_jwt = false
+
+# Enlaces privados de la cartera OFF MARKET: /view es pública (la protege el token); el resto valida la sesión dentro.
+[functions.privado]
+verify_jwt = false

@@ -346,8 +346,19 @@ export const WEB_STATUSES = ["Disponible", "Reservada"];
 /** ¿Se ve esta propiedad en marilozada.com? Y si no, por qué. */
 export function webVisibility(p: Property): { visible: boolean; reason?: string } {
   if (p.archivedAt) return { visible: false, reason: "Está archivada" };
+  if (isOffMarket(p)) return { visible: false, reason: "OFF MARKET | Cartera privada: nunca se publica en la web" };
   if (!p.approvedForMarketing) return { visible: false, reason: "Sin autorización de difusión" };
   if (p.publishOnWeb === false) return { visible: false, reason: "Desactivada en la web" };
   if (!WEB_STATUSES.includes(p.status)) return { visible: false, reason: `Estado «${p.status || "sin estado"}»: la web solo muestra Disponible o Reservada` };
   return { visible: true };
+}
+
+// ---------- OFF MARKET | Cartera privada ----------
+/** Inmueble de colaborador o particular que no se publica: solo cruces y enlaces privados. */
+export const isOffMarket = (p: Pick<Property, "details">) => p.details?.market === "Off market";
+export const OFF_MARKET_SOURCES = ["Colaborador", "Particular"];
+/** Qué permite la autorización del propietario registrada en la ficha. */
+export function offMarketAuth(p: Pick<Property, "details">) {
+  const d = p.details ?? {};
+  return { date: d.authDate ? String(d.authDate) : "", share: d.authShare === true, photos: d.authPhotos === true, address: d.authAddress === true };
 }

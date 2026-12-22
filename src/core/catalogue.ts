@@ -10,7 +10,7 @@ const slugify = (v: string) =>
 
 export function toCatalogue(properties: Property[]) {
   const items = properties
-    .filter((p) => !p.archivedAt && p.approvedForMarketing && p.publishOnWeb !== false && ["Disponible", "Reservada"].includes(p.status))
+    .filter((p) => !p.archivedAt && p.details?.market !== "Off market" && p.approvedForMarketing && p.publishOnWeb !== false && ["Disponible", "Reservada"].includes(p.status))
     .flatMap((p) => {
       const base = {
         officialReference: p.reference.replace(/^ML-/, ""),

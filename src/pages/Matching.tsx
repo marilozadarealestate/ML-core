@@ -2,11 +2,13 @@ import { useMemo, useState, type FormEvent } from "react";
 import { Link } from "wouter";
 import { CalendarPlus, Handshake, MessageCircle, RotateCcw, Send, ThumbsUp, X } from "lucide-react";
 import { useAction, useCore } from "../core/context";
-import { allMatches, MATCH_STAGES, matchFunnel, type FunnelRow } from "../core/domain";
+import { allMatches, isOffMarket, MATCH_STAGES, matchFunnel, type FunnelRow } from "../core/domain";
+import { createPrivateLink } from "../components/PrivateLinks";
+import { toast } from "sonner";
 import { SendTemplateModal } from "../components/SendTemplate";
 import type { MatchDecision, MatchStage, Property } from "../core/types";
 import { Modal } from "../components/Modal";
-import { api } from "../lib/api";
+import { api, errorMessage } from "../lib/api";
 import { formatDate, money } from "../lib/format";
 
 const ORDER: MatchDecision[] = ["Compatible", "Parcialmente compatible", "Pendiente de verificar", "Descartado"];
@@ -62,6 +64,7 @@ function Funnel() {
   const [filter, setFilter] = useState<MatchStage | "all">("Pendiente de valorar");
   const [visit, setVisit] = useState<FunnelRow | null>(null);
   const [sending, setSending] = useState<FunnelRow | null>(null);
+  const [privateUrl, setPrivateUrl] = useState("");
   const rows = useMemo(() => (state ? matchFunnel(state.properties, state.demands, state.matchTracks) : []), [state]);
   if (!state) return null;
   const edit = can("manageDemands") || can("edit");
@@ -73,7 +76,24 @@ function Funnel() {
   const move = (r: FunnelRow, stage: MatchStage, extra: Record<string, unknown> = {}) =>
     run(`${r.key}-${stage}`, () => api("/matches", "POST", { propertyId: r.propertyId, demandId: r.demandId, stage, ...extra }), `Cruce: ${stage}.`);
 
-  const send = (r: FunnelRow, _p: Property) => setSending(r);
+  /** OFF MARKET: antes de enviar se crea un enlace privado para este cliente y se añade al mensaje. */
+  const send = async (r: FunnelRow, p: Property) => {
+    setPrivateUrl("");
+    if (isOffMarket(p)) {
+      if (p.details?.authShare !== true) {
+        toast.error("Este inmueble OFF MARKET no tiene autorización del propietario para compartirlo con clientes. Regístrala en la ficha.");
+        return;
+      }
+      try {
+        const l = await createPrivateLink({ propertyId: p.id, contactId: r.contactId, demandId: r.demandId, days: 15 });
+        setPrivateUrl(l.url);
+      } catch (e) {
+        toast.error(errorMessage(e));
+        return;
+      }
+    }
+    setSending(r);
+  };
 
   return (
     <>
@@ -117,6 +137,7 @@ function Funnel() {
                       <Link href={`/propiedades?seleccionar=${p.id}`}>
                         {p.reference} · {p.title}
                       </Link>
+                      {isOffMarket(p) && <span className="badge badge-off-market">OFF MARKET</span>}
                       <br />
                       <span className="muted">{[p.zone, p.municipality].filter(Boolean).join(", ")}</span>
                     </td>
@@ -213,8 +234,9 @@ function Funnel() {
           contact={state.contacts.find((x) => x.id === sending.contactId)}
           property={state.properties.find((x) => x.id === sending.propertyId)}
           defaultTemplate="tpl-propuesta"
+          appendText={privateUrl ? `Ficha privada (solo para ti, caduca en 15 días): ${privateUrl}` : undefined}
           onClose={() => setSending(null)}
-          onSent={(channel) => void move(sending, "Enviado", { note: `Enviado por ${channel}` })}
+          onSent={(channel) => void move(sending, "Enviado", { note: `Enviado por ${channel}${privateUrl ? " con enlace privado" : ""}` })}
         />
       )}
     </>

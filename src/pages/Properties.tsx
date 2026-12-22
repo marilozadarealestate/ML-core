@@ -22,7 +22,8 @@ import {
   Map as MapIcon,
 } from "lucide-react";
 import { useAction, useCore } from "../core/context";
-import { fieldsFor, fieldValue, goodMatches, propertyQuality, PROPERTY_STATUSES, OPERATIONS, WEB_STATUSES, webVisibility } from "../core/domain";
+import { fieldsFor, fieldValue, goodMatches, isOffMarket, propertyQuality, PROPERTY_STATUSES, OPERATIONS, WEB_STATUSES, webVisibility } from "../core/domain";
+import { PrivateLinksPanel } from "../components/PrivateLinks";
 import type { Property } from "../core/types";
 import { Modal } from "../components/Modal";
 import { PropertyImage } from "../components/PropertyImage";
@@ -93,7 +94,11 @@ function PropertyCard({
         <PropertyImage property={p} className="property-image" />
         <div className="property-info">
           <div className="row between">
-            <span className="badge">{p.source === "demo" ? "DEMO" : p.source === "import" ? "IMPORTADA" : "PROPIA"}</span>
+            {isOffMarket(p) ? (
+              <span className="badge badge-off-market" title="Cartera privada: no se publica, solo cruces y enlaces privados">OFF MARKET</span>
+            ) : (
+              <span className="badge">{p.source === "demo" ? "DEMO" : p.source === "import" ? "IMPORTADA" : "PROPIA"}</span>
+            )}
             <span className={`badge ${p.availabilityStatus === "Confirmada" ? "status-confirmed" : "status-pending"}`}>
               Verificación: {verification(p)}
             </span>
@@ -208,7 +213,7 @@ export function Properties() {
         (collection === "archive" ? !!p.archivedAt : !p.archivedAt) &&
         (!needle || hay.includes(needle)) &&
         (!area || (!!p.mapPoint && insidePolygon(p.mapPoint, area))) &&
-        (web === "all" || (web === "on") === webVisibility(p).visible) &&
+        (web === "all" || (web === "offmarket" ? isOffMarket(p) : web === "public" ? !isOffMarket(p) : (web === "on") === webVisibility(p).visible)) &&
         (manager === "all" || isManagedBy(p, manager)) &&
         (status === "all" || p.status === status) &&
         (operation === "all" || p.operation === operation) &&
@@ -347,7 +352,7 @@ export function Properties() {
           options={[["all", "Calidad de ficha"], ["complete", "Sin críticos"], ["critical", "Con críticos"], ["nophotos", "Sin fotografías"]]}
         />
         <Select label="Zona" value={zone} onChange={setZone} options={[["all", "Todas las zonas"], ["Valencia", "Valencia"], ["Costa Blanca", "Costa Blanca"], ["Por clasificar", "Por clasificar"]]} />
-        <Select label="Web" value={web} onChange={setWeb} options={[["all", "Web: todas"], ["on", "En la web"], ["off", "No están en la web"]]} />
+        <Select label="Web" value={web} onChange={setWeb} options={[["all", "Web: todas"], ["on", "En la web"], ["off", "No están en la web"], ["public", "Cartera pública"], ["offmarket", "OFF MARKET | Cartera privada"]]} />
         <Select label="Operación" value={operation} onChange={setOperation} options={[["all", "Todas las operaciones"], ...OPERATIONS.map((o) => [o, o] as [string, string])]} />
         <SavedFilters current={filters} onApply={applyFilters} />
         <div className="view-toggle" role="group" aria-label="Vista de resultados">
@@ -543,7 +548,8 @@ function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => vo
     if (can("publish")) patch.approvedForMarketing = true;
     return run("web", () => api(`/properties/${p.id}`, "PATCH", patch), "Activada en la web.");
   };
-  const canActivate = !p.archivedAt && WEB_STATUSES.includes(p.status) && (p.approvedForMarketing || can("publish"));
+  const offMarket = isOffMarket(p);
+  const canActivate = !offMarket && !p.archivedAt && WEB_STATUSES.includes(p.status) && (p.approvedForMarketing || can("publish"));
 
   const show = (v: unknown) => (v === true ? "Sí" : v === false ? "No" : v === null || v === undefined || v === "" ? "No facilitado" : String(v));
 
@@ -553,11 +559,13 @@ function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => vo
         <div className={`web-switch ${vis.visible ? "is-on" : ""}`}>
           <Globe size={18} aria-hidden="true" />
           <div>
-            <strong>{vis.visible ? "Visible en marilozada.com" : "No aparece en marilozada.com"}</strong>
+            <strong>{vis.visible ? "Visible en marilozada.com" : offMarket ? "OFF MARKET | Cartera privada" : "No aparece en marilozada.com"}</strong>
             <span className="muted">
               {vis.visible
                 ? "Los cambios de la ficha (precio, fotos, textos) se ven en la web al momento."
-                : !canActivate && vis.reason
+                : offMarket
+                  ? "Nunca se publica en la web. Compártela solo con clientes concretos mediante enlaces privados."
+                  : !canActivate && vis.reason
                   ? `${vis.reason}.${!WEB_STATUSES.includes(p.status) ? " Cambia el estado para poder activarla." : ""}`
                   : vis.reason}
             </span>
@@ -632,6 +640,9 @@ function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => vo
         </div>
 
         <PropertyLocation p={p} />
+
+        {offMarket && <OffMarketSummary p={p} confidential={confidential} />}
+        {offMarket && <PrivateLinksPanel p={p} />}
 
         <div className="property-quality-strip">
           <strong>Ficha completada al {q.completion}%</strong>
@@ -863,5 +874,58 @@ function PropertyDetail({ p, onClose, onEdit }: { p: Property; onClose: () => vo
       </footer>
       {sending && <SendTemplateModal property={p} defaultTemplate="tpl-propuesta" onClose={() => setSending(false)} />}
     </Modal>
+  );
+}
+
+/** Origen de un inmueble OFF MARKET. Datos del colaborador y condiciones: solo con permiso de confidencial. */
+function OffMarketSummary({ p, confidential }: { p: Property; confidential: boolean }) {
+  const d = p.details ?? {};
+  return (
+    <section className="panel compact-panel">
+      <div className="section-title">
+        <h3>OFF MARKET · Origen</h3>
+        <ShieldCheck size={16} />
+      </div>
+      <dl className="property-detail-summary">
+        <div>
+          <dt className="muted">Origen</dt>
+          <dd>{String(d.offMarketSource || "No indicado")}</dd>
+        </div>
+        {d.offMarketSource === "Colaborador" && (
+          <div>
+            <dt className="muted">Colaborador</dt>
+            <dd>{String(d.collaboratorName || "—")}</dd>
+          </div>
+        )}
+        {confidential && d.collaboratorContact && (
+          <div>
+            <dt className="muted">Contacto</dt>
+            <dd>{String(d.collaboratorContact)}</dd>
+          </div>
+        )}
+        {confidential && d.collaboratorTerms && (
+          <div>
+            <dt className="muted">Condiciones</dt>
+            <dd>{String(d.collaboratorTerms)}</dd>
+          </div>
+        )}
+        {p.externalUrl && (
+          <div>
+            <dt className="muted">Anuncio original</dt>
+            <dd>
+              <a className="text-link" href={p.externalUrl} target="_blank" rel="noreferrer">
+                Abrir enlace <ExternalLink size={13} />
+              </a>
+            </dd>
+          </div>
+        )}
+        {d.authNotes && (
+          <div>
+            <dt className="muted">Notas de la autorización</dt>
+            <dd>{String(d.authNotes)}</dd>
+          </div>
+        )}
+      </dl>
+    </section>
   );
 }

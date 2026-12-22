@@ -4901,3 +4901,23 @@
   padding: 8px 10px;
   font-size: 12px;
 }
+
+/* OFF MARKET | Cartera privada */
+.badge-off-market {
+  background: #1f1b16;
+  color: #f3e7d3;
+  border-color: #1f1b16;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+.off-market-auth {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.private-link-form {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0.75rem;
+}

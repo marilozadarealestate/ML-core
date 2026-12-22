@@ -505,3 +505,20 @@ export interface BotSettings {
   aiEnabled: boolean;
   channels: { kind: ChannelKind; name: string; display: string; active: boolean }[];
 }
+
+/** Enlace privado de un inmueble OFF MARKET para un cliente (tabla share_links). */
+export interface ShareLink {
+  id: string;
+  url: string;
+  propertyId: string;
+  contactId?: string | null;
+  demandId?: string | null;
+  note?: string | null;
+  createdBy?: string | null;
+  createdAt: string;
+  expiresAt: string;
+  revokedAt?: string | null;
+  views: number;
+  firstViewedAt?: string | null;
+  lastViewedAt?: string | null;
+}

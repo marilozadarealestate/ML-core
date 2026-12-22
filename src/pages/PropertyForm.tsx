@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ChevronLeft, ChevronRight, EyeOff, ImagePlus, Loader2, Plus, Star, Trash2 } from "lucide-react";
 import { useAction, useCore } from "../core/context";
-import { fieldsFor, FEATURES, OPERATIONS, PROPERTY_STATUSES, TYPOLOGIES } from "../core/domain";
+import { fieldsFor, FEATURES, isOffMarket, OFF_MARKET_SOURCES, OPERATIONS, PROPERTY_STATUSES, TYPOLOGIES } from "../core/domain";
 import type { Media, Owner, Property, Unit } from "../core/types";
 import { DocumentList } from "../components/Documents";
 import { Modal } from "../components/Modal";
@@ -46,6 +46,7 @@ function toDraft(p?: Property): Draft {
     publishOnWeb: p?.publishOnWeb ?? true,
     publishAddress: p?.publishAddress ?? false,
     portfolio: p?.portfolio,
+    externalUrl: p?.externalUrl ?? "",
     mapPoint: p?.mapPoint,
     archivedAt: p?.archivedAt ?? null,
   };
@@ -110,6 +111,7 @@ export function PropertyForm({ property, onClose }: { property?: Property; onClo
     }
   };
 
+  const offMarket = isOffMarket(d);
   const fields = fieldsFor(d.typology, confidential).filter((f) => !["typology", "address", "zone", "price", "area", "bedrooms", "bathrooms"].includes(f.key));
   const sections = [...new Set(fields.map((f) => f.section))];
   const tabs = TABS.filter((t) => t !== "Propietarios" || confidential);
@@ -214,6 +216,77 @@ export function PropertyForm({ property, onClose }: { property?: Property; onClo
                 </div>
               </fieldset>
               <div className="panel compact-panel property-wide-control property-availability">
+                <span className="eyebrow">CARTERA</span>
+                <div className="form-grid">
+                  <label className="field">
+                    Categoría
+                    <select value={offMarket ? "Off market" : ""} onChange={(e) => setField("market", e.target.value || null)}>
+                      <option value="">Pública (puede salir en la web)</option>
+                      <option value="Off market">OFF MARKET | Cartera privada</option>
+                    </select>
+                  </label>
+                  {offMarket && (
+                    <>
+                      <label className="field">
+                        Origen
+                        <select value={String(d.details.offMarketSource ?? "")} onChange={(e) => setField("offMarketSource", e.target.value || null)}>
+                          <option value="">Elige…</option>
+                          {OFF_MARKET_SOURCES.map((o) => (
+                            <option key={o}>{o}</option>
+                          ))}
+                        </select>
+                      </label>
+                      {d.details.offMarketSource === "Colaborador" && (
+                        <>
+                          <label className="field">
+                            Colaborador o agencia
+                            <input value={String(d.details.collaboratorName ?? "")} onChange={(e) => setField("collaboratorName", e.target.value)} />
+                          </label>
+                          <label className="field">
+                            Contacto del colaborador
+                            <input value={String(d.details.collaboratorContact ?? "")} onChange={(e) => setField("collaboratorContact", e.target.value)} placeholder="Teléfono o email" />
+                          </label>
+                          <label className="field property-wide-control">
+                            Condiciones pactadas
+                            <input value={String(d.details.collaboratorTerms ?? "")} onChange={(e) => setField("collaboratorTerms", e.target.value)} placeholder="Comisión compartida, exclusividad…" />
+                          </label>
+                        </>
+                      )}
+                      <label className="field property-wide-control">
+                        URL original del anuncio
+                        <input type="url" value={d.externalUrl ?? ""} onChange={(e) => set("externalUrl", e.target.value)} placeholder="https://…" />
+                      </label>
+                    </>
+                  )}
+                </div>
+                {offMarket && (
+                  <fieldset className="field off-market-auth">
+                    <legend>Autorización del propietario</legend>
+                    <label className="field">
+                      Fecha de la autorización
+                      <input type="date" value={String(d.details.authDate ?? "")} onChange={(e) => setField("authDate", e.target.value || null)} />
+                    </label>
+                    <label className="checkbox-row">
+                      <input type="checkbox" checked={d.details.authShare === true} onChange={(e) => setField("authShare", e.target.checked)} />
+                      Permite compartir la ficha con clientes interesados (enlaces privados)
+                    </label>
+                    <label className="checkbox-row">
+                      <input type="checkbox" checked={d.details.authPhotos === true} onChange={(e) => setField("authPhotos", e.target.checked)} />
+                      Permite enseñar las fotos
+                    </label>
+                    <label className="checkbox-row">
+                      <input type="checkbox" checked={d.details.authAddress === true} onChange={(e) => setField("authAddress", e.target.checked)} />
+                      Permite dar la dirección exacta
+                    </label>
+                    <label className="field">
+                      Notas de la autorización
+                      <input value={String(d.details.authNotes ?? "")} onChange={(e) => setField("authNotes", e.target.value)} placeholder="Condiciones, quién la dio, por qué canal…" />
+                    </label>
+                    <p className="property-permission-copy">Adjunta el documento firmado en la pestaña «Documentos». Sin «compartir con clientes» no se pueden crear enlaces privados.</p>
+                  </fieldset>
+                )}
+              </div>
+              <div className="panel compact-panel property-wide-control property-availability">
                 <span className="eyebrow">DISPONIBILIDAD Y DIFUSIÓN</span>
                 <div className="form-grid">
                   <label className="field">
@@ -239,9 +312,10 @@ export function PropertyForm({ property, onClose }: { property?: Property; onClo
                 </label>
                 {!can("publish") && <p className="property-permission-copy">Solo dirección puede marcar la autorización de difusión.</p>}
                 <label className="checkbox-row">
-                  <input type="checkbox" checked={d.publishOnWeb !== false} onChange={(e) => set("publishOnWeb", e.target.checked)} />
+                  <input type="checkbox" checked={!offMarket && d.publishOnWeb !== false} disabled={offMarket} onChange={(e) => set("publishOnWeb", e.target.checked)} />
                   Mostrar en la web pública (marilozada.com) cuando esté autorizada
                 </label>
+                {offMarket && <p className="property-permission-copy">OFF MARKET: este inmueble nunca se publica en la web.</p>}
                 <label className="checkbox-row">
                   <input type="checkbox" checked={!!d.publishAddress} disabled={!can("publish")} onChange={(e) => set("publishAddress", e.target.checked)} />
                   Publicar la dirección exacta y el mapa (solo con permiso del propietario)

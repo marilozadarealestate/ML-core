@@ -68,4 +68,22 @@ export async function api<T = unknown>(path: string, method = "GET", body?: unkn
   }
 }
 
-export const errorMessage = (e: unknown, fallback = "No se ha podido completar la acción.") => (e instanceof Error ? e.message : fallback);
+/** Enlaces privados de la cartera OFF MARKET (función «privado» de Supabase). Solo con base de datos real. */
+export async function privado<T = unknown>(path: string, method = "GET", body?: unknown): Promise<T> {
+  if (DATA_MODE !== "api") throw new ApiError(400, "Los enlaces privados solo funcionan con la base de datos real (no en el modo demo).");
+  const { data } = await supabase!.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) throw new ApiError(401, "La sesión no es válida o ha caducado.");
+  const res = await fetch(`${SUPABASE_URL}/functions/v1/privado${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${token}`, ...(body !== undefined ? { "Content-Type": "application/json" } : {}) },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  }).catch(() => {
+    throw new ApiError(0, "No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.");
+  });
+  const out = await res.json().catch(() => ({ error: "No se pudo leer la respuesta del servidor." }));
+  if (!res.ok) throw new ApiError(res.status, out.error ?? "No se ha podido completar la acción.");
+  return out as T;
+}
+
+export const errorMessage =(e: unknown, fallback = "No se ha podido completar la acción.") => (e instanceof Error ? e.message : fallback);

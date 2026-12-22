@@ -23,12 +23,15 @@ export function SendTemplateModal({
   defaultTemplate,
   onClose,
   onSent,
+  appendText,
 }: {
   contact?: Contact;
   property?: Property;
   defaultTemplate?: string;
   onClose: () => void;
   onSent?: (channel: "WhatsApp" | "Email") => void;
+  /** Texto que se añade al final del mensaje (p. ej. el enlace privado de un inmueble OFF MARKET). */
+  appendText?: string;
 }) {
   const { state, session } = useCore();
   const templates = useTemplates();
@@ -40,8 +43,8 @@ export function SendTemplateModal({
   const p = property ?? state?.properties.find((x) => x.id === propertyId);
   const tpl = templates.find((t) => t.id === tplId) ?? templates[0];
   const rendered = useMemo(
-    () => (tpl ? renderTemplate(tpl.text, { contact: c, property: p, user: session?.user, date: date || undefined }) : ""),
-    [tpl, c, p, session, date],
+    () => [tpl ? renderTemplate(tpl.text, { contact: c, property: p, user: session?.user, date: date || undefined }) : "", appendText ?? ""].filter(Boolean).join("\n\n"),
+    [tpl, c, p, session, date, appendText],
   );
   const [edited, setEdited] = useState<string | null>(null);
   const text = edited ?? rendered;
